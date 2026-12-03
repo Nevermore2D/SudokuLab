@@ -1,83 +1,106 @@
-# Sudoku Lab — Android
+# Sudoku Lab
 
-Offline Android application built from the current **Sudoku Lab v4** web engine.
-Kotlin/Android host + HTML/CSS/JavaScript puzzle engine bundled within the APK.
+**Sudoku Lab** — автономное Android-приложение для генерации и решения разных видов судоку. Интерфейс ориентирован на смартфон: поле и основные игровые кнопки помещаются на одном экране, а дополнительные действия открываются через отдельные панели.
 
-## Included
+> **Версия интерфейса:** v5.8. **Версия Android-пакета в Gradle:** `0.1.0` (`versionCode = 1`). Это разные номера: при публикации нового APK обновляйте также `versionName` и `versionCode` в `app/build.gradle.kts`.
+>
+> Проект **гибридный**, а не полностью нативный: Kotlin отвечает за Android-оболочку, встроенный WebView и системный выбор файлов; генератор, решатель, UI и подсказки написаны на HTML/CSS/JavaScript и включены в APK.
 
-- 12 puzzle modes, including classic, diagonal, killer, parity, disjoint groups and hexagonal septoku
-- 6 difficulty labels, generator validating uniqueness, check against solution
-- Multi-step logical hints (elimination only for existing pencil marks), pencil notes, automatic candidate cleanup, undo/redo
-- 3 save-state beacons per puzzle and per-mode progress
-- Local saves through WebView `localStorage` (not shared with Chrome's previous HTML files)
-- Android document picker for JSON backups and restores
-- Offline assets, no `INTERNET` permission, no trackers or ads
-- A GitHub Actions job that builds a **debug** APK and uploads it as an artifact
+## Возможности
 
-## How to build (Android Studio)
+- **12 режимов:** классическое, диагональное X, антиконь, антикороль, гипер-судоку, без последовательных соседей, киллер-судоку, 6×6, септодоку (37 шестиугольных клеток), 4×4, дизъюнктные группы и чётное/нечётное.
+- **6 уровней:** новичок, лёгкая, средняя, сложная, эксперт и мастер. Для классических сложных уровней есть специальные схемы; для других режимов сложность оценивается приближённо и не гарантирует конкретную технику решения.
+- Генерация головоломок с программной проверкой единственности решения.
+- **Пошаговые логические подсказки** с выделением клеток и перемещением/масштабированием поля. Для исключений проверяется наличие соответствующих карандашных заметок. Если логический приём не найден, можно отдельно запросить раскрытие цифры.
+- Карандашные заметки, автоматическое удаление кандидатов, отмена и повтор действий.
+- **До трёх маяков** для каждой задачи: сохранение промежуточного состояния, возврат к нему и удаление. Возврат можно отменить.
+- Настраиваемая проверка по решению (подсвечивает неверные введённые цифры без раскрытия пустых клеток), подсветка конфликтов, одинаковых цифр и связанных клеток.
+- Тёмная и светлая темы, настраиваемые анимации подсказок, таймер и счётчик оставшихся цифр.
+- Собственные меню выбора вида, сложности, новой игры, маяков и настроек, а также стилизованные диалоги подтверждения.
+- Автосохранение игрового прогресса отдельно для каждого режима, экспорт и импорт в JSON.
+- Работа **без подключения к интернету** после установки. Приложение не запрашивает разрешение `INTERNET`.
 
-1. Install Android Studio, **Android SDK Platform 36**, SDK Build Tools 35.0.0 and JDK 17.
-2. Open the **SudokuLabAndroid** directory as a project.
-3. Configure the installed Gradle 8.13 as needed. This source snapshot does not contain
-   `gradle-wrapper.jar` or executable wrapper scripts, because they could not be fetched in
-   the source-generation environment. If you have `gradle` installed, run:
+## Требования и запуск
 
-   ```bash
-   gradle wrapper --gradle-version 8.13 --distribution-type bin
-   ./gradlew :app:assembleDebug
-   ```
+- Android **8.0 (API 26)** или новее (`minSdk = 26`).
+- Android Studio с установленной **Android SDK Platform 36**; Gradle/JDK должны соответствовать конфигурации проекта (JDK 17, Android Gradle Plugin 8.13.2, Kotlin plugin 2.2.21, Gradle 8.13).
+- Для запуска на телефоне: включить «Отладку по USB», подключить устройство, выбрать его в Android Studio и нажать **Run**.
 
-4. The APK will be in `app/build/outputs/apk/debug/app-debug.apk`.
-5. You can also push the repository to GitHub: the workflow builds automatically and
-   exposes the APK under **Actions → Build debug APK → Artifacts**.
+### Сборка APK
 
-**Important:** this code has not been compiled with the Android SDK in the generation
-runtime. An Android Studio sync + device smoke test are required before calling this a
-verified release.
+Откройте корневую папку `SudokuLabAndroid` (она содержит `settings.gradle.kts`) в Android Studio и запустите Gradle Sync.
 
-## Publishing to GitHub
+**Важно:** в текущем архиве есть только `gradle/wrapper/gradle-wrapper.properties`; скриптов `gradlew`/`gradlew.bat` и `gradle-wrapper.jar` **нет**. Команда `./gradlew` заработает только после добавления Wrapper. Если системный Gradle доступен, можно собрать напрямую:
 
 ```bash
-cd SudokuLabAndroid
-git init
-git add .
-git commit -m "Initial Android Sudoku Lab app"
-git branch -M main
-gh repo create sudoku-lab-android --public --source=. --remote=origin --push
+gradle :app:assembleDebug
 ```
 
-The `gh repo create` command requires [GitHub CLI](https://cli.github.com/) authentication
-(`gh auth login`). Alternatively, create a repository in GitHub and push it using Git.
-This package is not itself uploaded to GitHub.
+Для создания Wrapper из Gradle 9 в корне **этого** проекта:
 
-## File layout
+```bash
+gradle wrapper --gradle-version 8.13 --distribution-type bin
+./gradlew :app:assembleDebug
+```
+
+> Запускайте `gradle wrapper` в корне существующего проекта, а не в пустой временной директории. При проблемах с совместимостью системного Gradle выполните синхронизацию проекта в Android Studio и используйте Gradle, совместимый с указанным Android Gradle Plugin.
+
+Debug APK после успешной сборки:
 
 ```text
-app/src/main/assets/index.html            Game engine and UI, derived from v4
-app/src/main/java/org/sudokulab/app/      Android host, file picker, local assets
-.github/workflows/android.yml             Build debug APK in GitHub Actions
+app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Android vs. HTML saved progress
+Это тестовая сборка. Для публичного релиза понадобится подписанный release APK/AAB и настройка собственного ключа подписи.
 
-The installed app and Chrome use **separate localStorage profiles**. To migrate your
-existing progress and beacons:
+## Структура репозитория
 
-1. Open Sudoku Lab v4 in Chrome, then **Export progress** as JSON.
-2. In the Android application use **Import progress** and choose that JSON file.
+```text
+SudokuLabAndroid/
+├── app/
+│   ├── build.gradle.kts             # Android SDK, ID и номер версии приложения
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── assets/index.html        # Sudoku Lab v5.8: UI, генератор, подсказки, сохранения
+│       ├── java/org/sudokulab/app/
+│       │   └── MainActivity.kt      # WebView, локальные ресурсы, импорт/экспорт JSON
+│       └── res/                     # Иконки и Android-ресурсы
+├── .github/workflows/android.yml   # CI: сборка debug APK
+├── build.gradle.kts
+├── settings.gradle.kts
+├── gradle.properties
+└── gradle/wrapper/gradle-wrapper.properties
+```
 
-Likewise, export a JSON backup before uninstalling the app or clearing its storage.
-Android local storage is retained on ordinary app updates that keep the same app ID
-and signing key; uninstall/reinstall may delete data.
+Изменять интерфейс и игровую логику следует прежде всего в `app/src/main/assets/index.html`. Android-мост и взаимодействие с ОС реализованы в `MainActivity.kt`.
 
-## Security / release checklist
+## Сохранения и перенос прогресса
 
-- No network permission. Bundled page is served by `WebViewAssetLoader` at a restricted
-  appassets origin. External navigation and external requests are blocked.
-- Browser file-scheme access is disabled. Imports use the system picker.
-- Check import/export behavior on the target device and test migration from v4.
-- Configure a unique application ID and signing key before publishing an APK or AAB.
-- Replace GitHub **debug** build with a signed **release** workflow when ready.
-- The puzzle engine is still the existing web implementation. A fully native Jetpack
-  Compose interface and a separately packaged Kotlin solver would be a later rewrite.
-- No license is included. Select one before inviting external contributors.
+Android-приложение хранит данные во внутреннем `localStorage` WebView; они **не совпадают** с хранилищем HTML-файла, открытого в Chrome.
+
+Чтобы перенести игру: экспортируйте JSON в старой версии, затем в новой выберите импорт и укажите файл. На Android используются системные окна выбора и сохранения документов. Маяки также входят в резервную копию.
+
+Обычное обновление приложения с тем же `applicationId` и совместимой подписью должно сохранять его данные. **Перед удалением, очисткой данных или сменой подписи экспортируйте прогресс.**
+
+## GitHub Actions
+
+Workflow `.github/workflows/android.yml` срабатывает на push в `main`/`master`, pull request и ручной запуск. Он устанавливает JDK 17, Android SDK Platform 36 и Gradle 8.13, выполняет:
+
+```bash
+gradle --no-daemon :app:assembleDebug
+```
+
+При успешной сборке APK доступен в **Actions → Build debug APK → Artifacts** как `SudokuLab-debug-apk`. Workflow **не создаёт автоматически GitHub Release** и не подписывает production-сборку.
+
+## Текущее состояние и ограничения
+
+- Режимы и игровые функции реализованы в JavaScript внутри WebView, а не на Jetpack Compose.
+- Уровни сложности, кроме специальных классических задач, оцениваются эвристически.
+- Подсказки охватывают реализованные логические приёмы, но не гарантируют полное человеческое доказательство для каждой головоломки.
+- Наличие workflow не означает, что каждая сборка прошла проверку: перед публикацией тестируйте APK на устройстве.
+- В архиве отсутствуют полноценные файлы Gradle Wrapper; их требуется сгенерировать и добавить в Git.
+- Лицензия пока не добавлена. Перед приёмом сторонних вкладов или распространением с разрешением на повторное использование выберите и добавьте `LICENSE`.
+
+## Обновление интерфейса
+
+После изменения `app/src/main/assets/index.html` пересоберите приложение (Run в Android Studio или `:app:assembleDebug`). Для нового публичного релиза обновите `versionName` и `versionCode`, создайте Git-тег и приложите подписанный APK к GitHub Release.
