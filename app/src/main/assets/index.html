@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>Sudoku Lab 5 — 12 видов судоку</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>Sudoku Lab 5.9 — 12 видов судоку</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -263,6 +263,15 @@ body.hint-mode .hexCell.hintFocus .hexShape{stroke:#f4b7ff;stroke-width:.16}
 .sudokuConfirmAccept{background:var(--accentBg);border-color:var(--accent);color:var(--fg)}
 .sudokuConfirmBox.danger .sudokuConfirmAccept{background:var(--wrongBg);border-color:var(--wrong);color:var(--fg)}
 @media (max-width:350px){.sudokuConfirmBox{padding:16px}.sudokuConfirmActions{gap:7px}.sudokuConfirmActions button{font-size:12px;padding:7px 5px}}
+
+/* v5.9: highlight the actual pencil candidates matching the focused digit. */
+.cell .notes span.noteMatch{color:#082638;background:#91dcff;border-radius:3px;font-weight:950;box-shadow:0 0 0 1px rgba(173,236,255,.62);position:relative;z-index:5}
+body.light .cell .notes span.noteMatch{background:#275f97;color:#fff;box-shadow:0 0 0 1px #164677}
+.cell.notePeer:not(.hintFocus):not(.hintSupport) .notes span.noteMatch{filter:saturate(1.12)}
+.hexNote.noteMatch{fill:#fff0a3;font-weight:950;stroke:#174c65;stroke-width:.10px;paint-order:stroke}
+body.light .hexNote.noteMatch{fill:#114b88;stroke:#e9f4ff}
+.num.selectedDigit{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accentBg)}
+.num{-webkit-touch-callout:none;user-select:none}
 </style>
 </head>
 <body>
@@ -286,7 +295,7 @@ body.hint-mode .hexCell.hintFocus .hexShape{stroke:#f4b7ff;stroke-width:.16}
  <div class="settingSection"><div class="settingSectionTitle">Помощь при решении</div>
  <label class="setting"><span><strong>Проверять по решению</strong><small>Показывать неверно введённые цифры сразу. Пустые клетки не раскрываются.</small></span><input id="checkSolution" type="checkbox" role="switch"><i></i></label>
  <label class="setting"><span><strong>Подсветка конфликтов</strong><small>Повторы и нарушение правил варианта.</small></span><input id="showConflicts" type="checkbox" role="switch" checked><i></i></label>
- <label class="setting"><span><strong>Одинаковые цифры</strong><small>Выделять все совпадения с выбранной цифрой.</small></span><input id="highlightSame" type="checkbox" role="switch" checked><i></i></label>
+ <label class="setting"><span><strong>Одинаковые цифры</strong><small>Выделять совпадения в клетках и карандашных заметках. Долгое нажатие цифры включает её подсветку.</small></span><input id="highlightSame" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Связанные клетки</strong><small>Подсвечивать строку, столбец, блок и особые области.</small></span><input id="highlightRelated" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Автоудаление заметок</strong><small>Убирать кандидатов после установки числа.</small></span><input id="autoClean" type="checkbox" role="switch" checked><i></i></label></div>
  <div class="settingSection"><div class="settingSectionTitle">Внешний вид</div>
@@ -793,8 +802,9 @@ function probeTrial(board,spec,bans,cell,digit,maxSteps=32){
  return null;
 }
 
-function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null){
+function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null,skipCells=[]){
  const n=spec.n,full=(1<<n)-1;
+ const skipped=new Set(skipCells||[]),unseen=i=>!skipped.has(i);
  // Pencil marks are optional. Elimination hints are useful only if there are
  // actual, visible candidates in the player's notes to cross out.
  const notedDigits=(cell,digits)=>digits.filter(d=>Boolean((notes?.[cell]||0)&(1<<(d-1))));
@@ -807,7 +817,9 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null){
  if(board.every(Boolean))return mkPlan('done','Поле заполнено',[{heading:'Готово',text:'Все клетки уже заполнены.'}],-1,0);
  const masks=candidateMasks(board,spec,bans),order=[];
  for(let i=0;i<spec.size;i++)if(!board[i])order.push(i);
- const relevant=selected>=0&&!board[selected]?[selected,...order.filter(i=>i!==selected)]:order;
+ const available=order.filter(unseen);
+ const relevant=selected>=0&&!board[selected]&&unseen(selected)?[selected,...available.filter(i=>i!==selected)]:available;
+ if(!relevant.length)return null;
  for(const i of relevant)if(masks[i]&&popcount(masks[i])===1){
   const d=digitsOf(masks[i],n)[0];
   const explanation=describeSingleCandidate(board,spec,i,d,bans);
@@ -823,7 +835,8 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null){
   for(let d=1;d<=n;d++){
    if(g.some(i=>board[i]===d))continue;
    const poss=g.filter(i=>!board[i]&&(masks[i]&(1<<(d-1))));if(poss.length!==1)continue;
-   const cell=poss[0],others=g.filter(i=>i!==cell&&!board[i]),explained=others.map(i=>briefExclusion(board,spec,i,d,bans));
+   const cell=poss[0];if(!unseen(cell))continue;
+   const others=g.filter(i=>i!==cell&&!board[i]),explained=others.map(i=>briefExclusion(board,spec,i,d,bans));
    return mkPlan('placement','Скрытая одиночка',[
     {heading:'1. Изучим область',text:`В области «${unitName(spec,gi)}» должна быть цифра ${d}, но её там ещё нет. Посмотрим, куда её можно поставить.`,focus:g},
     {heading:'2. Проверим пустые клетки',text:explained.slice(0,8).join('; ')+(explained.length>8?'…':'')+'.',focus:g.filter(i=>!board[i]),support:g.filter(i=>board[i])},
@@ -839,7 +852,7 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null){
    const i=pairs[a],j=pairs[b],pair=masks[i];if(pair!==masks[j])continue;
    if(pairs.some(k=>k!==i&&k!==j&&masks[k]===pair))continue;
    const candidates=digitsOf(pair,n);
-   for(const k of g)if(!board[k]&&k!==i&&k!==j){
+   for(const k of g)if(unseen(k)&&!board[k]&&k!==i&&k!==j){
     const old=masks[k];if(popcount(old)<2||!(old&pair))continue;
     const next=old&~pair;if(popcount(next)!==1)continue;
     const digit=digitsOf(next,n)[0];
@@ -862,7 +875,7 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null){
    for(const type of ['row','col']){
     if(type==='row'&&!sameRow||type==='col'&&!sameCol)continue;
     const line=type==='row'?spec.groups[Math.floor(poss[0]/9)]:spec.groups[9+poss[0]%9];
-    for(const k of line)if(!blockSet.has(k)&&!board[k]&&popcount(masks[k])===2&&(masks[k]&(1<<(d-1)))){
+    for(const k of line)if(unseen(k)&&!blockSet.has(k)&&!board[k]&&popcount(masks[k])===2&&(masks[k]&(1<<(d-1)))){
      const digit=digitsOf(masks[k]&~(1<<(d-1)),n)[0];
      return mkPlan('placement','Запертый кандидат → одиночка',[
       {heading:'1. Рассмотрим блок',text:`В блоке «${unitName(spec,gi)}» цифра ${d} может стоять только в ${type==='row'?'одной строке':'одном столбце'}: позиции ${poss.map(i=>cellName(spec,i)).join('; ')}.`,focus:block,support:poss},
@@ -881,7 +894,7 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null){
   for(let a=0;a<pairs.length;a++)for(let b=a+1;b<pairs.length;b++){
    const i=pairs[a],j=pairs[b],pair=masks[i];if(pair!==masks[j])continue;
    if(pairs.some(k=>k!==i&&k!==j&&masks[k]===pair))continue;
-   const victims=g.filter(k=>!board[k]&&k!==i&&k!==j&&notedDigits(k,digitsOf(masks[k]&pair,n)).length);
+   const victims=g.filter(k=>unseen(k)&&!board[k]&&k!==i&&k!==j&&notedDigits(k,digitsOf(masks[k]&pair,n)).length);
    if(!victims.length)continue;
    victims.sort((a,b)=>popcount(masks[a])-popcount(masks[b]));
    const k=victims[0],digits=digitsOf(masks[k]&pair,n),markedDigits=notedDigits(k,digits),remaining=digitsOf(masks[k]&~pair,n);
@@ -902,7 +915,7 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null){
    for(const type of ['row','col']){
     if(type==='row'&&!sameRow||type==='col'&&!sameCol)continue;
     const line=type==='row'?spec.groups[Math.floor(poss[0]/9)]:spec.groups[9+poss[0]%9];
-    const k=line.find(k=>!blockSet.has(k)&&!board[k]&&(masks[k]&(1<<(d-1)))&&notedDigits(k,[d]).length);if(k===undefined)continue;
+    const k=line.find(k=>unseen(k)&&!blockSet.has(k)&&!board[k]&&(masks[k]&(1<<(d-1)))&&notedDigits(k,[d]).length);if(k===undefined)continue;
     return mkPlan('elimination','Запертый кандидат — исключение',[
      {heading:'1. Найдём кандидатов',text:`В ${unitName(spec,gi)} цифра ${d} может находиться только в клетках ${poss.map(i=>cellName(spec,i)).join('; ')}.`,focus:poss,support:block},
      {heading:'2. Все варианты на одной линии',text:`Эти клетки лежат на ${type==='row'?'одной строке':'одном столбце'}. Значит, за пределами блока на этой линии цифра ${d} невозможна.`,focus:poss,support:line.filter(i=>!blockSet.has(i))},
@@ -947,7 +960,7 @@ const cellName=(sp,i)=>sp.id==='septoku'?`H${i+1}`:`${String.fromCharCode(65+i%s
 const $=id=>document.getElementById(id);
 const STORAGE='sudoku_variants_lab_v1';
 const DIFF_NAMES={beginner:'Новичок',easy:'Лёгкая',medium:'Средняя',hard:'Сложная',expert:'Эксперт',master:'Мастер'};
-let sessions={}, history={},currentMode='classic', currentDifficulty='medium',selected=-1,noteMode=false,autoClean=true,light=false,checked=false,wrongCells=new Set(),busy=false,feedback='', feedbackType='',clock=0,hintStep=null;
+let sessions={}, history={},currentMode='classic', currentDifficulty='medium',selected=-1,noteMode=false,autoClean=true,light=false,checked=false,wrongCells=new Set(),busy=false,feedback='', feedbackType='',clock=0,hintStep=null,focusDigit=0,hintCycleSeen=new Set();
 const PREF_DEFAULTS={checkSolution:false,showConflicts:true,highlightSame:true,highlightRelated:true,animateHints:true,showTimer:true,showRemaining:false};
 let prefs={...PREF_DEFAULTS};
 function session(){return sessions[currentMode]}
@@ -995,7 +1008,7 @@ async function restoreBeacon(i){
  if(!await window.SudokuConfirm({heading:`Вернуться к маяку ${i+1}?`,message:'Ходы после маяка будут заменены. Текущее состояние можно восстановить кнопкой «Отменить».',action:'Вернуться',icon:'↩'}))return;
  if(s!==session()||!validBeacons(s)[i])return;
  storeAction();fromSnap(b.state);
- selected=Number.isInteger(b.state.selected)?b.state.selected:-1;s.selected=selected;noteMode=!!b.state.noteMode;
+ selected=Number.isInteger(b.state.selected)?b.state.selected:-1;s.selected=selected;focusDigit=selected>=0?s.entries[selected]||0:0;noteMode=!!b.state.noteMode;
  save();refresh();toast('Возврат к маяку '+(i+1)+'. Предыдущее состояние доступно через «Отменить».','good');
 }
 async function removeBeacon(i){
@@ -1008,7 +1021,7 @@ async function removeBeacon(i){
 function snap(){const s=session();return {entries:s.entries.slice(),notes:s.notes.slice(),bans:(s.bans||Array(s.entries.length).fill(0)).slice()}}
 function storeAction(){if(!history[currentMode])history[currentMode]={undo:[],redo:[]};let h=history[currentMode];h.undo.push(snap());if(h.undo.length>100)h.undo.shift();h.redo=[];}
 function fromSnap(state){const s=session();s.entries=state.entries.slice();s.notes=state.notes.slice();s.bans=state.bans?state.bans.slice():Array(s.entries.length).fill(0);clearCheck();save();renderBoard();renderBottom();}
-function clearCheck(){checked=false;wrongCells.clear();feedback='';feedbackType='';hintStep=null;document.body.classList.remove('hint-mode');resetHintCamera();}
+function clearCheck(){checked=false;wrongCells.clear();feedback='';feedbackType='';hintStep=null;hintCycleSeen.clear();document.body.classList.remove('hint-mode');resetHintCamera();}
 function toast(msg,type=''){feedback=msg;feedbackType=type;const msgEl=$('message');msgEl.textContent=msg;msgEl.className='message '+(type||'');}
 function updateTheme(){document.body.classList.toggle('light',light);$('themeBtn').textContent=light?'☾ Тёмная':'☀ Светлая';document.querySelector('meta[name=theme-color]').setAttribute('content',light?'#f4f7fc':'#0e1420');}
 function timeText(seconds){const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
@@ -1067,7 +1080,7 @@ function hexBoard(s,sp,bad,related,sameDigit){
   const [q,r]=sp.coords[i],x=rt*(q+r/2),y=1.5*r,entry=s.entries[i],given=!!s.puzzle[i];
   const classes=['hexCell'];if(given)classes.push('given');if(related.has(i))classes.push('related');
   if(prefs.highlightSame&&entry&&sameDigit&&entry===sameDigit&&i!==selected)classes.push('same');
-  if(i===selected)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
+  if(!entry&&sameDigit&&(s.notes[i]&(1<<(sameDigit-1))))classes.push('notePeer');if(i===selected)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
   if(hintStep){const step=hintStep.steps[hintStep.index];if(step&&step.focus&&step.focus.includes(i))classes.push('hintFocus');else if(step&&step.support&&step.support.includes(i))classes.push('hintSupport');}
   if(sp.flowerCenters.includes(i))classes.push('flowerCenter');
   let content=`<polygon class="hexShape" points="${pts}"/>`;
@@ -1075,7 +1088,7 @@ function hexBoard(s,sp,bad,related,sameDigit){
   if(entry)content+=`<text class="hexDigit" x="0" y=".23" text-anchor="middle">${entry}</text>`;
   else for(let j=0;j<sp.n;j++)if(s.notes[i]&(1<<j)){
     const angle=(j-1)*Math.PI*2/7-Math.PI/2,rx=j===0?0:Math.cos(angle)*.48,ry=j===0?0:Math.sin(angle)*.48;
-    content+=`<text class="hexNote" x="${rx.toFixed(3)}" y="${(ry+.075).toFixed(3)}" text-anchor="middle">${j+1}</text>`;
+    content+=`<text class="hexNote${sameDigit===j+1&&prefs.highlightSame?' noteMatch':''}" x="${rx.toFixed(3)}" y="${(ry+.075).toFixed(3)}" text-anchor="middle">${j+1}</text>`;
   }
   if(wrongCells.has(i))content+='<text class="hexWrong" x=".48" y="-.38" text-anchor="middle">×</text>';
   pieces.push(`<g class="${classes.join(' ')}" data-cell="${i}" tabindex="0" role="button" aria-label="Шестиугольник ${i+1}, ${entry||'пусто'}${given?', задано':''}" transform="translate(${x.toFixed(3)},${y.toFixed(3)})">${content}</g>`);
@@ -1084,7 +1097,7 @@ function hexBoard(s,sp,bad,related,sameDigit){
 }
 function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,size=sp.size;const board=$('board'),grid=$('boardGrid');
  board.style.setProperty('--n',n);board.style.setProperty('--noteCols',n===9?3:n===6?3:2);board.style.setProperty('--noteRows',n===9?3:2);board.style.setProperty('--noteSize',n===9?'17cqw':n===6?'22cqw':'28cqw');
- const bad=prefs.showConflicts?E.checkConflicts(s.entries,sp):new Set(),sameDigit=selected>=0?s.entries[selected]:0;
+ const bad=prefs.showConflicts?E.checkConflicts(s.entries,sp):new Set(),sameDigit=prefs.highlightSame?focusDigit:0;
  wrongCells=new Set();if(prefs.checkSolution)for(let i=0;i<size;i++)if(s.entries[i]&&!s.puzzle[i]&&s.entries[i]!==s.solution[i])wrongCells.add(i);
  const related=new Set(prefs.highlightRelated&&selected>=0?sp.same[selected]:[]);
  if(prefs.highlightRelated&&sp.id==='nonconsecutive'&&selected>=0)sp.orth[selected].forEach(i=>related.add(i));
@@ -1098,17 +1111,17 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
   if(prefs.highlightRelated&&sp.id==='disjoint'&&selected>=0&&r%3===Math.floor(selected/n)%3&&c%3===selected%n%3)classes.push('disjointPeer');
   if(sp.id==='parity'&&sp.parities[i])classes.push(sp.parities[i]===1?'parityOdd':'parityEven');
   if(sp.id==='hyper'&&[1,2,3,5,6,7].includes(r)&&[1,2,3,5,6,7].includes(c))classes.push('hypCell');
-  if(given)classes.push('given');if(related.has(i))classes.push('related');if(prefs.highlightSame&&entry&&sameDigit&&entry===sameDigit&&i!==selected)classes.push('same');if(i===selected)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
+  if(given)classes.push('given');if(related.has(i))classes.push('related');if(prefs.highlightSame&&entry&&sameDigit&&entry===sameDigit&&i!==selected)classes.push('same');if(!entry&&sameDigit&&(s.notes[i]&(1<<(sameDigit-1))))classes.push('notePeer');if(i===selected)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
   if(hintStep){const step=hintStep.steps[hintStep.index];if(step&&step.focus&&step.focus.includes(i))classes.push('hintFocus');else if(step&&step.support&&step.support.includes(i))classes.push('hintSupport');}
   const cageId=sp.cageAt[i], cage=cageId>=0?sp.cages[cageId]:null, topLeft=cage&&cage.cells[0]===i;
   if(topLeft)classes.push('hasCage');
-  const value=entry?`<span class="digit">${entry}</span>`:`<span class="notes">${Array.from({length:n},(_,k)=>(s.notes[i]&(1<<k))?`<span>${k+1}</span>`:'<span></span>').join('')}</span>`;
+  const value=entry?`<span class="digit">${entry}</span>`:`<span class="notes">${Array.from({length:n},(_,k)=>(s.notes[i]&(1<<k))?`<span class="${sameDigit===k+1&&prefs.highlightSame?'noteMatch':''}">${k+1}</span>`:'<span></span>').join('')}</span>`;
   const cageLabel=topLeft?`<span class="cageSum">${cage.sum}</span>`:'';
   const coords=(r===0?`<span class="coordTop">${String.fromCharCode(65+c)}</span>`:'')+(c===0?`<span class="coordLeft">${r+1}</span>`:'');
   html+=`<button class="${classes.join(' ')}" data-cell="${i}" type="button" aria-label="Строка ${r+1}, столбец ${c+1}, ${entry||'пусто'}${given?', задано':''}${sp.id==='parity'&&sp.parities[i]?', '+(sp.parities[i]===1?'нечётная':'чётная'):''}">${cellDiag(r,c,n)}${sp.id==='parity'&&sp.parities[i]?`<span class="parityMark" aria-hidden="true">${sp.parities[i]===1?'○':'□'}</span>`:''}${value}${cageLabel}${coords}</button>`;
  }
  grid.innerHTML=html;renderOverlay(sp);
- const pad=$('numberPad');pad.style.setProperty('--n',n);pad.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" class="num ${counts[i+1]===n?'complete':''} ${selected>=0&&s.entries[selected]===i+1?'selectedDigit':''}" data-digit="${i+1}">${i+1}<small>${n-counts[i+1]}</small></button>`).join('');
+ const pad=$('numberPad');pad.style.setProperty('--n',n);pad.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" class="num ${counts[i+1]===n?'complete':''} ${sameDigit===i+1?'selectedDigit':''}" data-digit="${i+1}">${i+1}<small>${n-counts[i+1]}</small></button>`).join('');
  $('progress').textContent=s.entries.filter(Boolean).length+' / '+size;
  $('variantHint').textContent=selected<0?sp.mode.desc:sp.id==='septoku'?`Шестиугольник №${selected+1} · 1–7 в рядах и областях`:`Клетка ${cellName(sp,selected)}${sp.id==='killer'&&sp.cageAt[selected]>=0?' · область ∑'+sp.cages[sp.cageAt[selected]].sum:''}`;
  $('conflicts').textContent=wrongCells.size?'Ошибок: '+wrongCells.size:bad.size?'Конфликтов: '+bad.size:'';
@@ -1194,7 +1207,7 @@ function renderBottom(){const s=session();if(!s)return;
  if(hintStep)updateHintCamera();else resetHintCamera();
 }
 function refresh(){modeTitle();renderBoard();renderBottom();}
-function inputDigit(d){const s=session();if(!s||selected<0)return;if(s.puzzle[selected]){toast('Эту цифру нельзя изменить: она дана в условии.');return;}
+function inputDigit(d){const s=session();if(!s)return;focusDigit=d;if(selected<0||s.puzzle[selected]){renderBoard();return;}
  const bit=1<<(d-1);
  if(noteMode){if(s.entries[selected])return;
   storeAction();s.notes[selected]^=bit;
@@ -1206,15 +1219,21 @@ function inputDigit(d){const s=session();if(!s||selected<0)return;if(s.puzzle[se
  clearCheck();save();renderBoard();renderBottom();
  if(s.entries.every(Boolean)&&!E.checkConflicts(s.entries,spec()).size&&s.entries.every((v,i)=>v===s.solution[i]))toast('Головоломка решена!','good');
 }
-function erase(){const s=session();if(!s||selected<0||s.puzzle[selected])return;if(!s.entries[selected]&&!s.notes[selected])return;storeAction();s.entries[selected]=0;s.notes[selected]=0;s.bans=Array(s.entries.length).fill(0);clearCheck();save();renderBoard();renderBottom();}
-function selectCell(i){const s=session();if(!s)return;selected=i;s.selected=i;save();renderBoard();}
+function erase(){const s=session();if(!s||selected<0||s.puzzle[selected])return;if(!s.entries[selected]&&!s.notes[selected])return;focusDigit=0;storeAction();s.entries[selected]=0;s.notes[selected]=0;s.bans=Array(s.entries.length).fill(0);clearCheck();save();renderBoard();renderBottom();}
+function selectCell(i){const s=session();if(!s)return;selected=i;s.selected=i;focusDigit=s.entries[i]||0;save();renderBoard();}
 function undo(redo=false){const s=session(),h=history[currentMode];if(!s||!h)return;
  const stack=redo?h.redo:h.undo,other=redo?h.undo:h.redo;if(!stack.length)return;other.push(snap());fromSnap(stack.pop());}
 function checkAnswer(auto=false){const s=session();if(!s)return;wrongCells=new Set();for(let i=0;i<s.entries.length;i++)if(s.entries[i]&&s.entries[i]!==s.solution[i]&&!s.puzzle[i])wrongCells.add(i);
  checked=true;renderBoard();renderBottom();if(!auto){if(wrongCells.size)toast('Неверные цифры подсвечены красным. Пустые клетки не раскрываются.','error');else toast(s.entries.every(Boolean)?'Поздравляем! Головоломка решена.':'Все введённые цифры совпадают с решением.','good');}}
 function requestHint(){const s=session();if(!s||busy)return;
- hintStep=E.getHint(s.entries,spec(),s.solution,selected,s.bans||[],s.notes||[]);
- if(hintStep.cell!==undefined&&hintStep.cell>=0){selected=hintStep.cell;s.selected=selected;}
+ let next=E.getHint(s.entries,spec(),s.solution,selected,s.bans||[],s.notes||[],[...hintCycleSeen]);
+ if(!next){
+  toast('Других доступных подсказок пока нет. Примени найденный ход или измени цифры/заметки, чтобы продолжить.','good');
+  return;
+ }
+ hintStep=next;
+ if(Number.isInteger(next.cell)&&next.cell>=0&&next.kind!=='error')hintCycleSeen.add(next.cell);
+ // Do not change the player's cursor just because a hint was requested.
  renderBoard();renderBottom();document.body.classList.add('hint-mode');
  if(hintStep.kind==='error')toast('В одной из заполненных клеток ошибка. Включи проверку по решению в настройках, чтобы её найти.','error');
 }
@@ -1242,14 +1261,14 @@ async function startNew(confirmFirst=true){if(busy)return;
  busy=true;$('newBtn').disabled=true;$('loading').hidden=false;$('generationPct').textContent='Подбираем головоломку…';await new Promise(r=>setTimeout(r,25));
  try{
   const s=await E.generatePuzzle(currentMode,currentDifficulty,pct=>{$('generationPct').textContent='Проверяем единственность решения · '+pct+'%';});
-  sessions[currentMode]=s;history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;clearCheck();save();refresh();toast('Новая задача создана. Решение единственно. '+(s.logic&&s.logic.remaining?'После базовых шагов остаётся '+s.logic.remaining+' клеток.':''),'good');
+  sessions[currentMode]=s;history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;clearCheck();save();refresh();toast('Новая задача создана. Решение единственно. '+(s.logic&&s.logic.remaining?'После базовых шагов остаётся '+s.logic.remaining+' клеток.':''),'good');
  }catch(err){console.error(err);toast('Не удалось создать задачу: '+err.message,'error');}
  finally{busy=false;$('newBtn').disabled=false;$('loading').hidden=true;renderBeacons();}
 }
 window.SudokuCreatePuzzle=()=>startNew(false);window.SudokuRestartPuzzle=resetCurrent;
 async function selectMode(id){if(busy)return;currentMode=id;const s=session();selected=s?(Number.isInteger(s.selected)?s.selected:-1):-1;
  if(s&&DIFF_NAMES[s.difficulty])currentDifficulty=s.difficulty;
- clearCheck();$('gallery').hidden=true;$('modeRules').open=true;save();if(!s)await startNew(false);else refresh();}
+ focusDigit=selected>=0&&s?s.entries[selected]||0:0;clearCheck();$('gallery').hidden=true;$('modeRules').open=true;save();if(!s)await startNew(false);else refresh();}
 async function resetCurrent(){const s=session();if(!s)return;if(s.entries.some((d,i)=>d&&!s.puzzle[i])&&!await window.SudokuConfirm({heading:'Начать задачу заново?',message:'Все введённые цифры, заметки и логические исключения будут очищены. Исходная задача останется той же.',action:'Начать заново',danger:true,icon:'↺'}))return;
  storeAction();s.entries=s.puzzle.slice();s.notes=Array(s.entries.length).fill(0);s.bans=Array(s.entries.length).fill(0);clearCheck();save();renderBoard();renderBottom();toast('Введённые цифры и заметки очищены.');}
 function exportProgress(){try{
@@ -1272,7 +1291,15 @@ function wire(){
  $('difficultyGrid').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(b)selectDifficulty(b.dataset.level);});
  /* New game button is handled by the matching styled menu. */
  $('boardGrid').addEventListener('click',e=>{const el=e.target.closest('[data-cell]');if(el)selectCell(Number(el.dataset.cell));});$('boardGrid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-cell]')){e.preventDefault();selectCell(Number(e.target.closest('[data-cell]').dataset.cell));}});
- $('numberPad').addEventListener('click',e=>{const el=e.target.closest('[data-digit]');if(el)inputDigit(Number(el.dataset.digit));});
+ let focusHoldTimer=0,heldDigit=0;
+ $('numberPad').addEventListener('pointerdown',e=>{
+  const el=e.target.closest('[data-digit]');if(!el)return;
+  const d=Number(el.dataset.digit);clearTimeout(focusHoldTimer);
+  focusHoldTimer=setTimeout(()=>{heldDigit=d;focusDigit=focusDigit===d?0:d;renderBoard();toast(focusDigit?`Подсветка цифры ${d} в поле и заметках. Нажми другую цифру или клетку для смены.`:'Подсветка цифры выключена.','good');},480);
+ });
+ for(const event of ['pointerup','pointercancel','pointerleave'])$('numberPad').addEventListener(event,()=>clearTimeout(focusHoldTimer));
+ $('numberPad').addEventListener('contextmenu',e=>{if(e.target.closest('[data-digit]'))e.preventDefault();});
+ $('numberPad').addEventListener('click',e=>{const el=e.target.closest('[data-digit]');if(!el)return;const d=Number(el.dataset.digit);if(heldDigit===d){heldDigit=0;return;}heldDigit=0;inputDigit(d);});
  $('noteBtn').addEventListener('click',()=>{noteMode=!noteMode;renderBoard();});
  $('undoBtn').addEventListener('click',()=>undo());$('redoBtn').addEventListener('click',()=>undo(true));$('eraseBtn').addEventListener('click',erase);
  $('hintBtn').addEventListener('click',requestHint);$('hintNext').addEventListener('click',()=>changeHintStep(1));$('hintPrev').addEventListener('click',()=>changeHintStep(-1));$('hintApply').addEventListener('click',applyHint);$('resetBtn').addEventListener('click',resetCurrent);
@@ -1300,7 +1327,7 @@ function wire(){
  setInterval(()=>{if(!document.hidden&&!busy&&session()){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
  window.addEventListener('pagehide',save);
 }
-async function init(){load();wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;refresh();}else{modeTitle();await startNew(false);}}
+async function init(){load();wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
 init();
 })();
 </script>
