@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>Sudoku Lab 5.9 — 12 видов судоку</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>Sudoku Lab 6.1 — 12 видов судоку</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -69,21 +69,23 @@ main{max-width:620px;margin:auto;padding:14px max(11px,env(safe-area-inset-left)
 .hintNav .applyHint{background:#167c67;color:#fff;border-color:#65d5b3}
 .assistRow .hintBtn{width:100%}
 /* Larger parity clues on narrow phone screens */
-.cell .parityMark{font-size:clamp(12px,3.6vw,17px);top:2%;left:3%;background:rgba(16,25,40,.72);padding:1px 2px;border-radius:4px}
-body.light .cell .parityMark{background:rgba(247,250,255,.82)}
+.cell .parityMark{font-size:clamp(11px,3.2vw,16px);top:3%;left:4%;background:transparent!important;padding:0;border-radius:0;box-shadow:none!important;border:none!important;opacity:.98}
+body.light .cell .parityMark{background:transparent!important}
+.cell.parityOdd .notes,.cell.parityEven .notes{inset:18% 6% 6% 6%}
 
 /* v4: parity markers retain their meaning without overwriting selection/error hues. */
 .cell.parityOdd:not(.related):not(.selected):not(.same):not(.bad):not(.answerWrong):not(.hintFocus):not(.hintSupport){background:rgba(222,167,71,.105)}
 .cell.parityEven:not(.related):not(.selected):not(.same):not(.bad):not(.answerWrong):not(.hintFocus):not(.hintSupport){background:rgba(157,111,240,.12)}
 .cell.parityOdd .parityMark,.cell.parityEven .parityMark{
+ text-shadow:0 1px 2px rgba(0,0,0,.35);
   display:grid;place-items:center;top:3%;left:3%;padding:0;
   width:clamp(13px,3.8vw,20px);height:clamp(13px,3.8vw,20px);
   font-size:clamp(11px,3.3vw,16px);font-weight:900;line-height:1;
   text-shadow:none;border:1px solid currentColor;border-radius:4px;
   box-shadow:0 1px 3px #0005;
 }
-.cell.parityOdd .parityMark{color:#ffe0a2;background:#52391d;border-color:#ffc870}
-.cell.parityEven .parityMark{color:#e2cdff;background:#382852;border-color:#caaaff}
+.cell.parityOdd .parityMark{color:#f0bc64}
+.cell.parityEven .parityMark{color:#b285ff}
 body.light .cell.parityOdd .parityMark{color:#844b00;background:#fff2d6;border-color:#b56d17}
 body.light .cell.parityEven .parityMark{color:#5b2b9c;background:#f1e7ff;border-color:#8251bd}
 .cell.parityOdd.selected .parityMark,.cell.parityEven.selected .parityMark{outline:1px solid var(--fg);outline-offset:1px}
@@ -243,6 +245,8 @@ body.hint-mode .hexCell.hintFocus .hexShape{stroke:#f4b7ff;stroke-width:.16}
 /* v5.5 restored board rendering; tiny coordinate labels stay away from digit centers. */
 .cell .coordTop,.cell .coordLeft{position:absolute;z-index:4;pointer-events:none;color:var(--muted);font-size:clamp(7px,11cqw,10px);font-weight:750;line-height:1;background:var(--bg);opacity:.85;border-radius:2px;padding:1px 2px}
 .cell .coordTop{right:1px;top:1px}.cell .coordLeft{left:1px;bottom:1px}
+body.coord-soft .cell .coordTop,body.coord-soft .cell .coordLeft{opacity:.42}
+body.coord-off .cell .coordTop,body.coord-off .cell .coordLeft{display:none}
 .newGameGallery[hidden]{display:none!important}.newGameGallery{position:fixed;z-index:101;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,calc(100vw - 20px));max-height:85dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--stroke2);border-radius:18px;padding:14px;box-shadow:0 22px 65px #0009}
 .gameChoiceGrid{display:grid;gap:8px}.gameChoiceCard{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:13px;border-radius:13px;background:var(--surface2);border:1px solid var(--stroke2);min-height:74px}.gameChoiceCard.primary{border-color:var(--accent);background:var(--accentBg)}.gameChoiceCard .choiceIcon{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:11px;color:var(--accent);background:var(--surface);font-size:23px}.gameChoiceCard>span:nth-child(2){min-width:0;flex:1;display:grid;gap:4px}.gameChoiceCard strong{font-size:14px}.gameChoiceCard small{font-size:11px;line-height:1.35;color:var(--muted)}.gameChoiceCard>b{color:var(--accent);font-size:20px}
 .beaconPanel .beaconTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding-right:0}.beaconPanel .beaconTop #beaconClose{position:static}.beaconPanel .beaconNote{margin:8px 0 12px}.beaconPanel .createBeacon{margin-bottom:10px}.beaconPanel .beaconList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.beaconPanel .beaconCard{display:grid;gap:10px;padding:11px;border:1px solid var(--stroke2);border-radius:12px;background:var(--surface2);min-width:0}.beaconCardHead{display:flex;gap:8px;align-items:center}.beaconSymbol{font-size:22px;color:var(--gold)}.beaconCardHead>span:last-child{display:grid;gap:3px;min-width:0}.beaconCardHead strong{font-size:13px}.beaconCardHead small{font-size:10px;line-height:1.4;color:var(--muted)}.beaconCardActions{display:grid;gap:6px}.beaconCardActions button{font-size:11px;min-height:36px;border-radius:9px;padding:5px}.beaconCardActions .beaconRestore{border-color:var(--accent);color:var(--fg);background:var(--accentBg)}.beaconCardActions .beaconRemove{color:var(--wrong)}
@@ -272,6 +276,83 @@ body.light .cell .notes span.noteMatch{background:#275f97;color:#fff;box-shadow:
 body.light .hexNote.noteMatch{fill:#114b88;stroke:#e9f4ff}
 .num.selectedDigit{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accentBg)}
 .num{-webkit-touch-callout:none;user-select:none}
+
+.gameMeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.statsPill{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+.statsPill[hidden]{display:none!important}
+.statsPill b{color:var(--fg);font-weight:800}
+.settingSelect{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:61px;padding:10px 2px;border-bottom:1px solid var(--stroke)}
+.settingSelect>span{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.settingSelect strong{font-size:13px;font-weight:740}.settingSelect small{font-size:10px;line-height:1.37;color:var(--muted)}
+.settingSelect select{min-width:116px;max-width:132px;height:38px;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700}
+.sudokuVictoryBackdrop[hidden]{display:none!important}
+.sudokuVictoryBackdrop{position:fixed;inset:0;z-index:205;display:flex;align-items:center;justify-content:center;padding:18px max(16px,env(safe-area-inset-left));background:rgba(3,8,18,.73);backdrop-filter:blur(4px)}
+.sudokuVictoryBox{width:min(100%,400px);max-height:calc(100dvh - 38px);overflow-y:auto;background:var(--surface);border:1px solid var(--stroke2);border-radius:20px;padding:22px;box-shadow:0 20px 70px #0008;color:var(--fg);text-align:center}
+.sudokuVictorySymbol{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;font-size:30px;background:var(--accentBg);color:var(--accent);margin:0 auto 14px}
+.sudokuVictoryBox h2{margin:0 0 8px;font-size:23px;line-height:1.2}.sudokuVictoryBox p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.victoryStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 10px}.victoryStats div{border:1px solid var(--stroke);background:var(--surface2);border-radius:13px;padding:10px 8px}.victoryStats b{display:block;font-size:18px;margin-bottom:4px}.victoryStats span{font-size:11px;color:var(--muted)}
+.victoryActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.victoryActions button{min-height:48px;font-size:14px;font-weight:800}.victoryContinue{background:var(--surface2)}.victoryNew{background:var(--accentBg);border-color:var(--accent);color:var(--fg)}
+@media (max-width:700px) and (orientation:portrait){.statsPill{font-size:10px;gap:6px}.settingSelect{min-height:53px;padding:7px 0}.settingSelect select{height:34px;min-width:108px;max-width:120px;font-size:11px}.victoryStats{gap:6px}.sudokuVictoryBox{padding:18px}}
+
+
+/* v6: rule markers have their own space, never cover pencil marks. */
+.cell:is(.parityOdd,.parityEven) .parityMark{position:absolute!important;top:3%;left:4%;width:21cqw;height:21cqw;font-size:23cqw;line-height:1;background:none!important;border:0!important;outline:0!important;box-shadow:none!important;text-shadow:none!important;display:grid;place-items:center;z-index:4;padding:0}
+.cell:is(.parityOdd,.parityEven) .notes{inset:26% 5% 4%;font-size:15cqw;grid-template-rows:repeat(var(--noteRows),minmax(0,1fr))}
+body:not(.coord-off) .cell.firstRow .notes{top:25%;font-size:min(var(--noteSize),15cqw)}
+body:not(.coord-off) .cell.firstCol .notes{bottom:22%;font-size:min(var(--noteSize),14cqw)}
+body:not(.coord-off) .cell.firstCol:is(.parityOdd,.parityEven) .notes{top:25%;bottom:22%;font-size:13cqw}
+.cell.hasCage .notes{top:27%;font-size:min(var(--noteSize),15cqw)}
+.cell .notes span{line-height:1;align-self:center;justify-self:center;max-height:100%}
+.cell .coordTop,.cell .coordLeft{background:none;padding:0 1px;color:var(--fg)}
+body.coord-soft .cell .coordTop,body.coord-soft .cell .coordLeft{opacity:.42}
+.settingSelect{flex-wrap:wrap;gap:8px}.settingSelect>.coordChoices{display:flex;flex-direction:row;flex:0 0 100%;gap:5px}.coordChoices button{flex:1;min-width:0;font-size:12px;min-height:34px;padding:5px}.coordChoices button[aria-pressed="true"]{border-color:var(--accent);background:var(--accentBg);font-weight:800}
+.statsPill>span[hidden]{display:none!important}.statsPill>span{white-space:nowrap}.gameInfo>div:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gameMeta{flex-shrink:0;flex-wrap:nowrap;gap:5px}.statsPill{gap:5px}.statsPill:not([hidden]){font-size:10px}
+.sudokuVictoryBox .victoryActions button{min-width:0;line-height:1.2;font-size:12px;padding:8px 5px}
+
+.hexCoord{fill:var(--fg);font-size:.22px;font-weight:750;opacity:.85;pointer-events:none}
+body.coord-soft .hexCoord{opacity:.42}body.coord-off .hexCoord{display:none}
+.cell:is(.parityOdd,.parityEven) .parityMark{width:20cqw;height:20cqw;font-size:21cqw;top:3%;left:4%}
+.cell .notes span.noteMatch{box-shadow:none}
+.statsPill b{font-variant-numeric:tabular-nums}
+
+/* v6.1 — consistent, accessible personalization and compact statistics. */
+.sudokuConfirmBackdrop{z-index:240}.sudokuVictoryBackdrop{z-index:230}
+body{--note-scale:1}
+body.notes-small{--note-scale:.85}body.notes-large{--note-scale:1.13}
+body[data-accent="violet"]{--accent:#c0aaff;--accentBg:#34254d;--chosen:#483674;--same:#4b406b}
+body.light[data-accent="violet"]{--accent:#774ac6;--accentBg:#eee4ff;--chosen:#ddcafa;--same:#e8ddff}
+body[data-accent="mint"]{--accent:#67e1c4;--accentBg:#133e39;--chosen:#20594f;--same:#2b5b54}
+body.light[data-accent="mint"]{--accent:#007d6c;--accentBg:#d8f8ef;--chosen:#abebd9;--same:#c8f4e7}
+body[data-accent="amber"]{--accent:#ffd18b;--accentBg:#49341d;--chosen:#64502b;--same:#66523b}
+body.light[data-accent="amber"]{--accent:#a55b04;--accentBg:#ffefd2;--chosen:#ffe0a6;--same:#f7e3bb}
+body.highlight-soft .cell.related{background:color-mix(in srgb,var(--related) 65%,var(--bg))}
+body.highlight-strong .cell.related{background:color-mix(in srgb,var(--related) 62%,var(--accent) 38%)}
+body.highlight-soft .cell.hintSupport{background:rgba(61,155,216,.10)!important}
+body.highlight-strong .cell.hintSupport{background:rgba(61,155,216,.34)!important}
+body.highlight-soft .cell.hintFocus{background:rgba(163,107,245,.14)!important}
+body.highlight-strong .cell.hintFocus{background:rgba(163,107,245,.42)!important}
+body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.38px}
+.accentPalette{display:flex;align-items:center;gap:7px;flex-shrink:0}.accentPalette button{width:29px;height:29px;min-height:29px;padding:0;border:2px solid rgba(255,255,255,.25);border-radius:50%;box-shadow:inset 0 0 0 4px var(--surface)}
+.accentPalette button[data-accent="blue"]{background:#7fc8ff}.accentPalette button[data-accent="violet"]{background:#bda4ff}.accentPalette button[data-accent="mint"]{background:#67e1c4}.accentPalette button[data-accent="amber"]{background:#ffd18b}
+.accentPalette button[aria-pressed="true"]{outline:2px solid var(--fg);outline-offset:2px}
+.settingSelect .coordChoices{max-width:60%;flex-shrink:0}.settingSelect .coordChoices button{font-size:10px;padding:5px 7px}
+.statsEntry{margin-top:7px}
+.statsBackdrop[hidden],.hintFacts[hidden]{display:none!important}
+.statsBackdrop{position:fixed;inset:0;z-index:210;display:grid;place-items:center;background:rgba(3,8,18,.75);padding:12px;backdrop-filter:blur(4px)}
+.statsWindow{background:var(--surface);border:1px solid var(--stroke2);border-radius:18px;width:min(560px,100%);max-height:min(90dvh,920px);overflow-y:auto;overscroll-behavior:contain;color:var(--fg);padding:16px;box-shadow:0 20px 70px #0009}
+.statsHeader{display:flex;justify-content:space-between;align-items:start;gap:12px}.statsOverline{font-size:10px;color:var(--accent);font-weight:850;letter-spacing:1px}.statsHeader h2{margin:4px 0 0;font-size:23px}.statsIntro{font-size:11px;color:var(--muted);line-height:1.45;margin:8px 0 12px}
+.statsFilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.statsFilters label{font-size:11px;color:var(--muted);display:grid;gap:4px}.statsFilters select{width:100%;height:38px;border-radius:10px;padding:5px 7px;font-size:12px}
+.statsMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 14px}.statsMetric{padding:9px 5px;text-align:center;border-radius:12px;background:var(--surface2);border:1px solid var(--stroke);min-width:0}.statsMetric b{font-size:19px;display:block;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}.statsMetric span{font-size:10px;color:var(--muted);line-height:1.25;display:block;margin-top:3px}
+.statsSectionTitle{font-size:12px;font-weight:840;margin:10px 0 7px}.statsModeList,.statsRecent{display:grid;gap:5px}.statsModeRow,.statsRecentRow{display:flex;align-items:center;justify-content:space-between;gap:9px;border-radius:9px;border:1px solid var(--stroke);background:var(--surface2);padding:8px 10px;font-size:12px}.statsModeRow small,.statsRecentRow small{font-size:10px;color:var(--muted);display:block;margin-top:2px}.statsModeRow b,.statsRecentRow b{font-variant-numeric:tabular-nums;white-space:nowrap}.statsEmpty{font-size:11px;color:var(--muted);padding:9px 5px}.statsReset{width:100%;margin-top:13px;font-size:11px;min-height:35px;color:var(--wrong);background:transparent}
+.hintFacts{display:flex;gap:6px;overflow-x:auto;min-height:36px;margin:3px 0 4px;padding:1px 2px 6px;scrollbar-width:thin;flex:0 0 auto;overscroll-behavior-x:contain}
+.hintFacts .hintFact{flex:0 0 auto;display:flex;align-items:center;gap:5px;max-width:180px;border-radius:8px;border:1px solid var(--stroke2);background:var(--surface2);text-align:left;padding:5px 7px;min-height:32px;font-size:10px;line-height:1.15}
+.hintFacts .hintFact b{color:var(--accent);font-size:11px}.hintFacts .hintFact span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hintFacts .hintFact[aria-pressed="true"]{background:var(--accentBg);border-color:var(--accent)}
+@media (max-width:700px) and (orientation:portrait){
+ body.hint-mode .hintPanel:not([hidden]):has(.hintFacts:not([hidden])){height:clamp(182px,33dvh,246px)}
+ body.hint-mode .hintPanel:has(.hintFacts:not([hidden])) p{flex:0 1 auto;max-height:70px;overflow:auto}
+ body.hint-mode .hintFacts{max-height:45px}
+}
+@media(max-width:365px){.statsWindow{padding:12px}.statsFilters select{font-size:11px}.statsMetrics{gap:4px}.statsMetric b{font-size:17px}.settingSelect .coordChoices button{font-size:9px;padding:4px 4px}.accentPalette{gap:5px}.accentPalette button{width:25px;height:25px;min-height:25px}}
 </style>
 </head>
 <body>
@@ -282,14 +363,14 @@ body.light .hexNote.noteMatch{fill:#114b88;stroke:#e9f4ff}
  <section id="difficultyGallery" class="difficultyGallery" hidden role="dialog" aria-label="Выбор сложности"><div class="galleryTitle"><strong>Уровень сложности</strong><button class="panelX" id="difficultyClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбирай уровень для следующей задачи. Текущая игра не изменится, пока не нажмёшь «Новая».</p><div id="difficultyGrid" class="difficultyGrid"></div></section>
  <section id="gallery" class="gallery" hidden><div class="galleryTitle"><strong>Выберите правила</strong><button class="panelX" id="galleryClose" type="button" aria-label="Закрыть">✕</button></div><div id="modeGrid" class="modeGrid"></div></section>
  <details id="modeRules" class="modeRules"><summary><span class="ruleIcon">ⓘ</span><strong>Правила: <span id="modeRulesName">Классическое</span></strong><span class="ruleChevron">Подробнее ▾</span></summary><div id="modeRulesBody" class="modeRulesBody"></div><button id="rulesClose" class="panelX ruleClose" type="button" aria-label="Закрыть правила">✕</button></details>
- <div class="gameInfo"><div><strong id="gameHeading">Классическое</strong> · <span id="givenCount">—</span></div><div class="gameMeta"><span>◷ <span id="timer" class="timer">00:00</span></span><span id="progress">0 / 81</span></div></div>
+ <div class="gameInfo"><div><strong id="gameHeading">Классическое</strong> · <span id="givenCount">—</span></div><div class="gameMeta"><span>◷ <span id="timer" class="timer">00:00</span></span><span id="progress">0 / 81</span><span id="statsPill" class="statsPill" hidden><span id="hintStat" title="Использованные подсказки">✦ <b id="hintCount">0</b></span><span id="errorStat" title="Ошибочные вводы">× <b id="errorCount">0</b></span></span></div></div>
  <section class="board" id="board" role="group" aria-label="Игровое поле судоку"><div class="boardGrid" id="boardGrid"></div><svg id="overlay" class="gridOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="loading" id="loading" hidden><div class="loadingInner"><div class="spinner"></div><div class="loadingText">Генерация судоку</div><div class="loadingSmall" id="generationPct">Подбираем головоломку…</div></div></div></section>
  <div class="variantNote"><span class="hint" id="variantHint">Выберите клетку</span><span class="state" id="conflicts"></span></div><div class="hintCueBar"><div id="hintCue" class="hintCue" hidden></div></div>
  <div class="toolRow"><button class="tool" id="undoBtn" type="button"><b>↶</b>Отменить</button><button class="tool" id="redoBtn" type="button"><b>↷</b>Повторить</button><button class="tool" id="eraseBtn" type="button"><b>⌫</b>Стереть</button><button class="tool" id="noteBtn" type="button" aria-pressed="false"><b>✎</b>Заметки: <span id="noteText">Выкл</span></button></div>
  <div class="numberPad" id="numberPad" aria-label="Цифры для ввода"></div>
  <div class="mainActions"><div class="assistRow"><button id="hintBtn" class="hintBtn" type="button">✦ Разобрать следующий ход <span>Пошаговое объяснение прямо на поле</span></button></div></div>
  <div class="quickBar"><button id="rulesQuick" type="button">ⓘ Правила</button><button id="beaconQuick" type="button">⚑ Маяки</button><button id="optionsQuick" type="button">⚙ Ещё</button></div>
- <section class="hintPanel" id="hintPanel" hidden role="status" aria-live="polite"><div class="hintHead"><div class="hintTag" id="hintType">Логическая подсказка</div><span class="hintCounter" id="hintCounter">Шаг 1 из 3</span><button class="panelX" id="hintClose" type="button" aria-label="Закрыть подсказку">✕</button></div><strong id="hintTitle"></strong><div class="hintLegend"><span><b class="hintLegendFocus"></b> Цель</span><span><b class="hintLegendSupport"></b> Основание</span><span class="hintFlightLabel" id="hintFlightLabel">Выделенные клетки</span></div><p id="hintDescription"></p><div class="hintNav"><button id="hintPrev" type="button" hidden>← Назад</button><button id="hintNext" type="button" class="hintNext">Дальше →</button><button id="hintApply" type="button" class="applyHint" hidden>✓ Применить ход</button></div></section>
+ <section class="hintPanel" id="hintPanel" hidden role="status" aria-live="polite"><div class="hintHead"><div class="hintTag" id="hintType">Логическая подсказка</div><span class="hintCounter" id="hintCounter">Шаг 1 из 3</span><button class="panelX" id="hintClose" type="button" aria-label="Закрыть подсказку">✕</button></div><strong id="hintTitle"></strong><div class="hintLegend"><span><b class="hintLegendFocus"></b> Цель</span><span><b class="hintLegendSupport"></b> Основание</span><span class="hintFlightLabel" id="hintFlightLabel">Выделенные клетки</span></div><p id="hintDescription"></p><div id="hintFacts" class="hintFacts" hidden aria-label="Причины исключения"></div><div class="hintNav"><button id="hintPrev" type="button" hidden>← Назад</button><button id="hintNext" type="button" class="hintNext">Дальше →</button><button id="hintApply" type="button" class="applyHint" hidden>✓ Применить ход</button></div></section>
  <section id="beaconPanel" class="beaconPanel" aria-label="Маяки сохранения"><div class="beaconTop"><strong>⚑ Маяки</strong><button id="beaconClose" class="panelX" type="button" aria-label="Закрыть маяки">✕</button></div><button id="beaconCreate" class="gameChoiceCard createBeacon" type="button"><span class="choiceIcon">＋</span><span><strong>Сохранить текущий ход</strong><small>Поставить новый маяк для возврата к этой позиции</small></span><b>›</b></button><p class="beaconNote">До 3 маяков на задачу. Каждый запоминает цифры, заметки и логические исключения. Можно пробовать гипотезы и вернуться к прежнему состоянию; таймер продолжит идти.</p><div id="beaconList" class="beaconList"></div></section>
  <section id="optionsPanel" class="optionsPanel" aria-label="Дополнительные настройки"><div class="optionsTitle"><strong>Настройки и сохранения</strong><button id="optionsClose" class="panelX" type="button">✕</button></div>
  <div class="settingSection"><div class="settingSectionTitle">Помощь при решении</div>
@@ -299,20 +380,50 @@ body.light .hexNote.noteMatch{fill:#114b88;stroke:#e9f4ff}
  <label class="setting"><span><strong>Связанные клетки</strong><small>Подсвечивать строку, столбец, блок и особые области.</small></span><input id="highlightRelated" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Автоудаление заметок</strong><small>Убирать кандидатов после установки числа.</small></span><input id="autoClean" type="checkbox" role="switch" checked><i></i></label></div>
  <div class="settingSection"><div class="settingSectionTitle">Внешний вид</div>
+ <div class="settingSelect customColorSetting"><span><strong>Цветовой акцент</strong><small>Цвет выделения клеток, кнопок и игровых элементов.</small></span><div id="accentPalette" class="accentPalette" role="group" aria-label="Цветовой акцент"><button type="button" data-accent="blue" aria-label="Голубой" title="Голубой"></button><button type="button" data-accent="violet" aria-label="Сиреневый" title="Сиреневый"></button><button type="button" data-accent="mint" aria-label="Мятный" title="Мятный"></button><button type="button" data-accent="amber" aria-label="Янтарный" title="Янтарный"></button></div></div>
+ <div class="settingSelect"><span><strong>Размер карандашных заметок</strong><small>Меньше цифр или крупнее для чтения.</small></span><div id="noteSizeMode" class="coordChoices" role="group" aria-label="Размер заметок"><button type="button" data-note-size="small">Мелкие</button><button type="button" data-note-size="normal">Обычные</button><button type="button" data-note-size="large">Крупные</button></div></div>
+ <div class="settingSelect"><span><strong>Яркость подсветки</strong><small>Выделение связанных клеток и элементов подсказки.</small></span><div id="highlightStrength" class="coordChoices" role="group" aria-label="Яркость подсветки"><button type="button" data-strength="soft">Мягкая</button><button type="button" data-strength="normal">Обычная</button><button type="button" data-strength="strong">Яркая</button></div></div>
  <label class="setting"><span><strong>Плавная камера подсказок</strong><small>Приближать область и перелетать между клетками по шагам.</small></span><input id="animateHints" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Показывать таймер</strong><small>Скрыть время на основном экране, не прекращая отсчёт.</small></span><input id="showTimer" type="checkbox" role="switch" checked><i></i></label>
- <label class="setting"><span><strong>Оставшиеся цифры</strong><small>Маленький счётчик под цифрами клавиатуры.</small></span><input id="showRemaining" type="checkbox" role="switch"><i></i></label></div>
+ <label class="setting"><span><strong>Оставшиеся цифры</strong><small>Маленький счётчик под цифрами клавиатуры.</small></span><input id="showRemaining" type="checkbox" role="switch"><i></i></label>
+ <label class="setting"><span><strong>Счётчик подсказок</strong><small>Число открытых подсказок за текущую игру.</small></span><input id="showHintsCount" type="checkbox" role="switch" checked><i></i></label><label class="setting"><span><strong>Счётчик ошибок</strong><small>Число неверных вводов по решению. Может раскрывать наличие ошибки даже без проверки по решению.</small></span><input id="showErrorsCount" type="checkbox" role="switch"><i></i></label>
+ <div class="settingSelect"><span><strong>Координаты клеток</strong><small>Показывать буквы и цифры на поле: ярко, менее заметно или отключить.</small></span><span id="coordMode" class="coordChoices" role="group" aria-label="Видимость координат"><button type="button" data-coord="full">Видимые</button><button type="button" data-coord="soft">Мягкие</button><button type="button" data-coord="off">Выкл</button></span></div></div>
+ <div class="settingSection"><div class="settingSectionTitle">Результаты</div><button id="openStats" type="button" class="gameChoiceCard statsEntry"><span class="choiceIcon">▥</span><span><strong>Статистика и рекорды</strong><small>Победы, время и история по режимам и сложности</small></span><b>›</b></button></div>
  <div class="settingFooter"><button class="smallBtn" id="resetBtn" type="button">↺ Начать текущую задачу заново</button></div>
  <div id="message" class="message" role="status" aria-live="polite">Прогресс сохраняется автоматически.</div>
  <details><summary>Управление и сохранения</summary><p><strong>Управление:</strong> выберите клетку и нажмите цифру. Режим ✎ включает заметки. Красным подсвечиваются нарушения правил. Переключатель «Проверять по решению» в настройках выделяет неправильные цифры при вводе, не показывая ответы. Кнопка «Разобрать следующий ход» объясняет логические ходы прямо на поле. Вычёркивание предлагается только тогда, когда соответствующая цифра уже есть в твоих заметках. Кнопками «Дальше» и «Назад» можно идти по рассуждению. Если доступные приёмы не дают хода, прямой ответ можно раскрыть отдельно. Цифра не ставится автоматически. Можно отменять ходы и включить удаление кандидатов из связанных клеток.</p><p><strong>Сохранение:</strong> отдельный прогресс для каждого вида, без сети. Можно поставить до трёх маяков, сделать несколько пробных ходов и вернуть поле к выбранному маяку (заметки и исключения также восстановятся). Маяки сохраняются вместе с игрой и входят в экспорт. Если браузер не разрешает локальное хранилище для HTML-файлов, используйте экспорт.</p><div class="supportActions"><button id="exportBtn" type="button">↓ Экспорт прогресса</button><button id="importBtn" type="button">↑ Импорт прогресса</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></details>
  <div class="fineprint">Каждая сгенерированная задача проверяется на единственное решение. Двенадцать режимов, шесть уровней. Для классических «Эксперта» и «Мастера» используются преобразованные схемы действительно сложных задач. Для остальных режимов уровень определяется плотностью подсказок и количеством оставшихся клеток после базовых логических приёмов: это оценка, а не гарантия определённой техники.</div></section>
- <div id="overlayShade" class="overlayShade" hidden></div>
+ <section class="statsBackdrop" id="statsBackdrop" hidden role="dialog" aria-modal="true" aria-label="Статистика Sudoku Lab">
+ <div class="statsWindow"><header class="statsHeader"><div><span class="statsOverline">Sudoku Lab · результаты</span><h2>Статистика</h2></div><button type="button" id="statsClose" class="panelX" aria-label="Закрыть статистику">✕</button></header>
+ <p class="statsIntro">Результаты записываются с версии 6.1. Старые игры и маяки останутся на месте.</p>
+ <div class="statsFilters"><label>Режим<select id="statsMode" aria-label="Фильтр по разновидности"></select></label><label>Сложность<select id="statsDifficulty" aria-label="Фильтр по сложности"></select></label></div>
+ <div class="statsMetrics" id="statsMetrics"></div>
+ <div class="statsSectionTitle">Результаты по режимам</div><div id="statsByMode" class="statsModeList"></div>
+ <div class="statsSectionTitle">Последние победы</div><div id="statsRecent" class="statsRecent"></div>
+ <button id="statsReset" type="button" class="statsReset">Очистить только статистику</button>
+ </div>
+ </section>
+<div id="overlayShade" class="overlayShade" hidden></div>
 <div class="sudokuConfirmBackdrop" id="sudokuConfirmBackdrop" hidden>
  <section class="sudokuConfirmBox" id="sudokuConfirmBox" role="dialog" aria-modal="true" aria-labelledby="sudokuConfirmTitle" aria-describedby="sudokuConfirmDescription">
   <div class="sudokuConfirmSymbol" id="sudokuConfirmSymbol" aria-hidden="true">⚑</div>
   <h2 id="sudokuConfirmTitle">Подтверждение</h2>
   <p id="sudokuConfirmDescription"></p>
   <div class="sudokuConfirmActions"><button type="button" class="sudokuConfirmCancel" id="sudokuConfirmCancel">Отмена</button><button type="button" class="sudokuConfirmAccept" id="sudokuConfirmAccept">Продолжить</button></div>
+ </section>
+</div>
+
+<div class="sudokuVictoryBackdrop" id="sudokuVictoryBackdrop" hidden>
+ <section class="sudokuVictoryBox" role="dialog" aria-modal="true" aria-labelledby="sudokuVictoryTitle">
+  <div class="sudokuVictorySymbol" aria-hidden="true">🏆</div>
+  <h2 id="sudokuVictoryTitle">Победа!</h2>
+  <p id="sudokuVictoryDescription">Головоломка решена.</p>
+  <div class="victoryStats">
+   <div><b id="victoryTime">00:00</b><span>Время</span></div>
+   <div><b id="victoryHints">0</b><span>Подсказки</span></div>
+   <div><b id="victoryErrors">0</b><span>Ошибки</span></div>
+  </div>
+  <div class="victoryActions"><button type="button" class="victoryContinue" id="victoryContinue">Остаться на поле</button><button type="button" class="victoryNew" id="victoryNew">Новая игра</button></div>
  </section>
 </div>
 
@@ -630,7 +741,7 @@ async function generatePuzzle(id,diff='medium',progress=()=>{}){
   const spec=makeSpec(id);const check=solveCount(pair.puzzle,spec,2,500000);
   if(check.limited||check.count!==1)throw Error('Не удалось проверить эталонную задачу');
   progress(100);
-  return {mode:id,difficulty:diff,puzzle:pair.puzzle,solution:pair.solution,cages:[],entries:pair.puzzle.slice(),notes:Array(81).fill(0),bans:Array(81).fill(0),parities:[],selected:-1,elapsed:0,created:Date.now(),clues:pair.puzzle.filter(Boolean).length,logic:basicLogicStats(pair.puzzle,spec)};
+  return {mode:id,difficulty:diff,puzzle:pair.puzzle,solution:pair.solution,cages:[],entries:pair.puzzle.slice(),notes:Array(81).fill(0),bans:Array(81).fill(0),parities:[],selected:-1,elapsed:0,created:Date.now(),clues:pair.puzzle.filter(Boolean).length,logic:basicLogicStats(pair.puzzle,spec),hintsUsed:0,mistakes:0,won:false};
  }
  let best=null,tries=1;
  if(diff==='expert'||diff==='master')tries=id==='mini6'?24:id==='mini4'?5:id==='nonconsecutive'?9:id==='septoku'?4:6;
@@ -654,7 +765,7 @@ async function generatePuzzle(id,diff='medium',progress=()=>{}){
   for(let pair of pairs){if(given<=target)break;await tryRemove(pair);}
   for(let i of shuffled(Array.from({length:spec.size},(_,i)=>i))){if(given<=target)break;if(puzzle[i])await tryRemove([i]);}
   const logic=basicLogicStats(puzzle,spec);
-  const result={mode:id,difficulty:diff,puzzle,solution,cages,parities,bans:Array(spec.size).fill(0),entries:puzzle.slice(),notes:Array(spec.size).fill(0),selected:-1,elapsed:0,created:Date.now(),clues:given,logic};
+  const result={mode:id,difficulty:diff,puzzle,solution,cages,parities,bans:Array(spec.size).fill(0),entries:puzzle.slice(),notes:Array(spec.size).fill(0),selected:-1,elapsed:0,created:Date.now(),clues:given,logic,hintsUsed:0,mistakes:0,won:false};
   // More unsolved after direct singles = more demanding for a human solver.
   const score=logic.remaining*10+(spec.size-given);
   if(!best||score>best.score)best={score,result};
@@ -743,38 +854,20 @@ function explainingExclusion(board,spec,cell,d,bans){
  if(bans&&((bans[cell]||0)&(1<<(d-1))))return {reason:'кандидат исключён ранее доказанным ходом',source:[]};
  return {reason:'ограничения этого режима',source:[]};
 }
-// Keep hint pages readable on small phones: split lengthy explanations,
-// while retaining each page's highlighted target and support cells.
-function paginateHintSteps(steps,maxChars=170){
- const out=[];
- for(const step of steps){
-  const content=String(step.text||'').trim();
-  if(content.length<=maxChars){out.push({...step});continue;}
-  const pieces=content.match(/[^.!?;]+(?:[.!?;]+|$)/g)||[content];
-  const chunks=[];let current='';
-  const append=(sentence)=>{
-   sentence=sentence.trim();if(!sentence)return;
-   if(current && (current.length+sentence.length+1>maxChars)){chunks.push(current);current='';}
-   if(sentence.length>maxChars){
-    const words=sentence.split(/\s+/);
-    for(const word of words){
-     if(current && current.length+word.length+1>maxChars){chunks.push(current);current='';}
-     current+=(current?' ':'')+word;
-    }
-   }else current+=(current?' ':'')+sentence;
-  };
-  pieces.forEach(append);
-  if(current)chunks.push(current);
-  if(!chunks.length)chunks.push(content);
-  chunks.forEach((text,i)=>out.push({
-   ...step,text,
-   heading:chunks.length>1?`${step.heading.replace(/^\d+\.\s*/, '')} · ${i+1}/${chunks.length}`:step.heading
-  }));
- }
- return out.map((step,i)=>({...step,heading:`${i+1}. ${String(step.heading).replace(/^\d+\.\s*/, '')}`}));
-}
+// Keep each logical stage on one page. Details can be inspected via focused proof chips,
+// instead of multiplying the number of steps or zooming into all cells simultaneously.
 function mkPlan(kind,title,steps,cell,digit,extra={}){
- return {kind,title,steps:paginateHintSteps(steps),cell,digit,index:0,...extra};
+ return {kind,title,steps:steps.map((step,i)=>({...step,heading:`${i+1}. ${String(step.heading).replace(/^\d+\.\s*/, '')}`})),cell,digit,index:0,...extra};
+}
+function proofFacts(board,spec,targets,d,bans){
+ return targets.map(i=>{
+  const x=explainingExclusion(board,spec,i,d,bans);
+  const source=(x.source||[]).filter(j=>Number.isInteger(j)&&j>=0&&j<spec.size);
+  const why=source.length===1 && board[source[0]]===d?`${d} в ${cellName(spec,source[0])}`:
+    spec.id==='parity'&&spec.parities[i]&&d%2!==(spec.parities[i]===1?1:0)?'не та чётность':
+    x.reason.replace(/^(.+?) — там уже есть \d+$/,'уже занято');
+  return {cell:i,source,label:cellName(spec,i),why};
+ });
 }
 // A short proof by contradiction: make a temporary assumption, then perform only forced single steps.
 function probeTrial(board,spec,bans,cell,digit,maxSteps=32){
@@ -825,7 +918,7 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null,skipCel
   const explanation=describeSingleCandidate(board,spec,i,d,bans);
   const steps=[
    {heading:'1. Найдём кандидатов',text:`Смотрим клетку «${cellName(spec,i)}». По текущим ограничениям у неё возможны только кандидаты ${formatDigitSet(digitsOf(masks[i],n))}.`,focus:[i]},
-   {heading:'2. Сузим варианты',text:explanation.text,focus:[i],support:explanation.support},
+   {heading:'2. Проверим ограничения',text:(spec.id==='parity'&&spec.parities[i]?`Метка ${spec.parities[i]===1?'○':'□'} допускает только ${spec.parities[i]===1?'нечётные':'чётные'} цифры. `:'')+`Нажми на кандидат ниже — подсвечу, почему он запрещён в ${cellName(spec,i)}. Остаётся ${d}.`,focus:[i],facts:Array.from({length:n},(_,k)=>k+1).filter(k=>k!==d).filter(k=>!(spec.id==='parity'&&spec.parities[i]&&k%2!==(spec.parities[i]===1?1:0))).map(k=>{const x=explainingExclusion(board,spec,i,k,bans);return {cell:i,source:x.source,label:String(k),why:x.source.length===1&&board[x.source[0]]===k?`в ${cellName(spec,x.source[0])}`:x.reason};})},
    {heading:'3. Делаем вывод',text:`В клетку «${cellName(spec,i)}» обязательно ставим ${d}. Это одиночный кандидат.`,focus:[i]}
   ];
   return mkPlan('placement','Одиночный кандидат',steps,i,d);
@@ -836,11 +929,12 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null,skipCel
    if(g.some(i=>board[i]===d))continue;
    const poss=g.filter(i=>!board[i]&&(masks[i]&(1<<(d-1))));if(poss.length!==1)continue;
    const cell=poss[0];if(!unseen(cell))continue;
-   const others=g.filter(i=>i!==cell&&!board[i]),explained=others.map(i=>briefExclusion(board,spec,i,d,bans));
+   const others=g.filter(i=>i!==cell&&!board[i]);
+   const facts=proofFacts(board,spec,others,d,bans);
    return mkPlan('placement','Скрытая одиночка',[
-    {heading:'1. Изучим область',text:`В области «${unitName(spec,gi)}» должна быть цифра ${d}, но её там ещё нет. Посмотрим, куда её можно поставить.`,focus:g},
-    {heading:'2. Проверим пустые клетки',text:explained.slice(0,8).join('; ')+(explained.length>8?'…':'')+'.',focus:g.filter(i=>!board[i]),support:g.filter(i=>board[i])},
-    {heading:'3. Единственное место',text:`В области «${unitName(spec,gi)}» только «${cellName(spec,cell)}» допускает ${d}. Значит, ставим ${d}.`,focus:[cell],support:g.filter(i=>i!==cell)}
+    {heading:'1. Ищем место для цифры',text:`В ${unitName(spec,gi)} ещё нет ${d}. Нужно найти единственную клетку, где она возможна.`,focus:[cell],support:g.filter(i=>board[i])},
+    {heading:'2. Почему другие места не подходят',text:`${others.length} других пустых клеток исключены. Нажми на координату ниже, чтобы увидеть мешающую цифру на поле.`,focus:[cell],facts},
+    {heading:'3. Логический вывод',text:`Только ${cellName(spec,cell)} допускает ${d}. Значит, можно поставить ${d} — без угадывания.`,focus:[cell]}
    ],cell,d);
   }
  }
@@ -935,7 +1029,7 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null,skipCel
   if(!finalDigit&&!notedDigits(cell,[d]).length)continue;
   const chainSteps=[
    {heading:'1. Предположение',text:`Допустим, в ${cellName(spec,cell)} стоит ${d}. Проверим последствия.`,focus:[cell]},
-   {heading:'2. Проверим выводы',text:outcome.forced.length?`Из предположения получаем: ${outcome.forced.slice(0,3).map(x=>`${cellName(spec,x.cell)} = ${x.digit}`).join(' → ')}${outcome.forced.length>3?` и ещё ${outcome.forced.length-3} обязательных ходов`:''}.`:'Предположение сразу нарушает ограничения.',focus:outcome.forced.slice(0,3).map(x=>x.cell).length?outcome.forced.slice(0,3).map(x=>x.cell):[cell],support:[cell]},
+   {heading:'2. Проверим выводы',text:outcome.forced.length?`Из предположения следуют ${outcome.forced.length} вынужденных ходов. Нажми на каждый результат ниже: на поле подсветится его клетка и исходное предположение.`:'Предположение сразу нарушает ограничения.',focus:[cell],facts:outcome.forced.map(x=>({cell:x.cell,source:[cell],label:cellName(spec,x.cell),why:`= ${x.digit} · ${x.why}`}))},
    {heading:'3. Противоречие и вывод',text:`${outcome.reason} Следовательно, ${d} в ${cellName(spec,cell)} невозможна. ${finalDigit?`Остаётся ${finalDigit}.`:`Исключаем кандидата ${d}.`}`,focus:[cell],support:(outcome.bad||[]).slice(0,3)}
   ];
   return mkPlan(finalDigit?'placement':'elimination','Цепочка от противного',
@@ -960,20 +1054,44 @@ const cellName=(sp,i)=>sp.id==='septoku'?`H${i+1}`:`${String.fromCharCode(65+i%s
 const $=id=>document.getElementById(id);
 const STORAGE='sudoku_variants_lab_v1';
 const DIFF_NAMES={beginner:'Новичок',easy:'Лёгкая',medium:'Средняя',hard:'Сложная',expert:'Эксперт',master:'Мастер'};
-let sessions={}, history={},currentMode='classic', currentDifficulty='medium',selected=-1,noteMode=false,autoClean=true,light=false,checked=false,wrongCells=new Set(),busy=false,feedback='', feedbackType='',clock=0,hintStep=null,focusDigit=0,hintCycleSeen=new Set();
-const PREF_DEFAULTS={checkSolution:false,showConflicts:true,highlightSame:true,highlightRelated:true,animateHints:true,showTimer:true,showRemaining:false};
-let prefs={...PREF_DEFAULTS};
+let sessions={}, history={},stats={starts:[],wins:[]},hintFactFocus=-1,currentMode='classic', currentDifficulty='medium',selected=-1,noteMode=false,autoClean=true,light=false,checked=false,wrongCells=new Set(),busy=false,feedback='', feedbackType='',clock=0,hintStep=null,focusDigit=0,hintCycleSeen=new Set();
+const PREF_DEFAULTS={checkSolution:false,showConflicts:true,highlightSame:true,highlightRelated:true,animateHints:true,showTimer:true,showRemaining:false,showHintsCount:true,showErrorsCount:false};
+const COORD_MODES=['full','soft','off'];
+const ACCENTS=['blue','violet','mint','amber'], NOTE_SIZES=['small','normal','large'], HIGHLIGHT_STRENGTHS=['soft','normal','strong'];
+let prefs={...PREF_DEFAULTS,coordMode:'soft',accent:'blue',noteSize:'normal',highlightStrength:'normal'};
 function session(){return sessions[currentMode]}
 function spec(){const s=session();return s ? E.makeSpec(s.mode,s.cages,s.parities||[]) : null}
-function save(){try{localStorage.setItem(STORAGE,JSON.stringify({sessions,currentMode,currentDifficulty,autoClean,light,prefs}));return true;}catch(err){return false;}}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify({sessions,currentMode,currentDifficulty,autoClean,light,prefs,stats}));return true;}catch(err){return false;}}
+function cleanStats(raw){
+ const clean=(rows,win=false)=>Array.isArray(rows)?rows.filter(r=>r&&E.MODES.some(m=>m.id===r.mode)&&DIFF_NAMES[r.difficulty]&&Number.isFinite(r.when)&&r.when>0&&(!win||(Number.isFinite(r.seconds)&&r.seconds>=0))).slice(-5000).map(r=>({id:String(r.id||''),mode:r.mode,difficulty:r.difficulty,when:r.when,seconds:win?Math.max(0,Math.trunc(r.seconds)):0,hints:Math.max(0,Math.trunc(Number(r.hints)||0)),errors:Math.max(0,Math.trunc(Number(r.errors)||0))})):[];
+ return {starts:clean(raw?.starts),wins:clean(raw?.wins,true)};
+}
+function statId(s){return [s.mode,s.created||'',s.puzzle.join(',')].join('|');}
+function logStart(s){stats.starts.push({id:statId(s),mode:s.mode,difficulty:s.difficulty,when:Date.now()});}
+function logVictory(s){const id=statId(s);if(stats.wins.some(r=>r.id===id))return;if(!stats.starts.some(r=>r.id===id))logStart(s);stats.wins.push({id,mode:s.mode,difficulty:s.difficulty,when:Date.now(),seconds:Math.max(0,Math.trunc(s.elapsed||0)),hints:Number(s.hintsUsed)||0,errors:Number(s.mistakes)||0});}
+function statsSummary(rows){const count=rows.length,total=rows.reduce((a,r)=>a+r.seconds,0);return {count,best:count?Math.min(...rows.map(r=>r.seconds)):null,avg:count?Math.round(total/count):null,total,hints:rows.reduce((a,r)=>a+r.hints,0),errors:rows.reduce((a,r)=>a+r.errors,0),clean:rows.filter(r=>r.hints===0&&r.errors===0).length};}
+function statsView(){
+ const mode=$('statsMode').value,diff=$('statsDifficulty').value;
+ const matches=r=>(mode==='all'||r.mode===mode)&&(diff==='all'||r.difficulty===diff);
+ const wins=stats.wins.filter(matches),starts=stats.starts.filter(matches),v=statsSummary(wins);
+ const metrics=[['Победы',v.count],['Запущено',starts.length],['Лучшее время',v.best===null?'—':timeText(v.best)],['Среднее время',v.avg===null?'—':timeText(v.avg)],['Без ошибок и подсказок',v.clean],['Всего подсказок',v.hints],['Всего ошибок',v.errors],['Время побед',timeText(v.total)],['Завершено',starts.length?Math.round(100*v.count/starts.length)+'%':'—']];
+ $('statsMetrics').innerHTML=metrics.map(([label,val])=>`<div class="statsMetric"><b>${val}</b><span>${label}</span></div>`).join('');
+ const modes=E.MODES.filter(m=>mode==='all'||m.id===mode).map(m=>{const arr=wins.filter(r=>r.mode===m.id);return {m,rows:arr};}).filter(x=>x.rows.length);
+ $('statsByMode').innerHTML=modes.length?modes.map(({m,rows})=>`<div class="statsModeRow"><span>${m.emoji} ${m.short}<small>Лучшее: ${timeText(Math.min(...rows.map(r=>r.seconds)))}</small></span><b>${rows.length} побед</b></div>`).join(''):'<div class="statsEmpty">Пока нет побед с выбранными фильтрами.</div>';
+ const recent=wins.slice().sort((a,b)=>b.when-a.when).slice(0,8);
+ $('statsRecent').innerHTML=recent.length?recent.map(r=>{const m=E.MODES.find(x=>x.id===r.mode);return `<div class="statsRecentRow"><span>${m.short} · ${DIFF_NAMES[r.difficulty]}<small>${new Date(r.when).toLocaleDateString('ru-RU')} · подсказки: ${r.hints} · ошибки: ${r.errors}</small></span><b>${timeText(r.seconds)}</b></div>`;}).join(''):'<div class="statsEmpty">История побед будет появляться здесь.</div>';
+}
+function openStats(){const el=$('statsBackdrop');if(!el)return;statsView();el.hidden=false;}
+function closeStats(){const el=$('statsBackdrop');if(el)el.hidden=true;}
 function load(){try{const data=JSON.parse(localStorage.getItem(STORAGE));if(!data)return;
  if(data.sessions&&typeof data.sessions==='object')for(const [id,s] of Object.entries(data.sessions)){
   const m=E.MODES.find(x=>x.id===id);
   if(!m||!s||!Array.isArray(s.puzzle)||s.puzzle.length!==(m.size||m.n*m.n)||!Array.isArray(s.solution)||s.solution.length!==(m.size||m.n*m.n)||!Array.isArray(s.entries)||s.entries.length!==(m.size||m.n*m.n)||!Array.isArray(s.notes)||s.notes.length!==(m.size||m.n*m.n))continue;
   if(s.puzzle.some((v,i)=>v&&v!==s.solution[i]))continue;
-  sessions[id]={...s,elapsed:Number(s.elapsed)||0,bans:Array.isArray(s.bans)&&s.bans.length===s.puzzle.length?s.bans:Array(s.puzzle.length).fill(0),parities:Array.isArray(s.parities)&&s.parities.length===s.puzzle.length?s.parities:[],beacons:validBeacons(s)};
+  sessions[id]={...s,elapsed:Number(s.elapsed)||0,bans:Array.isArray(s.bans)&&s.bans.length===s.puzzle.length?s.bans:Array(s.puzzle.length).fill(0),parities:Array.isArray(s.parities)&&s.parities.length===s.puzzle.length?s.parities:[],beacons:validBeacons(s),hintsUsed:Number(s.hintsUsed)||0,mistakes:Number(s.mistakes)||0,won:s.entries.every((v,i)=>v&&v===s.solution[i])};
  }
- if(data.prefs&&typeof data.prefs==='object')for(const [k,v] of Object.entries(PREF_DEFAULTS))if(typeof data.prefs[k]==='boolean')prefs[k]=data.prefs[k];
+ if(data.prefs&&typeof data.prefs==='object'){for(const [k,v] of Object.entries(PREF_DEFAULTS))if(typeof data.prefs[k]==='boolean')prefs[k]=data.prefs[k];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];}
+ stats=cleanStats(data.stats);
  if(E.MODES.some(m=>m.id===data.currentMode))currentMode=data.currentMode;
  if(DIFF_NAMES[data.currentDifficulty])currentDifficulty=data.currentDifficulty;
  autoClean=data.autoClean!==false;light=!!data.light;
@@ -1020,8 +1138,8 @@ async function removeBeacon(i){
 }
 function snap(){const s=session();return {entries:s.entries.slice(),notes:s.notes.slice(),bans:(s.bans||Array(s.entries.length).fill(0)).slice()}}
 function storeAction(){if(!history[currentMode])history[currentMode]={undo:[],redo:[]};let h=history[currentMode];h.undo.push(snap());if(h.undo.length>100)h.undo.shift();h.redo=[];}
-function fromSnap(state){const s=session();s.entries=state.entries.slice();s.notes=state.notes.slice();s.bans=state.bans?state.bans.slice():Array(s.entries.length).fill(0);clearCheck();save();renderBoard();renderBottom();}
-function clearCheck(){checked=false;wrongCells.clear();feedback='';feedbackType='';hintStep=null;hintCycleSeen.clear();document.body.classList.remove('hint-mode');resetHintCamera();}
+function fromSnap(state){const s=session();s.entries=state.entries.slice();s.notes=state.notes.slice();s.bans=state.bans?state.bans.slice():Array(s.entries.length).fill(0);s.won=false;closeVictory();clearCheck();save();renderBoard();renderBottom();finishIfSolved();}
+function clearCheck(){checked=false;wrongCells.clear();feedback='';feedbackType='';hintStep=null;hintFactFocus=-1;hintCycleSeen.clear();document.body.classList.remove('hint-mode');resetHintCamera();}
 function toast(msg,type=''){feedback=msg;feedbackType=type;const msgEl=$('message');msgEl.textContent=msg;msgEl.className='message '+(type||'');}
 function updateTheme(){document.body.classList.toggle('light',light);$('themeBtn').textContent=light?'☾ Тёмная':'☀ Светлая';document.querySelector('meta[name=theme-color]').setAttribute('content',light?'#f4f7fc':'#0e1420');}
 function timeText(seconds){const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
@@ -1050,7 +1168,7 @@ function modeTitle(){const m=E.MODES.find(x=>x.id===currentMode);$('modeName').t
 const DIFF_META=[['beginner','01','Новичок','Много открытых цифр, первые шаги'],['easy','02','Лёгкая','Одиночные кандидаты'],['medium','03','Средняя','Больше связей и ограничений'],['hard','04','Сложная','Нужен анализ кандидатов'],['expert','05','Эксперт','Многоэтапные рассуждения'],['master','06','Мастер','Для опытных решателей']];
 function renderDifficulty(){const grid=$('difficultyGrid');grid.innerHTML=DIFF_META.map(([id,no,name,desc])=>`<button class="difficultyCard ${id===currentDifficulty?'active':''}" data-level="${id}" type="button" aria-pressed="${id===currentDifficulty}"><span class="difficultyNum">${no}</span><span class="difficultyDetails"><strong>${name}</strong><small>${desc}</small></span><span class="difficultyTick">${id===currentDifficulty?'✓':'›'}</span></button>`).join('');}
 function selectDifficulty(level){if(!DIFF_NAMES[level])return;currentDifficulty=level;modeTitle();save();toast('Для создания задачи уровня «'+DIFF_NAMES[level]+'» нажми «Новая».');}
-function updateGameInfo(){const s=session();if(!s)return;const m=E.MODES.find(x=>x.id===currentMode);$('gameHeading').textContent=m.name;$('givenCount').textContent=s.clues+' начальных цифр';$('timer').textContent=timeText(s.elapsed||0);$('timer').parentElement.hidden=!prefs.showTimer;}
+function updateGameInfo(){const s=session();if(!s)return;const m=E.MODES.find(x=>x.id===currentMode);$('gameHeading').textContent=m.name;$('givenCount').textContent=s.clues+' начальных цифр';$('timer').textContent=timeText(s.elapsed||0);$('timer').parentElement.hidden=!prefs.showTimer;$('hintCount').textContent=String(Number(s.hintsUsed)||0);$('errorCount').textContent=String(Number(s.mistakes)||0);$('hintStat').hidden=!prefs.showHintsCount;$('errorStat').hidden=!prefs.showErrorsCount;$('statsPill').hidden=!prefs.showHintsCount&&!prefs.showErrorsCount;}
 function cellDiag(r,c,n){
  if(currentMode!=='diagonal')return '';
  let paths='';if(r===c)paths+=`<path class="band a" d="M0 0 L100 100"/><path class="line a" d="M0 0 L100 100"/>`;
@@ -1081,7 +1199,7 @@ function hexBoard(s,sp,bad,related,sameDigit){
   const classes=['hexCell'];if(given)classes.push('given');if(related.has(i))classes.push('related');
   if(prefs.highlightSame&&entry&&sameDigit&&entry===sameDigit&&i!==selected)classes.push('same');
   if(!entry&&sameDigit&&(s.notes[i]&(1<<(sameDigit-1))))classes.push('notePeer');if(i===selected)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
-  if(hintStep){const step=hintStep.steps[hintStep.index];if(step&&step.focus&&step.focus.includes(i))classes.push('hintFocus');else if(step&&step.support&&step.support.includes(i))classes.push('hintSupport');}
+  if(hintStep){const visual=hintVisual();if(visual.focus.includes(i))classes.push('hintFocus');else if(visual.support.includes(i))classes.push('hintSupport');}
   if(sp.flowerCenters.includes(i))classes.push('flowerCenter');
   let content=`<polygon class="hexShape" points="${pts}"/>`;
   if(sp.flowerCenters.includes(i))content+='<circle class="hexFlower" cx="0" cy="0" r=".78"/><circle class="hexDot" cx="0" cy=".59" r=".075"/>';
@@ -1090,13 +1208,14 @@ function hexBoard(s,sp,bad,related,sameDigit){
     const angle=(j-1)*Math.PI*2/7-Math.PI/2,rx=j===0?0:Math.cos(angle)*.48,ry=j===0?0:Math.sin(angle)*.48;
     content+=`<text class="hexNote${sameDigit===j+1&&prefs.highlightSame?' noteMatch':''}" x="${rx.toFixed(3)}" y="${(ry+.075).toFixed(3)}" text-anchor="middle">${j+1}</text>`;
   }
+  content+=`<text class="hexCoord" x="0" y="-.73" text-anchor="middle">H${i+1}</text>`;
   if(wrongCells.has(i))content+='<text class="hexWrong" x=".48" y="-.38" text-anchor="middle">×</text>';
   pieces.push(`<g class="${classes.join(' ')}" data-cell="${i}" tabindex="0" role="button" aria-label="Шестиугольник ${i+1}, ${entry||'пусто'}${given?', задано':''}" transform="translate(${x.toFixed(3)},${y.toFixed(3)})">${content}</g>`);
  }
  return `<svg class="hexSvg" viewBox="-6.19 -5.63 12.38 11.26" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Септоку, 37 клеток">${pieces.join('')}</svg>`;
 }
 function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,size=sp.size;const board=$('board'),grid=$('boardGrid');
- board.style.setProperty('--n',n);board.style.setProperty('--noteCols',n===9?3:n===6?3:2);board.style.setProperty('--noteRows',n===9?3:2);board.style.setProperty('--noteSize',n===9?'17cqw':n===6?'22cqw':'28cqw');
+ board.style.setProperty('--n',n);board.style.setProperty('--noteCols',n===9?3:n===6?3:2);board.style.setProperty('--noteRows',n===9?3:2);board.style.setProperty('--noteSize',`calc(${n===9?17:n===6?22:28}cqw * var(--note-scale))`);
  const bad=prefs.showConflicts?E.checkConflicts(s.entries,sp):new Set(),sameDigit=prefs.highlightSame?focusDigit:0;
  wrongCells=new Set();if(prefs.checkSolution)for(let i=0;i<size;i++)if(s.entries[i]&&!s.puzzle[i]&&s.entries[i]!==s.solution[i])wrongCells.add(i);
  const related=new Set(prefs.highlightRelated&&selected>=0?sp.same[selected]:[]);
@@ -1107,12 +1226,12 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
  if(sp.id==='septoku')html=hexBoard(s,sp,bad,related,sameDigit);
  else for(let i=0;i<size;i++){
   const r=Math.floor(i/n),c=i%n,entry=s.entries[i],given=!!s.puzzle[i];
-  const classes=['cell'];if((c+1)%sp.mode.bc===0&&c!==n-1)classes.push('boxR');if((r+1)%sp.mode.br===0&&r!==n-1)classes.push('boxB');if(c===n-1)classes.push('endR');if(r===n-1)classes.push('endB');
+  const classes=['cell'];if(r===0)classes.push('firstRow');if(c===0)classes.push('firstCol');if((c+1)%sp.mode.bc===0&&c!==n-1)classes.push('boxR');if((r+1)%sp.mode.br===0&&r!==n-1)classes.push('boxB');if(c===n-1)classes.push('endR');if(r===n-1)classes.push('endB');
   if(prefs.highlightRelated&&sp.id==='disjoint'&&selected>=0&&r%3===Math.floor(selected/n)%3&&c%3===selected%n%3)classes.push('disjointPeer');
   if(sp.id==='parity'&&sp.parities[i])classes.push(sp.parities[i]===1?'parityOdd':'parityEven');
   if(sp.id==='hyper'&&[1,2,3,5,6,7].includes(r)&&[1,2,3,5,6,7].includes(c))classes.push('hypCell');
   if(given)classes.push('given');if(related.has(i))classes.push('related');if(prefs.highlightSame&&entry&&sameDigit&&entry===sameDigit&&i!==selected)classes.push('same');if(!entry&&sameDigit&&(s.notes[i]&(1<<(sameDigit-1))))classes.push('notePeer');if(i===selected)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
-  if(hintStep){const step=hintStep.steps[hintStep.index];if(step&&step.focus&&step.focus.includes(i))classes.push('hintFocus');else if(step&&step.support&&step.support.includes(i))classes.push('hintSupport');}
+  if(hintStep){const visual=hintVisual();if(visual.focus.includes(i))classes.push('hintFocus');else if(visual.support.includes(i))classes.push('hintSupport');}
   const cageId=sp.cageAt[i], cage=cageId>=0?sp.cages[cageId]:null, topLeft=cage&&cage.cells[0]===i;
   if(topLeft)classes.push('hasCage');
   const value=entry?`<span class="digit">${entry}</span>`:`<span class="notes">${Array.from({length:n},(_,k)=>(s.notes[i]&(1<<k))?`<span class="${sameDigit===k+1&&prefs.highlightSame?'noteMatch':''}">${k+1}</span>`:'<span></span>').join('')}</span>`;
@@ -1134,21 +1253,41 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
 function applyPreferences(){
  for(const k of Object.keys(PREF_DEFAULTS)){const el=$(k);if(el)el.checked=prefs[k];}
  $('autoClean').checked=autoClean;
+ $('coordMode').querySelectorAll('[data-coord]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coord===prefs.coordMode)));
  $('timer').parentElement.hidden=!prefs.showTimer;
  $('numberPad').classList.toggle('showCounts',prefs.showRemaining);
  document.body.classList.toggle('hint-motion-off',!prefs.animateHints);
+ document.body.classList.toggle('coord-soft',prefs.coordMode==='soft');
+ document.body.classList.toggle('coord-off',prefs.coordMode==='off');
+ document.body.dataset.accent=prefs.accent;document.body.classList.toggle('notes-small',prefs.noteSize==='small');document.body.classList.toggle('notes-large',prefs.noteSize==='large');
+ document.body.classList.toggle('highlight-soft',prefs.highlightStrength==='soft');document.body.classList.toggle('highlight-strong',prefs.highlightStrength==='strong');
+ for(const [id,attr,value] of [['accentPalette','data-accent',prefs.accent],['noteSizeMode','data-note-size',prefs.noteSize],['highlightStrength','data-strength',prefs.highlightStrength]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===value)));
  renderBoard();renderBottom();
 }
 function resetHintCamera(){
  const board=$('board');board.classList.remove('hintTour');board.style.setProperty('--cam-zoom','1');board.style.setProperty('--cam-x','0%');board.style.setProperty('--cam-y','0%');$('hintCue').hidden=true;
+}
+function hintVisual(){
+ if(!hintStep)return {focus:[],support:[]};const step=hintStep.steps[hintStep.index]||{};
+ const fact=step.facts&&step.facts[hintFactFocus];
+ return fact?{focus:[fact.cell],support:fact.source||[]}:{focus:step.focus||[],support:step.support||[]};
+}
+function renderHintFacts(step){
+ const area=$('hintFacts');if(!step.facts||!step.facts.length){area.hidden=true;area.replaceChildren();return;}
+ area.hidden=false;area.replaceChildren();
+ step.facts.forEach((fact,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='hintFact';b.dataset.fact=String(i);b.setAttribute('aria-pressed',String(i===hintFactFocus));
+  const label=document.createElement('b'),why=document.createElement('span');label.textContent=fact.label;why.textContent=fact.why;
+  b.append(label,why);area.appendChild(b);
+ });
 }
 function updateHintCamera(){
  const board=$('board');if(!hintStep){resetHintCamera();return;}
  const step=hintStep.steps[hintStep.index]||{},sp=spec();if(!sp)return;
  // A clue is only useful when BOTH the target and the digits justifying it
  // remain on screen. The previous camera calculation only looked at focus.
- const focus=(step.focus||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<sp.size);
- const support=(step.support||[]).filter(i=>Number.isInteger(i)&&i>=0&&i<sp.size);
+ const visual=hintVisual();const focus=visual.focus.filter(i=>Number.isInteger(i)&&i>=0&&i<sp.size);
+ const support=visual.support.filter(i=>Number.isInteger(i)&&i>=0&&i<sp.size);
  const cells=[...new Set([...focus,...support])];
  if(!cells.length&&Number.isInteger(hintStep.cell)&&hintStep.cell>=0)cells.push(hintStep.cell);
  if(!cells.length){resetHintCamera();return;}
@@ -1180,7 +1319,7 @@ function updateHintCamera(){
  const focusName=focus.length===1?(sp.id==='septoku'?'шестиугольник №'+(focus[0]+1):cellName(sp,focus[0])):focus.length+' клетки · '+step.heading.replace(/^\d+\.\s*/, '');
  $('hintCue').textContent='◎ '+focusName;$('hintCue').hidden=false;
 }
-function closeHintCoach(){hintStep=null;document.body.classList.remove('hint-mode');resetHintCamera();renderBoard();renderBottom();window.dispatchEvent(new Event('resize'));}
+function closeHintCoach(){hintFactFocus=-1;hintStep=null;document.body.classList.remove('hint-mode');resetHintCamera();renderBoard();renderBottom();window.dispatchEvent(new Event('resize'));}
 window.SudokuHintClose=closeHintCoach;
 function renderBottom(){const s=session();if(!s)return;
  document.body.classList.toggle('hint-mode',!!hintStep);
@@ -1194,8 +1333,8 @@ function renderBottom(){const s=session();if(!s)return;
   const step=hintStep.steps[hintStep.index];
   $('hintCounter').textContent=`Шаг ${hintStep.index+1} из ${hintStep.steps.length}`;
   $('hintType').textContent=hintStep.title;$('hintTitle').textContent=step.heading;
-  const focuses=(step.focus||[]),supports=(step.support||[]);$('hintFlightLabel').textContent=focuses.length===1?'1 клетка в фокусе':focuses.length?focuses.length+' клеток выделено':supports.length+' опорных клеток';
-  $('hintDescription').textContent=step.text;
+  const visual=hintVisual(),focuses=visual.focus,supports=visual.support;$('hintFlightLabel').textContent=focuses.length===1?'1 клетка в фокусе':focuses.length?focuses.length+' клеток выделено':supports.length+' опорных клеток';
+  $('hintDescription').textContent=step.text;renderHintFacts(step);
   if(hintStep.kind==='reveal'){
    if(hintStep.revealed&&hintStep.index===hintStep.steps.length-1){$('hintDescription').textContent=`Ответ из решения: в клетке нужно поставить ${hintStep.digit}. Это раскрытая цифра, а не логическое доказательство.`;}
    apply.textContent=hintStep.revealed?(hintStep.digit?`✓ Поставить ${hintStep.digit}`:'✓ Вписать'):'🔓 Показать цифру';
@@ -1213,32 +1352,39 @@ function inputDigit(d){const s=session();if(!s)return;focusDigit=d;if(selected<0
   storeAction();s.notes[selected]^=bit;
  }else{
   const value=s.entries[selected]===d?0:d;if(s.entries[selected]===value&&s.notes[selected]===0)return;
-  storeAction();if(s.entries[selected]&&s.entries[selected]!==value)s.bans=Array(s.entries.length).fill(0);s.entries[selected]=value;s.notes[selected]=0;
+  storeAction();if(s.entries[selected]&&s.entries[selected]!==value)s.bans=Array(s.entries.length).fill(0);s.entries[selected]=value;s.notes[selected]=0;s.won=false;if(value&&value!==s.solution[selected])s.mistakes=(Number(s.mistakes)||0)+1;
   if(value&&autoClean){const sp=spec();for(const [i,num] of E.noteRemovalTargets(selected,value,sp))s.notes[i]&=~(1<<(num-1));}
  }
- clearCheck();save();renderBoard();renderBottom();
- if(s.entries.every(Boolean)&&!E.checkConflicts(s.entries,spec()).size&&s.entries.every((v,i)=>v===s.solution[i]))toast('Головоломка решена!','good');
+ clearCheck();save();renderBoard();renderBottom();finishIfSolved();
 }
-function erase(){const s=session();if(!s||selected<0||s.puzzle[selected])return;if(!s.entries[selected]&&!s.notes[selected])return;focusDigit=0;storeAction();s.entries[selected]=0;s.notes[selected]=0;s.bans=Array(s.entries.length).fill(0);clearCheck();save();renderBoard();renderBottom();}
+
+function solvedNow(s){return s.entries.every(Boolean)&&!E.checkConflicts(s.entries,spec()).size&&s.entries.every((v,i)=>v===s.solution[i]);}
+function openVictory(){const s=session();if(!s||$('sudokuVictoryBackdrop').hidden===false)return;const m=E.MODES.find(x=>x.id===currentMode);$('victoryTime').textContent=timeText(s.elapsed||0);$('victoryHints').textContent=String(Number(s.hintsUsed)||0);$('victoryErrors').textContent=String(Number(s.mistakes)||0);$('sudokuVictoryDescription').textContent=`${m?m.name:'Головоломка'} · ${DIFF_NAMES[s.difficulty]||''}. Все клетки заполнены правильно.`; $('sudokuVictoryBackdrop').hidden=false;}
+function closeVictory(){const el=$('sudokuVictoryBackdrop');if(el)el.hidden=true;}
+window.SudokuVictoryClose=closeVictory;window.SudokuVictoryNew=()=>{closeVictory();return startNew(false);};
+function finishIfSolved(){const s=session();if(!s)return;const solved=s.entries.every(Boolean)&&solvedNow(s);if(solved&&!s.won){s.won=true;logVictory(s);save();renderBottom();toast('Головоломка решена!','good');openVictory();}else if(!solved&&s.won){s.won=false;save();}}
+
+function erase(){const s=session();if(!s||selected<0||s.puzzle[selected])return;if(!s.entries[selected]&&!s.notes[selected])return;focusDigit=0;storeAction();s.entries[selected]=0;s.notes[selected]=0;s.bans=Array(s.entries.length).fill(0);s.won=false;clearCheck();save();renderBoard();renderBottom();}
 function selectCell(i){const s=session();if(!s)return;selected=i;s.selected=i;focusDigit=s.entries[i]||0;save();renderBoard();}
 function undo(redo=false){const s=session(),h=history[currentMode];if(!s||!h)return;
  const stack=redo?h.redo:h.undo,other=redo?h.undo:h.redo;if(!stack.length)return;other.push(snap());fromSnap(stack.pop());}
 function checkAnswer(auto=false){const s=session();if(!s)return;wrongCells=new Set();for(let i=0;i<s.entries.length;i++)if(s.entries[i]&&s.entries[i]!==s.solution[i]&&!s.puzzle[i])wrongCells.add(i);
- checked=true;renderBoard();renderBottom();if(!auto){if(wrongCells.size)toast('Неверные цифры подсвечены красным. Пустые клетки не раскрываются.','error');else toast(s.entries.every(Boolean)?'Поздравляем! Головоломка решена.':'Все введённые цифры совпадают с решением.','good');}}
-function requestHint(){const s=session();if(!s||busy)return;
+ checked=true;renderBoard();renderBottom();if(!auto){if(wrongCells.size)toast('Неверные цифры подсвечены красным. Пустые клетки не раскрываются.','error');else toast(s.entries.every(Boolean)?'Поздравляем! Головоломка решена.':'Все введённые цифры совпадают с решением.','good');}if(!wrongCells.size)finishIfSolved();}
+function requestHint(){const s=session();if(!s||busy||s.won)return;
  let next=E.getHint(s.entries,spec(),s.solution,selected,s.bans||[],s.notes||[],[...hintCycleSeen]);
  if(!next){
   toast('Других доступных подсказок пока нет. Примени найденный ход или измени цифры/заметки, чтобы продолжить.','good');
   return;
  }
- hintStep=next;
+ hintStep=next;hintFactFocus=-1;
+ s.hintsUsed=(Number(s.hintsUsed)||0)+1; save();
  if(Number.isInteger(next.cell)&&next.cell>=0&&next.kind!=='error')hintCycleSeen.add(next.cell);
  // Do not change the player's cursor just because a hint was requested.
  renderBoard();renderBottom();document.body.classList.add('hint-mode');
  if(hintStep.kind==='error')toast('В одной из заполненных клеток ошибка. Включи проверку по решению в настройках, чтобы её найти.','error');
 }
 function changeHintStep(dir){if(!hintStep)return;
- hintStep.index=Math.max(0,Math.min(hintStep.steps.length-1,hintStep.index+dir));
+ hintStep.index=Math.max(0,Math.min(hintStep.steps.length-1,hintStep.index+dir));hintFactFocus=-1;
  renderBoard();renderBottom();
 }
 function applyHint(){if(!hintStep||!['placement','reveal','elimination'].includes(hintStep.kind))return;
@@ -1261,7 +1407,7 @@ async function startNew(confirmFirst=true){if(busy)return;
  busy=true;$('newBtn').disabled=true;$('loading').hidden=false;$('generationPct').textContent='Подбираем головоломку…';await new Promise(r=>setTimeout(r,25));
  try{
   const s=await E.generatePuzzle(currentMode,currentDifficulty,pct=>{$('generationPct').textContent='Проверяем единственность решения · '+pct+'%';});
-  sessions[currentMode]=s;history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;clearCheck();save();refresh();toast('Новая задача создана. Решение единственно. '+(s.logic&&s.logic.remaining?'После базовых шагов остаётся '+s.logic.remaining+' клеток.':''),'good');
+  sessions[currentMode]=s;logStart(s);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeVictory();clearCheck();save();refresh();toast('Новая задача создана. Решение единственно. '+(s.logic&&s.logic.remaining?'После базовых шагов остаётся '+s.logic.remaining+' клеток.':''),'good');
  }catch(err){console.error(err);toast('Не удалось создать задачу: '+err.message,'error');}
  finally{busy=false;$('newBtn').disabled=false;$('loading').hidden=true;renderBeacons();}
 }
@@ -1270,9 +1416,9 @@ async function selectMode(id){if(busy)return;currentMode=id;const s=session();se
  if(s&&DIFF_NAMES[s.difficulty])currentDifficulty=s.difficulty;
  focusDigit=selected>=0&&s?s.entries[selected]||0:0;clearCheck();$('gallery').hidden=true;$('modeRules').open=true;save();if(!s)await startNew(false);else refresh();}
 async function resetCurrent(){const s=session();if(!s)return;if(s.entries.some((d,i)=>d&&!s.puzzle[i])&&!await window.SudokuConfirm({heading:'Начать задачу заново?',message:'Все введённые цифры, заметки и логические исключения будут очищены. Исходная задача останется той же.',action:'Начать заново',danger:true,icon:'↺'}))return;
- storeAction();s.entries=s.puzzle.slice();s.notes=Array(s.entries.length).fill(0);s.bans=Array(s.entries.length).fill(0);clearCheck();save();renderBoard();renderBottom();toast('Введённые цифры и заметки очищены.');}
+ storeAction();s.entries=s.puzzle.slice();s.notes=Array(s.entries.length).fill(0);s.bans=Array(s.entries.length).fill(0);s.hintsUsed=0;s.mistakes=0;s.elapsed=0;s.won=false;closeVictory();clearCheck();save();renderBoard();renderBottom();toast('Введённые цифры и заметки очищены.');}
 function exportProgress(){try{
- const payload={type:'sudoku-lab-export',version:1,sessions,currentMode,currentDifficulty,prefs,autoClean,light};if(window.SudokuNative?.saveExport){window.SudokuNative.saveExport(JSON.stringify(payload));toast('Открылось системное сохранение файла.','good');return;}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),link=document.createElement('a'),url=URL.createObjectURL(blob);
+ const payload={type:'sudoku-lab-export',version:1,sessions,currentMode,currentDifficulty,prefs,autoClean,light,stats};if(window.SudokuNative?.saveExport){window.SudokuNative.saveExport(JSON.stringify(payload));toast('Открылось системное сохранение файла.','good');return;}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),link=document.createElement('a'),url=URL.createObjectURL(blob);
  link.href=url;link.download='sudoku-progress-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Файл с прогрессом создан.','good');
  }catch(err){toast('Не удалось экспортировать прогресс.','error');}}
 async function importProgress(file){if(!file)return;
@@ -1281,9 +1427,9 @@ async function importProgress(file){if(!file)return;
   const valid={};for(const [id,s] of Object.entries(data.sessions)){
    const m=E.MODES.find(x=>x.id===id);if(!m||!s||!Array.isArray(s.puzzle)||s.puzzle.length!==(m.size||m.n*m.n)||!Array.isArray(s.solution)||s.solution.length!==(m.size||m.n*m.n)||!Array.isArray(s.notes)||s.notes.length!==(m.size||m.n*m.n)||!Array.isArray(s.entries)||s.entries.length!==(m.size||m.n*m.n))continue;
    if(s.puzzle.some((v,i)=>v&&v!==s.solution[i]))continue;
-   valid[id]={...s,bans:Array.isArray(s.bans)&&s.bans.length===s.puzzle.length?s.bans:Array(s.puzzle.length).fill(0),parities:Array.isArray(s.parities)&&s.parities.length===s.puzzle.length?s.parities:[],beacons:validBeacons(s)};
+   valid[id]={...s,bans:Array.isArray(s.bans)&&s.bans.length===s.puzzle.length?s.bans:Array(s.puzzle.length).fill(0),parities:Array.isArray(s.parities)&&s.parities.length===s.puzzle.length?s.parities:[],beacons:validBeacons(s),hintsUsed:Number(s.hintsUsed)||0,mistakes:Number(s.mistakes)||0,won:s.entries.every((v,i)=>v&&v===s.solution[i])};
   }
-  if(!Object.keys(valid).length)throw Error('Нет подходящих задач');sessions=valid;history={};if(E.MODES.some(x=>x.id===data.currentMode))currentMode=data.currentMode;currentDifficulty=DIFF_NAMES[data.currentDifficulty]?data.currentDifficulty:'medium';if(data.prefs&&typeof data.prefs==='object')for(const key of Object.keys(PREF_DEFAULTS))if(typeof data.prefs[key]==='boolean')prefs[key]=data.prefs[key];selected=-1;clearCheck();save();refresh();toast('Прогресс восстановлен.','good');
+  if(!Object.keys(valid).length)throw Error('Нет подходящих задач');sessions=valid;if(data.stats)stats=cleanStats(data.stats);history={};if(E.MODES.some(x=>x.id===data.currentMode))currentMode=data.currentMode;currentDifficulty=DIFF_NAMES[data.currentDifficulty]?data.currentDifficulty:'medium';if(data.prefs&&typeof data.prefs==='object'){for(const key of Object.keys(PREF_DEFAULTS))if(typeof data.prefs[key]==='boolean')prefs[key]=data.prefs[key];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];}selected=-1;focusDigit=0;closeVictory();clearCheck();save();refresh();applyPreferences();toast('Прогресс восстановлен.','good');
  }catch(err){toast('Ошибка импорта: '+err.message,'error');}}
 function wire(){
  $('themeBtn').addEventListener('click',()=>{light=!light;updateTheme();save();});
@@ -1302,6 +1448,7 @@ function wire(){
  $('numberPad').addEventListener('click',e=>{const el=e.target.closest('[data-digit]');if(!el)return;const d=Number(el.dataset.digit);if(heldDigit===d){heldDigit=0;return;}heldDigit=0;inputDigit(d);});
  $('noteBtn').addEventListener('click',()=>{noteMode=!noteMode;renderBoard();});
  $('undoBtn').addEventListener('click',()=>undo());$('redoBtn').addEventListener('click',()=>undo(true));$('eraseBtn').addEventListener('click',erase);
+ $('hintFacts').addEventListener('click',e=>{const b=e.target.closest('[data-fact]');if(!b||!hintStep)return;hintFactFocus=Number(b.dataset.fact);renderBoard();renderBottom();});
  $('hintBtn').addEventListener('click',requestHint);$('hintNext').addEventListener('click',()=>changeHintStep(1));$('hintPrev').addEventListener('click',()=>changeHintStep(-1));$('hintApply').addEventListener('click',applyHint);$('resetBtn').addEventListener('click',resetCurrent);
  $('beaconCreate').addEventListener('click',createBeacon);
  $('beaconList').addEventListener('click',e=>{const restore=e.target.closest('[data-beacon-restore]'),remove=e.target.closest('[data-beacon-remove]');if(restore)restoreBeacon(Number(restore.dataset.beaconRestore));else if(remove)removeBeacon(Number(remove.dataset.beaconRemove));});
@@ -1309,10 +1456,15 @@ function wire(){
  for(const key of Object.keys(PREF_DEFAULTS)){
   const input=$(key);if(!input)continue;input.checked=prefs[key];input.addEventListener('change',e=>{prefs[key]=e.target.checked;save();applyPreferences();});
  }
+ $('coordMode').addEventListener('click',e=>{const b=e.target.closest('[data-coord]');if(!b)return;prefs.coordMode=b.dataset.coord;save();applyPreferences();});
+ for(const [id,attr,key,allowed] of [['accentPalette','data-accent','accent',ACCENTS],['noteSizeMode','data-note-size','noteSize',NOTE_SIZES],['highlightStrength','data-strength','highlightStrength',HIGHLIGHT_STRENGTHS]])$(id).addEventListener('click',e=>{const b=e.target.closest('button['+attr+']');if(!b||!allowed.includes(b.getAttribute(attr)))return;prefs[key]=b.getAttribute(attr);save();applyPreferences();});
  applyPreferences();
+ $('openStats').addEventListener('click',openStats);$('statsClose').addEventListener('click',closeStats);$('statsBackdrop').addEventListener('click',e=>{if(e.target===$('statsBackdrop'))closeStats();});
+ for(const id of ['statsMode','statsDifficulty'])$(id).addEventListener('change',statsView);
+ $('statsReset').addEventListener('click',async()=>{if(!await window.SudokuConfirm({heading:'Очистить статистику?',message:'История побед и запусков будет удалена. Текущие игры, маяки и настройки останутся.',action:'Очистить',danger:true,icon:'▥'}))return;stats={starts:[],wins:[]};save();statsView();});
  $('exportBtn').addEventListener('click',exportProgress);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{await importProgress(e.target.files[0]);e.target.value='';});
  document.addEventListener('keydown',e=>{
-  if(e.target.closest('input,textarea,select'))return;
+  if(!$('statsBackdrop').hidden){if(e.key==='Escape'){e.preventDefault();closeStats();}return;}if(!$('sudokuVictoryBackdrop').hidden||e.target.closest('input,textarea,select'))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo(e.shiftKey);return;}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();undo(true);return;}
   const s=session();if(!s||busy)return;
@@ -1324,10 +1476,10 @@ function wire(){
    let next=selected<0?0:selected+delta;const sp=spec();if(sp.id==='septoku'){const [q,r]=sp.coords[Math.max(0,selected)];const move={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];next=sp.coords.findIndex(([a,b])=>a===q+move[0]&&b===r+move[1]);}if(next>=0&&next<sp.size)selectCell(next);
   }
  });
- setInterval(()=>{if(!document.hidden&&!busy&&session()){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
+ setInterval(()=>{if(!document.hidden&&!busy&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
  window.addEventListener('pagehide',save);
 }
-async function init(){load();wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
+async function init(){load();$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
 init();
 })();
 </script>
@@ -1359,11 +1511,13 @@ init();
  $('rulesQuick').addEventListener('click',()=>showPanel('rules'));
  $('beaconQuick').addEventListener('click',()=>showPanel('beacons'));
  $('optionsQuick').addEventListener('click',()=>showPanel('options'));
+ $('victoryContinue').addEventListener('click',()=>window.SudokuVictoryClose());
+ $('victoryNew').addEventListener('click',()=>window.SudokuVictoryNew());
  for(const id of ['galleryClose','difficultyClose','newGameClose','rulesClose','beaconClose','optionsClose'])$(id).addEventListener('click',closePanels);
  $('hintClose').addEventListener('click',()=>{window.SudokuHintClose?.();});
  shade.addEventListener('click',closePanels);
- window.SudokuAndroidBack = function(){if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}return false;};
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
+ window.SudokuAndroidBack = function(){if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}return false;};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
  $('modeBtn').addEventListener('click',()=>{if(!small())return;queueMicrotask(()=>{if(!gallery.hidden)showPanel('gallery');else if(active==='gallery')closePanels();});});
  // The coach replaces the keypad without covering or dimming the game board.
  $('difficultyBtn').addEventListener('click',()=>{if(small())showPanel('difficulty');else{difficultyGallery.hidden=!difficultyGallery.hidden;$('difficultyBtn').setAttribute('aria-expanded',String(!difficultyGallery.hidden));}});
