@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>Sudoku Lab 6.1 — 12 видов судоку</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.3 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -394,17 +394,45 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
 .hintFacts .hintFact{width:100%;min-width:0;max-width:none;min-height:34px;padding:4px 5px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px;align-items:center;font-size:10px}
 .hintFacts .hintFact b{white-space:nowrap}.hintFacts .hintFact span{white-space:normal;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15;overflow-wrap:anywhere}
 @media (max-width:700px) and (orientation:portrait){body.hint-mode .hintPanel:not([hidden]):has(.hintFacts:not([hidden])){height:clamp(210px,41dvh,310px)}body.hint-mode .hintPanel:has(.hintFacts:not([hidden])) p{max-height:62px}body.hint-mode .hintFacts{max-height:min(132px,24dvh)}}
+
+/* SudokuLab 6.3: custom puzzle designer and rule combination composer */
+.comboRuleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.comboRuleGrid button{min-height:62px;text-align:left;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:720;padding:9px}
+.comboRuleGrid button[aria-pressed=true]{background:var(--accentBg);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.comboRuleGrid .comboSymbol{font-size:23px;color:var(--accent)}
+.customModeLabel input{flex:1;min-width:0;border:1px solid var(--stroke);border-radius:8px;background:var(--surface2);color:var(--fg);padding:9px;font:inherit}
+.customComboTools{margin:8px 0;padding:9px;border:1px solid var(--stroke);border-radius:11px;display:grid;gap:7px;font-size:12px}
+.customComboTools[hidden],.customCageTools[hidden]{display:none}
+.customComboTools label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.customComboTools select{width:auto;max-width:70%;border-radius:9px}
+.customCageTools{padding:9px;background:var(--surface2);border:1px solid var(--stroke2);border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.customCageTools button{min-height:35px;font-size:11px;padding:5px 8px}
+.customCageTools button[aria-pressed=true]{background:var(--accentBg);border-color:var(--accent)}
+.customCageTools label{display:flex;align-items:center;gap:4px;font-size:11px}
+.customCageTools input{width:53px;padding:6px 2px;background:var(--bg);color:var(--fg);border:1px solid var(--stroke2);border-radius:7px}
+#customCageCoverage{font-size:10px;color:var(--muted);width:100%}
+.customCell.cagePaint{background:var(--accentBg)!important;box-shadow:inset 0 0 0 2px var(--accent)}
+.customCell.caged{border-color:var(--gold);outline:1px dashed var(--gold);outline-offset:-3px}
+.customCell .customSum{position:absolute;top:1px;left:2px;z-index:2;font-size:clamp(7px,2vw,10px);color:var(--gold);pointer-events:none}
+.customGrid.hexEditor{display:block;width:min(100%,360px);height:auto;aspect-ratio:1/1;border:0;background:transparent}
+.customHexSvg{width:100%;height:100%;display:block}
+.customHexCell{cursor:pointer;outline:none}.customHexCell polygon{fill:var(--surface2);stroke:var(--stroke2);stroke-width:.05}.customHexCell.active polygon{fill:var(--accentBg);stroke:var(--accent);stroke-width:.13}
+.customHexCell text{font-size:.64px;fill:var(--fg);font-weight:800;pointer-events:none}.customHexCell .hexSmall{font-size:.24px;fill:var(--muted)}
+.customRecord nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.customLibraryTools{margin:10px 0}.customLibraryTools button{width:100%;font-size:12px}
+.customRecord button{min-width:0}
 </style>
 </head>
 <body>
 <main>
- <header class="header"><div class="brand"><div class="overline">offline · sudoku lab</div><h1>Генератор судоку</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div><button id="themeBtn" class="themeBtn" type="button">☀ Светлая</button></header>
+ <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div><button id="themeBtn" class="themeBtn" type="button">☀ Светлая</button></header>
  <section class="setup" aria-label="Генератор"><button class="modeBtn" id="modeBtn" type="button" aria-expanded="false" aria-controls="gallery"><span class="modeIcon" id="modeIcon">▦</span><span class="modeText"><span class="overLabel">Вид судоку</span><span id="modeName">Классика</span></span><span class="chevron">⌄</span></button><button id="difficultyBtn" class="difficultyBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="difficultyGallery"><span class="diffDot">●</span><span class="diffText"><small>Сложность</small><strong id="difficultyName">Средняя</strong></span><span class="chevron">⌄</span></button><button id="newBtn" class="newBtn" type="button">↻ Новая</button></section>
  <section id="newGameGallery" class="newGameGallery" hidden role="dialog" aria-label="Действия с игрой"><div class="galleryTitle"><strong>Новая игра</strong><button class="panelX" id="newGameClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбери действие. Текущая игра сохранена, пока ты не подтвердил замену.</p><div class="gameChoiceGrid"><button type="button" class="gameChoiceCard primary" id="createPuzzle"><span class="choiceIcon">✧</span><span><strong>Создать новую</strong><small>Текущий вид и выбранная сложность. Заменит текущую задачу этого вида.</small></span><b>›</b></button><button type="button" class="gameChoiceCard" id="restartPuzzle"><span class="choiceIcon">↺</span><span><strong>Начать заново</strong><small>Вернуть исходное поле, очистить цифры и заметки.</small></span><b>›</b></button></div><div class="seedTools">
-  <div class="seedHeading"><strong>Коды головоломок</strong><small>Одинаковый seed даёт одинаковую задачу в v6.2</small></div>
+  <div class="seedHeading"><strong>Коды головоломок</strong><small>SL1 — классические режимы; SL2 — комбо правил</small></div>
   <div class="seedCurrent"><code id="currentSeed">Код появится после генерации</code><button id="copySeed" type="button">Копировать</button></div>
   <label class="seedLabel" for="seedInput">Ввести seed друга или свою предыдущую задачу</label>
   <div class="seedInputRow"><input id="seedInput" type="text" placeholder="SL1:classic:hard:AB12CD34" autocapitalize="off" spellcheck="false" maxlength="90"><button type="button" id="loadSeed">Создать по коду</button></div>
+  <button type="button" class="gameChoiceCard" id="openCombo"><span class="choiceIcon">✧</span><span><strong>Комбо правил</strong><small>Совместить дополнительное ограничение и чётность; сгенерировать по seed</small></span><b>›</b></button>
   <button type="button" class="gameChoiceCard" id="openCustom"><span class="choiceIcon">✎</span><span><strong>Своя головоломка</strong><small>Редактор заданных цифр, проверка решения и библиотека задач</small></span><b>›</b></button>
  </div></section>
  <section id="difficultyGallery" class="difficultyGallery" hidden role="dialog" aria-label="Выбор сложности"><div class="galleryTitle"><strong>Уровень сложности</strong><button class="panelX" id="difficultyClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбирай уровень для следующей задачи. Текущая игра не изменится, пока не нажмёшь «Новая».</p><div id="difficultyGrid" class="difficultyGrid"></div></section>
@@ -440,8 +468,8 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
  <div id="message" class="message" role="status" aria-live="polite">Прогресс сохраняется автоматически.</div>
  <details><summary>Управление и сохранения</summary><p><strong>Управление:</strong> выберите клетку и нажмите цифру. Режим ✎ включает заметки. Красным подсвечиваются нарушения правил. Переключатель «Проверять по решению» в настройках выделяет неправильные цифры при вводе, не показывая ответы. Кнопка «Разобрать следующий ход» объясняет логические ходы прямо на поле. Вычёркивание предлагается только тогда, когда соответствующая цифра уже есть в твоих заметках. Кнопками «Дальше» и «Назад» можно идти по рассуждению. Если доступные приёмы не дают хода, прямой ответ можно раскрыть отдельно. Цифра не ставится автоматически. Можно отменять ходы и включить удаление кандидатов из связанных клеток.</p><p><strong>Сохранение:</strong> отдельный прогресс для каждого вида, без сети. Можно поставить до трёх маяков, сделать несколько пробных ходов и вернуть поле к выбранному маяку (заметки и исключения также восстановятся). Маяки сохраняются вместе с игрой и входят в экспорт. Если браузер не разрешает локальное хранилище для HTML-файлов, используйте экспорт.</p><div class="supportActions"><button id="exportBtn" type="button">↓ Экспорт прогресса</button><button id="importBtn" type="button">↑ Импорт прогресса</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></details>
  <div class="fineprint">Каждая сгенерированная задача проверяется на единственное решение. Двенадцать режимов, шесть уровней. Для классических «Эксперта» и «Мастера» используются преобразованные схемы действительно сложных задач. Для остальных режимов уровень определяется плотностью подсказок и количеством оставшихся клеток после базовых логических приёмов: это оценка, а не гарантия определённой техники.</div></section>
- <section class="statsBackdrop" id="statsBackdrop" hidden role="dialog" aria-modal="true" aria-label="Статистика Sudoku Lab">
- <div class="statsWindow"><header class="statsHeader"><div><span class="statsOverline">Sudoku Lab · результаты</span><h2>Статистика</h2></div><button type="button" id="statsClose" class="panelX" aria-label="Закрыть статистику">✕</button></header>
+ <section class="statsBackdrop" id="statsBackdrop" hidden role="dialog" aria-modal="true" aria-label="Статистика SudokuLab">
+ <div class="statsWindow"><header class="statsHeader"><div><span class="statsOverline">SudokuLab · результаты</span><h2>Статистика</h2></div><button type="button" id="statsClose" class="panelX" aria-label="Закрыть статистику">✕</button></header>
  <p class="statsIntro">Результаты записываются с версии 6.1. Старые игры и маяки останутся на месте.</p>
  <div class="statsFilters"><label>Режим<select id="statsMode" aria-label="Фильтр по разновидности"></select></label><label>Сложность<select id="statsDifficulty" aria-label="Фильтр по сложности"></select></label></div>
  <div class="statsMetrics" id="statsMetrics"></div>
@@ -450,17 +478,29 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
  <button id="statsReset" type="button" class="statsReset">Очистить только статистику</button>
  </div>
  </section>
+<section class="customBackdrop" id="comboBackdrop" hidden role="dialog" aria-modal="true" aria-label="Конструктор комбо">
+ <div class="customWindow"><header class="customHeader"><div><span class="statsOverline">SudokuLab · конструктор</span><h2>Комбо правил</h2></div><button id="comboClose" class="panelX" type="button">✕</button></header>
+ <p class="customIntro">Выбери одно дополнительное правило и объедини его с чётностью ○ / □. Эти ограничения действуют одновременно; генератор проверяет единственность решения.</p>
+ <div class="comboRuleGrid" id="comboRuleGrid"></div><p id="comboSummary" class="customStatus"></p>
+ <button id="comboGenerate" class="customSave" type="button">✧ Создать комбо</button><button id="comboResume" class="gameChoiceCard" type="button" hidden><span class="choiceIcon">↩</span><span><strong>Продолжить комбо</strong><small>Вернуться к текущей задаче без потери прогресса</small></span><b>›</b></button>
+ <button id="comboEdit" class="gameChoiceCard" type="button"><span class="choiceIcon">✎</span><span><strong>Своя задача с комбо</strong><small>Ввести свои цифры и метки, проверить уникальность</small></span><b>›</b></button>
+ </div>
+</section>
 <section class="customBackdrop" id="customBackdrop" hidden role="dialog" aria-modal="true" aria-label="Редактор своих судоку">
  <div class="customWindow">
-  <header class="customHeader"><div><span class="statsOverline">Sudoku Lab · своя задача</span><h2>Редактор судоку</h2></div><button id="customClose" class="panelX" type="button" aria-label="Закрыть">✕</button></header>
-  <p class="customIntro">Введи начальные цифры. Пустую клетку оставь пустой. Проверка убедится, что задача имеет ровно одно решение.</p>
+  <header class="customHeader"><div><span class="statsOverline">SudokuLab · своя задача</span><h2>Редактор судоку</h2></div><button id="customClose" class="panelX" type="button" aria-label="Закрыть">✕</button></header>
+  <p class="customIntro">Создавай свои условия, загружай ранее сохранённые задачи и проверяй единственность решения.</p>
+  <label class="customModeLabel">Название <input id="customName" maxlength="48" placeholder="Мой сложный судоку" type="text"></label>
   <label class="customModeLabel">Правила <select id="customMode" aria-label="Режим пользовательской задачи"></select></label>
-  <p class="customLimitation">Поддерживаются классическое, диагональное, шахматные ограничения, гипер, без соседних, одинаковые места, чёт/нечёт, 6×6 и 4×4. Для киллера и септодоку пока доступно воспроизведение по seed.</p>
+  <p class="customLimitation">Можно редактировать все 12 режимов и комбо. Для киллера сначала создай пунктирные области с суммами; в септодоку используй шестиугольное поле.</p>
+  <div id="customComboTools" class="customComboTools" hidden><label>Дополнительное правило <select id="customComboRule"></select></label><span>+ чётность ○ / □</span></div>
+  <div id="customCageTools" class="customCageTools" hidden><button type="button" id="customCageToggle" aria-pressed="false">▧ Выбрать клетки области</button><label>Сумма <input id="customCageSum" type="number" min="1" max="45" inputmode="numeric" value="10"></label><button type="button" id="customCageAdd">＋ Создать</button><button type="button" id="customCageRemove">✕ Удалить область</button><div id="customCageCoverage"></div></div>
   <div class="customTools"><button id="customFromCurrent" type="button">Из текущей игры</button><button id="customClear" type="button">Очистить поле</button><button id="customParityToggle" type="button" hidden aria-pressed="false">○ / □ Метки: выкл</button></div>
   <div id="customGrid" class="customGrid" role="grid" aria-label="Заданные цифры"></div>
   <div id="customKeypad" class="customKeypad"></div>
   <p id="customStatus" class="customStatus" role="status">Выбери клетку, затем цифру. Задачи с несколькими решениями не сохраняются.</p>
   <button type="button" id="customSave" class="customSave">✓ Проверить и сохранить</button>
+  <div class="customLibraryTools"><button id="customImportBtn" type="button">↑ Импорт своей задачи</button><input id="customImportFile" type="file" accept=".json,application/json" hidden></div>
   <div class="statsSectionTitle">Мои головоломки <span id="customLibraryCount"></span></div>
   <div id="customLibrary" class="customLibrary"></div>
  </div>
@@ -552,6 +592,7 @@ const MODES = [
  {id:'mini4',name:'Судоку 4×4',short:'4×4',emoji:'4',n:4,br:2,bc:2,desc:'Цифры 1–4, блоки 2×2'},
  {id:'disjoint',name:'Дизъюнктные группы',short:'Одинаковые места',emoji:'⊞',n:9,br:3,bc:3,desc:'Одноимённые позиции в девяти блоках содержат 1–9'},
  {id:'parity',name:'Чётное и нечётное',short:'Чёт / нечёт',emoji:'◉',n:9,br:3,bc:3,desc:'Круги — нечётные, квадраты — чётные цифры'},
+ {id:'combo',name:'Комбинация правил',short:'Комбо',emoji:'✧',n:9,br:3,bc:3,desc:'Чётность плюс выбранное дополнительное правило'},
 ];
 let randomSource=Math.random;
 const random=(n)=>Math.floor(randomSource()*n);
@@ -569,17 +610,25 @@ function makeSeptokuSpec(mode){
  const same=Array.from({length:size},(_,i)=>{const a=new Set();for(const gi of groupIds[i])for(const j of groups[gi])if(j!==i)a.add(j);return [...a];});
  return {id:'septoku',mode,n,size,groups,groupIds,extra:Array.from({length:size},()=>[]),orth:Array.from({length:size},()=>[]),same,cages:[],cageAt:Array(size).fill(-1),coords,flowerCenters:SEPTO_DATA.centers,flowers};
 }
-function makeSpec(id,cages=null,parities=null){
+const COMBO_STRUCTURES=['diagonal','antiKnight','antiKing','hyper','nonconsecutive','disjoint'];
+function comboValidated(rules){
+ const extra=Array.isArray(rules)?rules:[];
+ const structural=extra.filter(v=>COMBO_STRUCTURES.includes(v));
+ if(structural.length!==1||extra.length!==2||!extra.includes('parity'))throw Error('Комбо: одно специальное правило и чётность');
+ return [structural[0],'parity'];
+}
+function makeSpec(id,cages=null,parities=null,comboRules=null){
  const mode=MODES.find(m=>m.id===id);if(!mode)throw Error('Unknown mode');
  if(id==='septoku')return makeSeptokuSpec(mode);
+ const rules=id==='combo'?comboValidated(comboRules):[id],has=rule=>rules.includes(rule);
  const {n,br,bc}=mode, size=n*n, groups=[];
  const add=g=>groups.push(g);
  for(let r=0;r<n;r++)add(Array.from({length:n},(_,c)=>r*n+c));
  for(let c=0;c<n;c++)add(Array.from({length:n},(_,r)=>r*n+c));
  for(let r0=0;r0<n;r0+=br)for(let c0=0;c0<n;c0+=bc){const g=[];for(let r=r0;r<r0+br;r++)for(let c=c0;c<c0+bc;c++)g.push(r*n+c);add(g);}
- if(id==='diagonal'){add(Array.from({length:n},(_,i)=>i*n+i));add(Array.from({length:n},(_,i)=>i*n+n-1-i));}
- if(id==='disjoint')for(let dr=0;dr<3;dr++)for(let dc=0;dc<3;dc++){const g=[];for(let br0=0;br0<3;br0++)for(let bc0=0;bc0<3;bc0++)g.push((3*br0+dr)*9+3*bc0+dc);add(g);}
- if(id==='hyper')for(let r0 of [1,5])for(let c0 of [1,5]){const g=[];for(let r=r0;r<r0+3;r++)for(let c=c0;c<c0+3;c++)g.push(r*n+c);add(g);}
+ if(has('diagonal')){add(Array.from({length:n},(_,i)=>i*n+i));add(Array.from({length:n},(_,i)=>i*n+n-1-i));}
+ if(has('disjoint'))for(let dr=0;dr<3;dr++)for(let dc=0;dc<3;dc++){const g=[];for(let br0=0;br0<3;br0++)for(let bc0=0;bc0<3;bc0++)g.push((3*br0+dr)*9+3*bc0+dc);add(g);}
+ if(has('hyper'))for(let r0 of [1,5])for(let c0 of [1,5]){const g=[];for(let r=r0;r<r0+3;r++)for(let c=c0;c<c0+3;c++)g.push(r*n+c);add(g);}
  const groupIds=Array.from({length:size},()=>[]);
  groups.forEach((g,gi)=>g.forEach(i=>groupIds[i].push(gi)));
  const extra=Array.from({length:size},()=>[]);
@@ -591,19 +640,20 @@ function makeSpec(id,cages=null,parities=null){
    if(rr<0||rr>=n||cc<0||cc>=n)continue;
    const j=rr*n+cc;
    if(Math.abs(dr)+Math.abs(dc)===1)orth[i].push(j);
-   if(id==='antiKnight'&&((Math.abs(dr)===1&&Math.abs(dc)===2)||(Math.abs(dr)===2&&Math.abs(dc)===1)))extra[i].push(j);
-   if(id==='antiKing'&&Math.abs(dr)===1&&Math.abs(dc)===1)extra[i].push(j);
+   if(has('antiKnight')&&((Math.abs(dr)===1&&Math.abs(dc)===2)||(Math.abs(dr)===2&&Math.abs(dc)===1)))extra[i].push(j);
+   if(has('antiKing')&&Math.abs(dr)===1&&Math.abs(dc)===1)extra[i].push(j);
   }
  }
  const cageAt=Array(size).fill(-1);
- if(id==='killer'&&cages)for(let ci=0;ci<cages.length;ci++)for(const p of cages[ci].cells)cageAt[p]=ci;
+ if(has('killer')&&cages)for(let ci=0;ci<cages.length;ci++)for(const p of cages[ci].cells)cageAt[p]=ci;
  const same=Array.from({length:size},(_,i)=>{
   const s=new Set(extra[i]);for(let gi of groupIds[i])for(let j of groups[gi])if(j!==i)s.add(j);
-  if(id==='killer'&&cages&&cageAt[i]>=0)for(let j of cages[cageAt[i]].cells)if(j!==i)s.add(j);
+  if(has('killer')&&cages&&cageAt[i]>=0)for(let j of cages[cageAt[i]].cells)if(j!==i)s.add(j);
   return [...s];
  });
- return {id,mode,n,size,groups,groupIds,extra,orth,same,cages:cages||[],cageAt,parities:parities||Array(size).fill(0)};
+ return {id,mode,n,size,groups,groupIds,extra,orth,same,cages:cages||[],cageAt,parities:parities||Array(size).fill(0),rules};
 }
+function hasRule(spec,rule){return spec.rules?spec.rules.includes(rule):spec.id===rule;}
 function solveCount(grid,spec,maximum=2,budget=40000){
  const {size,n,groups,groupIds,extra,orth,cages,cageAt,id,parities=[]}=spec;
  const used=new Int32Array(groups.length), cageSums=new Int16Array(cages.length), cageUsed=new Int32Array(cages.length), cageEmpty=new Int8Array(cages.length);
@@ -612,7 +662,7 @@ function solveCount(grid,spec,maximum=2,budget=40000){
  for(let i=0;i<size;i++){
   const d=board[i];if(!d)continue;if(!Number.isInteger(d)||d<1||d>n){invalid=true;break;}
   const bit=1<<(d-1);
-  if(id==='parity'&&parities[i]&&d%2!==(parities[i]===1?1:0)){invalid=true;break;}
+  if(hasRule(spec,'parity')&&parities[i]&&d%2!==(parities[i]===1?1:0)){invalid=true;break;}
   for(const gi of groupIds[i]){if(used[gi]&bit){invalid=true;break;}used[gi]|=bit;}
   if(invalid)break;
   const ci=cageAt[i];if(ci>=0){if(cageUsed[ci]&bit){invalid=true;break;}cageUsed[ci]|=bit;cageSums[ci]+=d;cageEmpty[ci]--;if(cageSums[ci]>cages[ci].sum){invalid=true;break;}}
@@ -620,14 +670,14 @@ function solveCount(grid,spec,maximum=2,budget=40000){
  if(invalid)return {count:0,limited:false};
  for(let i=0;i<size;i++)if(board[i]){
   for(let j of extra[i])if(j>i&&board[i]===board[j])return {count:0,limited:false};
-  if(id==='nonconsecutive')for(let j of orth[i])if(j>i&&board[j]&&Math.abs(board[i]-board[j])===1)return {count:0,limited:false};
+  if(hasRule(spec,'nonconsecutive'))for(let j of orth[i])if(j>i&&board[j]&&Math.abs(board[i]-board[j])===1)return {count:0,limited:false};
  }
  for(let ci=0;ci<cages.length;ci++)if(cageEmpty[ci]===0&&cageSums[ci]!==cages[ci].sum)return {count:0,limited:false};
  function candidates(i){
   let mask=all;
-  if(id==='parity'&&parities[i])for(let d=1;d<=n;d++)if(d%2!==(parities[i]===1?1:0))mask&=~(1<<(d-1));for(let gi of groupIds[i])mask &= ~used[gi];
+  if(hasRule(spec,'parity')&&parities[i])for(let d=1;d<=n;d++)if(d%2!==(parities[i]===1?1:0))mask&=~(1<<(d-1));for(let gi of groupIds[i])mask &= ~used[gi];
   for(let j of extra[i])if(board[j])mask&=~(1<<(board[j]-1));
-  if(id==='nonconsecutive')for(let j of orth[i])if(board[j]){
+  if(hasRule(spec,'nonconsecutive'))for(let j of orth[i])if(board[j]){
    const d=board[j];if(d>1)mask &= ~(1<<(d-2));if(d<n)mask &= ~(1<<d);
   }
   const ci=cageAt[i];
@@ -739,12 +789,12 @@ function candidateMasks(board,spec,bans=null){
  for(let i=0;i<spec.size;i++)if(!board[i]){
   let mask=full;
   if(bans)mask&=~(bans[i]||0);
-  if(spec.id==='parity'&&spec.parities[i])for(let d=1;d<=spec.n;d++)if(d%2!==(spec.parities[i]===1?1:0))mask&=~(1<<(d-1));
+  if(hasRule(spec,'parity')&&spec.parities[i])for(let d=1;d<=spec.n;d++)if(d%2!==(spec.parities[i]===1?1:0))mask&=~(1<<(d-1));
   for(const j of spec.same[i])if(board[j])mask&=~(1<<(board[j]-1));
-  if(spec.id==='nonconsecutive')for(const j of spec.orth[i])if(board[j]){
+  if(hasRule(spec,'nonconsecutive'))for(const j of spec.orth[i])if(board[j]){
    const d=board[j];if(d>1)mask &= ~(1<<(d-2));if(d<spec.n)mask &= ~(1<<d);
   }
-  if(spec.id==='killer'&&spec.cageAt[i]>=0){
+  if(hasRule(spec,'killer')&&spec.cageAt[i]>=0){
    const cage=spec.cages[spec.cageAt[i]];let sum=0;const used=new Set();let left=0;
    for(const j of cage.cells)if(board[j]){sum+=board[j];used.add(board[j]);}else if(j!==i)left++;
    for(let d=1;d<=spec.n;d++)if(mask&(1<<(d-1))){
@@ -802,7 +852,7 @@ const targetFor=(id,diff)=>{
  if(id==='disjoint')return [46,41,34,27,21,17][t];
  return [49,43,37,31,22,17][t]+(id==='nonconsecutive'?-6:0);
 };
-async function generatePuzzleCore(id,diff='medium',progress=()=>{}){
+async function generatePuzzleCore(id,diff='medium',progress=()=>{},comboRules=null){
  if(id==='classic'&&(diff==='expert'||diff==='master')){
   const hard=HARD_CLASSIC.find(x=>x.level===diff);
   const pair=transformClassicPuzzle(hard);
@@ -814,9 +864,10 @@ async function generatePuzzleCore(id,diff='medium',progress=()=>{}){
  let best=null,tries=1;
  if(diff==='expert'||diff==='master')tries=id==='mini6'?24:id==='mini4'?5:id==='nonconsecutive'?9:id==='septoku'?4:6;
  for(let attemptNo=0;attemptNo<tries;attemptNo++){
-  const solution=generateSolution(id), cages=id==='killer'?makeCages(solution):[],parities=id==='parity'?(()=>{const a=Array(solution.length).fill(0);const amount=[34,30,26,22,18,14][Math.max(0,DIFF_LEVELS.indexOf(diff))];for(const k of shuffled(Array.from({length:81},(_,i)=>i)).slice(0,amount))a[k]=solution[k]%2?1:2;return a;})():[],spec=makeSpec(id,cages,parities), check=solveCount(solution,spec,2,1000);
+  const baseId=id==='combo'?comboValidated(comboRules)[0]:id;
+  const solution=generateSolution(baseId), cages=id==='killer'?makeCages(solution):[],parities=(id==='parity'||id==='combo')?(()=>{const a=Array(solution.length).fill(0);const amount=[34,30,26,22,18,14][Math.max(0,DIFF_LEVELS.indexOf(diff))];for(const k of shuffled(Array.from({length:81},(_,i)=>i)).slice(0,amount))a[k]=solution[k]%2?1:2;return a;})():[],spec=makeSpec(id,cages,parities,comboRules), check=solveCount(solution,spec,2,1000);
   if(check.count!==1||check.limited)throw Error('Некорректная исходная сетка для '+id);
-  const puzzle=solution.slice(),target=targetFor(id,diff);
+  const puzzle=solution.slice(),target=targetFor(id==='combo'?'parity':id,diff);
   const pairs=[],seen=new Set();
   for(let i of shuffled(Array.from({length:spec.size},(_,i)=>i))){
    if(seen.has(i))continue;
@@ -833,7 +884,7 @@ async function generatePuzzleCore(id,diff='medium',progress=()=>{}){
   for(let pair of pairs){if(given<=target)break;await tryRemove(pair);}
   for(let i of shuffled(Array.from({length:spec.size},(_,i)=>i))){if(given<=target)break;if(puzzle[i])await tryRemove([i]);}
   const logic=basicLogicStats(puzzle,spec);
-  const result={mode:id,difficulty:diff,puzzle,solution,cages,parities,bans:Array(spec.size).fill(0),entries:puzzle.slice(),notes:Array(spec.size).fill(0),selected:-1,elapsed:0,created:Date.now(),clues:given,logic,hintsUsed:0,mistakes:0,won:false};
+  const result={mode:id,difficulty:diff,puzzle,solution,cages,parities,comboRules:id==='combo'?comboValidated(comboRules):[],bans:Array(spec.size).fill(0),entries:puzzle.slice(),notes:Array(spec.size).fill(0),selected:-1,elapsed:0,created:Date.now(),clues:given,logic,hintsUsed:0,mistakes:0,won:false};
   // More unsolved after direct singles = more demanding for a human solver.
   const score=logic.remaining*10+(spec.size-given);
   if(!best||score>best.score)best={score,result};
@@ -846,15 +897,15 @@ function checkConflicts(entries,spec){
  for(const g of spec.groups){const dmap=new Map();for(let i of g){const d=entries[i];if(!d)continue;if(dmap.has(d)){bad.add(i);bad.add(dmap.get(d));}else dmap.set(d,i);}}
  for(let i=0;i<spec.size;i++)if(entries[i]){
   for(const j of spec.extra[i])if(entries[j]===entries[i]){bad.add(i);bad.add(j);}
-  if(spec.id==='nonconsecutive')for(const j of spec.orth[i])if(entries[j]&&Math.abs(entries[j]-entries[i])===1){bad.add(i);bad.add(j);}
+  if(hasRule(spec,'nonconsecutive'))for(const j of spec.orth[i])if(entries[j]&&Math.abs(entries[j]-entries[i])===1){bad.add(i);bad.add(j);}
  }
- if(spec.id==='parity')for(let i=0;i<spec.size;i++)if(entries[i]&&spec.parities[i]&&entries[i]%2!==(spec.parities[i]===1?1:0))bad.add(i);
- if(spec.id==='killer')for(const cage of spec.cages){const sum=cage.cells.reduce((a,i)=>a+entries[i],0),all=cage.cells.every(i=>entries[i]);if(sum>cage.sum||(all&&sum!==cage.sum))cage.cells.forEach(i=>bad.add(i));}
+ if(hasRule(spec,'parity'))for(let i=0;i<spec.size;i++)if(entries[i]&&spec.parities[i]&&entries[i]%2!==(spec.parities[i]===1?1:0))bad.add(i);
+ if(hasRule(spec,'killer'))for(const cage of spec.cages){const sum=cage.cells.reduce((a,i)=>a+entries[i],0),all=cage.cells.every(i=>entries[i]);if(sum>cage.sum||(all&&sum!==cage.sum))cage.cells.forEach(i=>bad.add(i));}
  return bad;
 }
 function noteRemovalTargets(i,d,spec){
  const items=[];for(const j of spec.same[i])items.push([j,d]);
- if(spec.id==='nonconsecutive')for(const j of spec.orth[i]){if(d>1)items.push([j,d-1]);if(d<spec.n)items.push([j,d+1]);}
+ if(hasRule(spec,'nonconsecutive'))for(const j of spec.orth[i]){if(d>1)items.push([j,d-1]);if(d<spec.n)items.push([j,d+1]);}
  return items;
 }
 function unitName(spec,gi){
@@ -867,9 +918,9 @@ function unitName(spec,gi){
  if(gi<2*n)return `столбец ${String.fromCharCode(65+gi-n)}`;
  const base=2*n,boxes=n;
  if(gi<base+boxes){const bc=spec.mode.bc,perRow=n/bc;return `блок ${Math.floor((gi-base)/perRow)+1}–${(gi-base)%perRow+1}`;}
- if(spec.id==='diagonal')return gi===base+boxes?'главная диагональ ↘':'побочная диагональ ↙';
- if(spec.id==='hyper')return `дополнительный квадрат ${gi-(base+boxes)+1}`;
- if(spec.id==='disjoint')return `группа одинаковых позиций ${gi-(base+boxes)+1}`;
+ if(hasRule(spec,'diagonal'))return gi===base+boxes?'главная диагональ ↘':'побочная диагональ ↙';
+ if(hasRule(spec,'hyper'))return `дополнительный квадрат ${gi-(base+boxes)+1}`;
+ if(hasRule(spec,'disjoint'))return `группа одинаковых позиций ${gi-(base+boxes)+1}`;
  return `область ${gi+1}`;
 }
 function cellName(spec,i){return spec.id==='septoku'?`H${i+1}`:`${String.fromCharCode(65+i%spec.n)}${Math.floor(i/spec.n)+1}`;}
@@ -881,13 +932,13 @@ function describeSingleCandidate(board,spec,cell,d,bans){
  const n=spec.n,support=[];const byUnit=new Map();const parityBlocked=[];const other=[];
  for(let k=1;k<=n;k++)if(k!==d){
   const x=explainingExclusion(board,spec,cell,k,bans);support.push(...x.source);
-  if(spec.id==='parity'&&x.reason.startsWith('метка требует')){parityBlocked.push(k);continue;}
+  if(hasRule(spec,'parity')&&x.reason.startsWith('метка требует')){parityBlocked.push(k);continue;}
   const m=x.reason.match(/^(.+?) — там уже есть \d+$/);
   if(m){const unit=m[1];if(!byUnit.has(unit))byUnit.set(unit,[]);byUnit.get(unit).push(k);continue;}
   other.push({digit:k,reason:x.reason});
  }
  const parts=[];
- if(spec.id==='parity'&&spec.parities[cell]){
+ if(hasRule(spec,'parity')&&spec.parities[cell]){
   const allowed=[];for(let k=1;k<=n;k++)if((spec.parities[cell]===1&&k%2===1)||(spec.parities[cell]===2&&k%2===0))allowed.push(k);
   parts.push(`Метка ${spec.parities[cell]===1?'○':'□'} разрешает только ${spec.parities[cell]===1?'нечётные':'чётные'} цифры: ${commaDigits(allowed)}.`);
  }
@@ -903,22 +954,22 @@ function briefExclusion(board,spec,cell,d,bans){
  if(result.source.length===1){
   const other=result.source[0];
   if(board[other]===d)return `${cellName(spec,cell)}: ${d} уже в ${cellName(spec,other)}`;
-  if(spec.id==='nonconsecutive'&&board[other])return `${cellName(spec,cell)}: рядом ${cellName(spec,other)} = ${board[other]}`;
+  if(hasRule(spec,'nonconsecutive')&&board[other])return `${cellName(spec,cell)}: рядом ${cellName(spec,other)} = ${board[other]}`;
  }
- if(spec.id==='parity'&&spec.parities[cell]&&d%2!==(spec.parities[cell]===1?1:0)){
+ if(hasRule(spec,'parity')&&spec.parities[cell]&&d%2!==(spec.parities[cell]===1?1:0)){
   return `${cellName(spec,cell)}: ${d} не подходит по чётности`;
  }
  return `${cellName(spec,cell)}: ${result.reason}`;
 }
 function explainingExclusion(board,spec,cell,d,bans){
- if(spec.id==='parity'&&spec.parities[cell]&&d%2!==(spec.parities[cell]===1?1:0))return {reason:`метка требует ${spec.parities[cell]===1?'нечётную':'чётную'} цифру`,source:[]};
+ if(hasRule(spec,'parity')&&spec.parities[cell]&&d%2!==(spec.parities[cell]===1?1:0))return {reason:`метка требует ${spec.parities[cell]===1?'нечётную':'чётную'} цифру`,source:[]};
  for(const gi of spec.groupIds[cell]){
   const j=spec.groups[gi].find(j=>j!==cell&&board[j]===d);
   if(j!==undefined)return {reason:`${unitName(spec,gi)} — там уже есть ${d}`,source:[j]};
  }
- for(const j of spec.extra[cell])if(board[j]===d)return {reason:spec.id==='antiKnight'?`${d} стоит на ходе коня`:`${d} стоит по диагонали рядом`,source:[j]};
- if(spec.id==='nonconsecutive')for(const j of spec.orth[cell])if(board[j]&&Math.abs(board[j]-d)===1)return {reason:`рядом ${board[j]}, поэтому нельзя ${d}`,source:[j]};
- if(spec.id==='killer'&&spec.cageAt[cell]>=0){const cage=spec.cages[spec.cageAt[cell]];return {reason:`ограничение суммы ${cage.sum} в пунктирной области`,source:cage.cells.filter(i=>i!==cell)};}
+ for(const j of spec.extra[cell])if(board[j]===d)return {reason:hasRule(spec,'antiKnight')?`${d} стоит на ходе коня`:`${d} стоит по диагонали рядом`,source:[j]};
+ if(hasRule(spec,'nonconsecutive'))for(const j of spec.orth[cell])if(board[j]&&Math.abs(board[j]-d)===1)return {reason:`рядом ${board[j]}, поэтому нельзя ${d}`,source:[j]};
+ if(hasRule(spec,'killer')&&spec.cageAt[cell]>=0){const cage=spec.cages[spec.cageAt[cell]];return {reason:`ограничение суммы ${cage.sum} в пунктирной области`,source:cage.cells.filter(i=>i!==cell)};}
  if(bans&&((bans[cell]||0)&(1<<(d-1))))return {reason:'кандидат исключён ранее доказанным ходом',source:[]};
  return {reason:'ограничения этого режима',source:[]};
 }
@@ -932,7 +983,7 @@ function proofFacts(board,spec,targets,d,bans){
   const x=explainingExclusion(board,spec,i,d,bans);
   const source=(x.source||[]).filter(j=>Number.isInteger(j)&&j>=0&&j<spec.size);
   const why=source.length===1 && board[source[0]]===d?`${d} в ${cellName(spec,source[0])}`:
-    spec.id==='parity'&&spec.parities[i]&&d%2!==(spec.parities[i]===1?1:0)?'не та чётность':
+    hasRule(spec,'parity')&&spec.parities[i]&&d%2!==(spec.parities[i]===1?1:0)?'не та чётность':
     x.reason.replace(/^(.+?) — там уже есть \d+$/,'уже занято');
   return {cell:i,source,label:cellName(spec,i),why};
  });
@@ -986,7 +1037,7 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null,skipCel
   const explanation=describeSingleCandidate(board,spec,i,d,bans);
   const steps=[
    {heading:'1. Найдём кандидатов',text:`Смотрим клетку «${cellName(spec,i)}». По текущим ограничениям у неё возможны только кандидаты ${formatDigitSet(digitsOf(masks[i],n))}.`,focus:[i]},
-   {heading:'2. Проверим ограничения',text:(spec.id==='parity'&&spec.parities[i]?`Метка ${spec.parities[i]===1?'○':'□'} допускает только ${spec.parities[i]===1?'нечётные':'чётные'} цифры. `:'')+`Нажми на кандидат ниже — подсвечу, почему он запрещён в ${cellName(spec,i)}. Остаётся ${d}.`,focus:[i],facts:Array.from({length:n},(_,k)=>k+1).filter(k=>k!==d).filter(k=>!(spec.id==='parity'&&spec.parities[i]&&k%2!==(spec.parities[i]===1?1:0))).map(k=>{const x=explainingExclusion(board,spec,i,k,bans);return {cell:i,source:x.source,label:String(k),why:x.source.length===1&&board[x.source[0]]===k?`в ${cellName(spec,x.source[0])}`:x.reason};})},
+   {heading:'2. Проверим ограничения',text:(hasRule(spec,'parity')&&spec.parities[i]?`Метка ${spec.parities[i]===1?'○':'□'} допускает только ${spec.parities[i]===1?'нечётные':'чётные'} цифры. `:'')+`Нажми на кандидат ниже — подсвечу, почему он запрещён в ${cellName(spec,i)}. Остаётся ${d}.`,focus:[i],facts:Array.from({length:n},(_,k)=>k+1).filter(k=>k!==d).filter(k=>!(hasRule(spec,'parity')&&spec.parities[i]&&k%2!==(spec.parities[i]===1?1:0))).map(k=>{const x=explainingExclusion(board,spec,i,k,bans);return {cell:i,source:x.source,label:String(k),why:x.source.length===1&&board[x.source[0]]===k?`в ${cellName(spec,x.source[0])}`:x.reason};})},
    {heading:'3. Делаем вывод',text:`В клетку «${cellName(spec,i)}» обязательно ставим ${d}. Это одиночный кандидат.`,focus:[i]}
   ];
   return mkPlan('placement','Одиночный кандидат',steps,i,d);
@@ -1112,17 +1163,18 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null,skipCel
   {heading:'3. Сильная подсказка — по желанию',text:'Если хочется продолжить без спойлера, вернись к полю и попробуй цепочки кандидатов. Кнопка ниже может отдельно показать правильную цифру, но это уже ответ из решения, а не доказанный логический шаг.',focus:[cell]}
  ],cell,solution[cell]);
 }
-async function generatePuzzle(id,diff='medium',progress=()=>{},seedCode=null){
- if(!seedCode)return generatePuzzleCore(id,diff,progress);
+async function generatePuzzle(id,diff='medium',progress=()=>{},seedCode=null,comboRules=null){
+ if(!seedCode)return generatePuzzleCore(id,diff,progress,comboRules);
  const previous=randomSource;randomSource=seedGenerator(seedCode);
- try{return await generatePuzzleCore(id,diff,progress);}finally{randomSource=previous;}
+ try{return await generatePuzzleCore(id,diff,progress,comboRules);}finally{randomSource=previous;}
 }
-globalThis.SudokuEngine={MODES,makeSpec,solveCount,generateSolution,makeCages,generatePuzzle,checkConflicts,noteRemovalTargets,targetFor,basicLogicStats,candidateMasks,getHint:guidedHint};
+globalThis.SudokuEngine={MODES,COMBO_STRUCTURES,comboValidated,makeSpec,solveCount,generateSolution,makeCages,generatePuzzle,checkConflicts,noteRemovalTargets,targetFor,basicLogicStats,candidateMasks,getHint:guidedHint};
 })();
 </script>
 <script>(() => {
 'use strict';
 const E=globalThis.SudokuEngine;
+const hasRule=(sp,r)=>sp?.rules?sp.rules.includes(r):sp?.id===r;
 const cellName=(sp,i)=>sp.id==='septoku'?`H${i+1}`:`${String.fromCharCode(65+i%sp.n)}${Math.floor(i/sp.n)+1}`;
 const $=id=>document.getElementById(id);
 const STORAGE='sudoku_variants_lab_v1';
@@ -1133,7 +1185,7 @@ const COORD_MODES=['full','soft','off'];
 const ACCENTS=['blue','violet','mint','amber'], NOTE_SIZES=['small','normal','large'], HIGHLIGHT_STRENGTHS=['soft','normal','strong'];
 let prefs={...PREF_DEFAULTS,coordMode:'soft',accent:'blue',noteSize:'normal',highlightStrength:'normal'};
 function session(){return sessions[currentMode]}
-function spec(){const s=session();return s ? E.makeSpec(s.mode,s.cages,s.parities||[]) : null}
+function spec(){const s=session();return s ? E.makeSpec(s.mode,s.cages,s.parities||[],s.comboRules) : null}
 function save(){try{localStorage.setItem(STORAGE,JSON.stringify({sessions,currentMode,currentDifficulty,autoClean,light,prefs,stats,customLibrary}));return true;}catch(err){return false;}}
 function cleanStats(raw){
  const clean=(rows,win=false)=>Array.isArray(rows)?rows.filter(r=>r&&E.MODES.some(m=>m.id===r.mode)&&DIFF_NAMES[r.difficulty]&&Number.isFinite(r.when)&&r.when>0&&(!win||(Number.isFinite(r.seconds)&&r.seconds>=0))).slice(-5000).map(r=>({id:String(r.id||''),mode:r.mode,difficulty:r.difficulty,when:r.when,seconds:win?Math.max(0,Math.trunc(r.seconds)):0,hints:Math.max(0,Math.trunc(Number(r.hints)||0)),errors:Math.max(0,Math.trunc(Number(r.errors)||0))})):[];
@@ -1161,6 +1213,7 @@ function load(){try{const data=JSON.parse(localStorage.getItem(STORAGE));if(!dat
   const m=E.MODES.find(x=>x.id===id);
   if(!m||!s||!Array.isArray(s.puzzle)||s.puzzle.length!==(m.size||m.n*m.n)||!Array.isArray(s.solution)||s.solution.length!==(m.size||m.n*m.n)||!Array.isArray(s.entries)||s.entries.length!==(m.size||m.n*m.n)||!Array.isArray(s.notes)||s.notes.length!==(m.size||m.n*m.n))continue;
   if(s.puzzle.some((v,i)=>v&&v!==s.solution[i]))continue;
+  if(id==='combo'){try{E.comboValidated(s.comboRules);}catch(err){continue;}}
   sessions[id]={...s,elapsed:Number(s.elapsed)||0,bans:Array.isArray(s.bans)&&s.bans.length===s.puzzle.length?s.bans:Array(s.puzzle.length).fill(0),parities:Array.isArray(s.parities)&&s.parities.length===s.puzzle.length?s.parities:[],beacons:validBeacons(s),hintsUsed:Number(s.hintsUsed)||0,mistakes:Number(s.mistakes)||0,won:s.entries.every((v,i)=>v&&v===s.solution[i])};
  }
  if(data.prefs&&typeof data.prefs==='object'){for(const [k,v] of Object.entries(PREF_DEFAULTS))if(typeof data.prefs[k]==='boolean')prefs[k]=data.prefs[k];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];}
@@ -1217,8 +1270,9 @@ function clearCheck(){checked=false;wrongCells.clear();feedback='';feedbackType=
 function toast(msg,type=''){feedback=msg;feedbackType=type;const msgEl=$('message');msgEl.textContent=msg;msgEl.className='message '+(type||'');}
 function updateTheme(){document.body.classList.toggle('light',light);$('themeBtn').textContent=light?'☾ Тёмная':'☀ Светлая';document.querySelector('meta[name=theme-color]').setAttribute('content',light?'#f4f7fc':'#0e1420');}
 function timeText(seconds){const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
-function renderGallery(){const grid=$('modeGrid');grid.innerHTML='';for(const m of E.MODES){const b=document.createElement('button');b.type='button';b.className='modeCard'+(m.id===currentMode?' active':'');b.innerHTML=`<span class="symbol">${m.emoji}</span><span class="title">${m.short}</span><span class="smallDescription">${sessions[m.id]?'Продолжить':'Новая игра'}</span>`;b.title=m.desc;b.addEventListener('click',()=>selectMode(m.id));grid.appendChild(b);}}
+function renderGallery(){const grid=$('modeGrid');grid.innerHTML='';for(const m of E.MODES.filter(m=>m.id!=='combo')){const b=document.createElement('button');b.type='button';b.className='modeCard'+(m.id===currentMode?' active':'');b.innerHTML=`<span class="symbol">${m.emoji}</span><span class="title">${m.short}</span><span class="smallDescription">${sessions[m.id]?'Продолжить':'Новая игра'}</span>`;b.title=m.desc;b.addEventListener('click',()=>selectMode(m.id));grid.appendChild(b);}}
 const RULES={
+ combo:{title:'Комбинация правил',special:'К обычным строкам, столбцам и блокам добавляются одновременно выбранное специальное ограничение и метки чётности ○/□.',example:'При «Диагонали + чётность» на обеих диагоналях цифры не повторяются, а ○ разрешает только нечётные значения.'},
  classic:{title:'Классическое',special:'Дополнительных правил нет.',example:'Если в строке уже стоят 1, 2 и 3, эти числа нельзя повторять в оставшихся клетках этой строки.'},
  diagonal:{title:'Диагональное X',special:'Каждая из двух больших диагоналей также содержит все цифры от 1 до 9 ровно по одному разу. Диагонали отмечены голубой и оранжевой линиями. Центральная клетка относится к обеим.',example:'Если на диагонали ↘ уже стоит 6, ни в одной другой клетке этой диагонали 6 быть не может.'},
  antiKnight:{title:'Антиконь',special:'Одинаковые цифры не могут стоять на расстоянии хода шахматного коня: на две клетки по одной оси и одну по другой.',example:'Если в R4C4 стоит 5, то в R2C3, R2C5, R3C2, R3C6, R5C2, R5C6, R6C3, R6C5 пятёрка запрещена.'},
@@ -1234,17 +1288,18 @@ const RULES={
 };
 function modeRules(){
  const sp=E.MODES.find(x=>x.id===currentMode),a=RULES[currentMode],n=sp.n;
+ const sessionRules=session()?.comboRules||[];
  $('modeRulesName').textContent=a.title;
  const base=currentMode==='septoku'?'Основа: записывай цифры от 1 до 7 в шестиугольники.':`Основа: используй цифры 1–${n}. В каждой строке, столбце и блоке ${sp.br}×${sp.bc} каждая цифра должна встретиться ровно один раз.`;
- $('modeRulesBody').innerHTML=`<p><b>1. Базовые ограничения.</b> ${base}</p><p><b>2. Особое правило.</b> ${a.special}</p><p><b>3. Пример.</b> ${a.example}</p>${a.note?`<p class="ruleFoot">${a.note}</p>`:''}`;
+ $('modeRulesBody').innerHTML=`<p><b>1. Базовые ограничения.</b> ${base}</p><p><b>2. Особое правило.</b> ${a.special}${currentMode==='combo'?' Выбрано: '+sessionRules.map(r=>E.MODES.find(m=>m.id===r)?.short||r).join(' + ')+'.':''}</p><p><b>3. Пример.</b> ${a.example}</p>${a.note?`<p class="ruleFoot">${a.note}</p>`:''}`;
 }
 function modeTitle(){const m=E.MODES.find(x=>x.id===currentMode);$('modeName').textContent=m.short;$('modeIcon').textContent=m.emoji;$('difficultyName').textContent=DIFF_NAMES[currentDifficulty];$('difficultyBtn').dataset.level=currentDifficulty;modeRules();renderGallery();renderDifficulty();}
 const DIFF_META=[['beginner','01','Новичок','Много открытых цифр, первые шаги'],['easy','02','Лёгкая','Одиночные кандидаты'],['medium','03','Средняя','Больше связей и ограничений'],['hard','04','Сложная','Нужен анализ кандидатов'],['expert','05','Эксперт','Многоэтапные рассуждения'],['master','06','Мастер','Для опытных решателей']];
 function renderDifficulty(){const grid=$('difficultyGrid');grid.innerHTML=DIFF_META.map(([id,no,name,desc])=>`<button class="difficultyCard ${id===currentDifficulty?'active':''}" data-level="${id}" type="button" aria-pressed="${id===currentDifficulty}"><span class="difficultyNum">${no}</span><span class="difficultyDetails"><strong>${name}</strong><small>${desc}</small></span><span class="difficultyTick">${id===currentDifficulty?'✓':'›'}</span></button>`).join('');}
 function selectDifficulty(level){if(!DIFF_NAMES[level])return;currentDifficulty=level;modeTitle();save();toast('Для создания задачи уровня «'+DIFF_NAMES[level]+'» нажми «Новая».');}
-function updateGameInfo(){const s=session();if(!s)return;const m=E.MODES.find(x=>x.id===currentMode);$('gameHeading').textContent=s.custom?m.name+' · своя':m.name;$('givenCount').textContent=s.clues+' начальных цифр';$('timer').textContent=timeText(s.elapsed||0);$('timer').parentElement.hidden=!prefs.showTimer;$('hintCount').textContent=String(Number(s.hintsUsed)||0);$('errorCount').textContent=String(Number(s.mistakes)||0);$('hintStat').hidden=!prefs.showHintsCount;$('errorStat').hidden=!prefs.showErrorsCount;$('statsPill').hidden=!prefs.showHintsCount&&!prefs.showErrorsCount;}
+function updateGameInfo(){const s=session();if(!s)return;const m=E.MODES.find(x=>x.id===currentMode);$('gameHeading').textContent=s.mode==='combo'?'Комбо · '+(s.comboRules||[]).map(r=>E.MODES.find(m=>m.id===r)?.short||r).join(' + '):s.custom?m.name+' · своя':m.name;$('givenCount').textContent=s.clues+' начальных цифр';$('timer').textContent=timeText(s.elapsed||0);$('timer').parentElement.hidden=!prefs.showTimer;$('hintCount').textContent=String(Number(s.hintsUsed)||0);$('errorCount').textContent=String(Number(s.mistakes)||0);$('hintStat').hidden=!prefs.showHintsCount;$('errorStat').hidden=!prefs.showErrorsCount;$('statsPill').hidden=!prefs.showHintsCount&&!prefs.showErrorsCount;}
 function cellDiag(r,c,n){
- if(currentMode!=='diagonal')return '';
+ if(currentMode!=='diagonal'&&!(currentMode==='combo'&&session()?.comboRules?.includes('diagonal')))return '';
  let paths='';if(r===c)paths+=`<path class="band a" d="M0 0 L100 100"/><path class="line a" d="M0 0 L100 100"/>`;
  if(r+c===n-1)paths+=`<path class="band b" d="M100 0 L0 100"/><path class="line b" d="M100 0 L0 100"/>`;
  return paths?`<svg class="diagArt" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>`:'';
@@ -1302,7 +1357,7 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
   const r=Math.floor(i/n),c=i%n,entry=s.entries[i],given=!!s.puzzle[i];
   const classes=['cell'];if(r===0)classes.push('firstRow');if(c===0)classes.push('firstCol');if((c+1)%sp.mode.bc===0&&c!==n-1)classes.push('boxR');if((r+1)%sp.mode.br===0&&r!==n-1)classes.push('boxB');if(c===n-1)classes.push('endR');if(r===n-1)classes.push('endB');
   if(prefs.highlightRelated&&sp.id==='disjoint'&&selected>=0&&r%3===Math.floor(selected/n)%3&&c%3===selected%n%3)classes.push('disjointPeer');
-  if(sp.id==='parity'&&sp.parities[i])classes.push(sp.parities[i]===1?'parityOdd':'parityEven');
+  if(hasRule(sp,'parity')&&sp.parities[i])classes.push(sp.parities[i]===1?'parityOdd':'parityEven');
   if(sp.id==='hyper'&&[1,2,3,5,6,7].includes(r)&&[1,2,3,5,6,7].includes(c))classes.push('hypCell');
   if(given)classes.push('given');if(related.has(i))classes.push('related');if(prefs.highlightSame&&entry&&sameDigit&&entry===sameDigit&&i!==selected)classes.push('same');if(!entry&&sameDigit&&(s.notes[i]&(1<<(sameDigit-1))))classes.push('notePeer');if(i===selected)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
   if(hintStep){const visual=hintVisual();if(visual.focus.includes(i))classes.push('hintFocus');else if(visual.support.includes(i))classes.push('hintSupport');}
@@ -1311,7 +1366,7 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
   const value=entry?`<span class="digit">${entry}</span>`:`<span class="notes">${Array.from({length:n},(_,k)=>(s.notes[i]&(1<<k))?`<span class="${sameDigit===k+1&&prefs.highlightSame?'noteMatch':''}">${k+1}</span>`:'<span></span>').join('')}</span>`;
   const cageLabel=topLeft?`<span class="cageSum">${cage.sum}</span>`:'';
   const coords=(r===0?`<span class="coordTop">${String.fromCharCode(65+c)}</span>`:'')+(c===0?`<span class="coordLeft">${r+1}</span>`:'');
-  html+=`<button class="${classes.join(' ')}" data-cell="${i}" type="button" aria-label="Строка ${r+1}, столбец ${c+1}, ${entry||'пусто'}${given?', задано':''}${sp.id==='parity'&&sp.parities[i]?', '+(sp.parities[i]===1?'нечётная':'чётная'):''}">${cellDiag(r,c,n)}${sp.id==='parity'&&sp.parities[i]?`<span class="parityMark" aria-hidden="true">${sp.parities[i]===1?'○':'□'}</span>`:''}${value}${cageLabel}${coords}</button>`;
+  html+=`<button class="${classes.join(' ')}" data-cell="${i}" type="button" aria-label="Строка ${r+1}, столбец ${c+1}, ${entry||'пусто'}${given?', задано':''}${hasRule(sp,'parity')&&sp.parities[i]?', '+(sp.parities[i]===1?'нечётная':'чётная'):''}">${cellDiag(r,c,n)}${hasRule(sp,'parity')&&sp.parities[i]?`<span class="parityMark" aria-hidden="true">${sp.parities[i]===1?'○':'□'}</span>`:''}${value}${cageLabel}${coords}</button>`;
  }
  grid.innerHTML=html;renderOverlay(sp);
  const pad=$('numberPad');pad.style.setProperty('--n',n);pad.innerHTML=Array.from({length:n},(_,i)=>`<button type="button" class="num ${counts[i+1]===n?'complete':''} ${sameDigit===i+1?'selectedDigit':''}" data-digit="${i+1}">${i+1}<small>${n-counts[i+1]}</small></button>`).join('');
@@ -1385,7 +1440,7 @@ function updateHintCamera(){
  const fitZoom=Math.min((1-2*margin)/extentX,(1-2*margin)/extentY);
  let zoom=prefs.animateHints?Math.max(1,Math.min(1.43,fitZoom)):1;
  // Conservative extra space for text and rounded corner badges in parity mode.
- if(sp.id==='parity')zoom=Math.min(zoom,1.30);
+ if(hasRule(sp,'parity'))zoom=Math.min(zoom,1.30);
  const bound=(zoom-1)/2;
  const tx=Math.max(-bound,Math.min(bound,(.5-cx)*zoom))*100;
  const ty=Math.max(-bound,Math.min(bound,(.5-cy)*zoom))*100;
@@ -1499,10 +1554,13 @@ function newSeedKey(){
  try{if(globalThis.crypto?.getRandomValues){const a=new Uint32Array(2);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(36).toUpperCase().padStart(7,'0')).join('').slice(0,12);}}catch(e){}
  return (Date.now().toString(36)+Math.random().toString(36).slice(2,8)).toUpperCase().slice(0,12);
 }
-function seedCode(mode,difficulty,key=newSeedKey()){return `${SEED_VERSION}:${mode}:${difficulty}:${key}`;}
+function seedCode(mode,difficulty,key=newSeedKey(),rules=null){return mode==='combo'?`SL2:combo:${difficulty}:${E.comboValidated(rules).join('+')}:${key}`:`${SEED_VERSION}:${mode}:${difficulty}:${key}`;}
 function parseSeedCode(value){
  const parts=String(value||'').trim().split(':');
- if(parts.length!==4||parts[0]!=='SL1'||!E.MODES.some(m=>m.id===parts[1])||!['beginner','easy','medium','hard','expert','master'].includes(parts[2])||!/^[A-Za-z0-9]{4,16}$/.test(parts[3]))throw Error('Неверный код. Нужен формат SL1:режим:сложность:код');
+ if(parts[0]==='SL2'&&parts.length===5&&parts[1]==='combo'&&['beginner','easy','medium','hard','expert','master'].includes(parts[2])&&/^[A-Za-z0-9]{4,16}$/.test(parts[4])){
+  const comboRules=E.comboValidated(parts[3].split('+'));return {mode:'combo',difficulty:parts[2],comboRules,code:parts.join(':')};
+ }
+ if(parts.length!==4||parts[0]!=='SL1'||!E.MODES.some(m=>m.id===parts[1]&&m.id!=='combo')||!['beginner','easy','medium','hard','expert','master'].includes(parts[2])||!/^[A-Za-z0-9]{4,16}$/.test(parts[3]))throw Error('Неверный код. Нужен SL1:вид:сложность:код или SL2:combo:сложность:правила:код');
  return {mode:parts[1],difficulty:parts[2],code:parts.join(':')};
 }
 function showSeed(){const field=$('currentSeed');if(!field)return;const s=session();field.textContent=s?.seed||'Нет кода — создай новую задачу';$('copySeed').disabled=!s?.seed;}
@@ -1510,67 +1568,179 @@ async function copyText(text){
  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
  try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return !!ok;}catch(e){return false;}
 }
+// Import/export for custom designs is explicit; old saved puzzles are upgraded lazily.
+const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function validateCages(cages,n){
+ if(!Array.isArray(cages))return false;
+ const used=new Set();
+ for(const c of cages){
+  if(!c||!Array.isArray(c.cells)||!Number.isInteger(c.sum)||c.cells.length<1||c.cells.length>n||!Number.isInteger(c.sum)||c.sum<1||c.sum>n*(n+1)/2)return false;
+  const cells=new Set(c.cells);if(cells.size!==c.cells.length)return false;
+  for(const i of cells){if(!Number.isInteger(i)||i<0||i>=n*n||used.has(i))return false;used.add(i);}
+  const visit=[c.cells[0]],seen=new Set(visit);
+  while(visit.length){const i=visit.pop(),r=Math.floor(i/n),col=i%n;
+   for(const j of [r>0?i-n:-1,r<n-1?i+n:-1,col>0?i-1:-1,col<n-1?i+1:-1])if(cells.has(j)&&!seen.has(j)){seen.add(j);visit.push(j);}
+  }
+  if(seen.size!==cells.size)return false;
+  const k=cells.size,min=k*(k+1)/2,max=k*(2*n-k+1)/2;
+  if(c.sum<min||c.sum>max)return false;
+ }
+ return used.size===n*n;
+}
 function normalizeCustomLibrary(raw){
  if(!Array.isArray(raw))return [];
- const supported=E.MODES.filter(m=>!['killer','septoku'].includes(m.id));
- return raw.slice(0,40).filter(a=>a&&supported.some(m=>m.id===a.mode)&&Array.isArray(a.puzzle)&&Array.isArray(a.solution)&&a.puzzle.length===a.solution.length&&a.puzzle.length<100&&a.puzzle.length>0&&a.puzzle.every((x,i)=>Number.isInteger(x)&&x>=0&&x<=9&&(!x||x===a.solution[i]))).map(a=>({
-  id:String(a.id||'custom-'+Date.now()),mode:a.mode,puzzle:a.puzzle.slice(),solution:a.solution.slice(),parities:Array.isArray(a.parities)&&a.parities.length===a.puzzle.length?a.parities.slice():Array(a.puzzle.length).fill(0),created:Number(a.created)||Date.now()
- }));
+ const result=[];
+ for(const a of raw.slice(0,100)){
+  if(!a||typeof a!=='object')continue;
+  const mode=E.MODES.find(m=>m.id===a.mode),n=mode?.n,size=mode?(mode.size||n*n):0;
+  if(!mode||!Array.isArray(a.puzzle)||!Array.isArray(a.solution)||a.puzzle.length!==size||a.solution.length!==size)continue;
+  const validNumber=(v)=>Number.isInteger(v)&&v>=0&&v<=n;
+  if(!a.puzzle.every(validNumber)||!a.solution.every(v=>Number.isInteger(v)&&v>=1&&v<=n)||a.puzzle.some((v,i)=>v&&v!==a.solution[i]))continue;
+  let rules=[];
+  try{if(a.mode==='combo')rules=E.comboValidated(a.comboRules);}catch(err){continue;}
+  const cages=Array.isArray(a.cages)?a.cages.map(c=>({sum:c.sum,cells:c.cells?.slice()||[]})):[];
+  if(mode.id==='killer'&&!validateCages(cages,9))continue;
+  const parities=Array.isArray(a.parities)&&a.parities.length===size&&a.parities.every(v=>[0,1,2].includes(v))?a.parities.slice():Array(size).fill(0);
+  let sp;try{sp=E.makeSpec(a.mode,cages,parities,rules);}catch(err){continue;}
+  if(E.checkConflicts(a.solution,sp).size||E.checkConflicts(a.puzzle,sp).size)continue;
+  result.push({id:String(a.id||'custom-'+Date.now()),mode:a.mode,name:String(a.name||'Моя головоломка').slice(0,48),puzzle:a.puzzle.slice(),solution:a.solution.slice(),cages,parities,comboRules:rules,created:Number(a.created)||Date.now()});
+  if(result.length>=40)break;
+ }
+ return result;
 }
-let customMode='classic',customBoard=[],customMarks=[],customSelected=0,customParityEdit=false;
-function customSpec(){return E.makeSpec(customMode,[],customMarks);}
+let customMode='classic',customBoard=[],customMarks=[],customCages=[],customComboRules=['diagonal','parity'],customSelected=0,customParityEdit=false,customCageEdit=false,customCageSelection=new Set(),customEditId=null;
+let comboStructure='diagonal';
+function customSpec(){return E.makeSpec(customMode,customCages,customMarks,customComboRules);}
 function editorStatus(text='',kind=''){$('customStatus').textContent=text;$('customStatus').className='customStatus '+kind;}
-function setCustomMode(mode){
- customMode=mode;const sp=E.makeSpec(mode);customBoard=Array(sp.size).fill(0);customMarks=Array(sp.size).fill(0);customSelected=0;customParityEdit=false;
- $('customMode').value=mode;$('customParityToggle').hidden=mode!=='parity';$('customParityToggle').setAttribute('aria-pressed','false');$('customParityToggle').textContent='○ / □ Метки: выкл';renderCustomEditor();
+function renderComboRules(){
+ $('comboRuleGrid').innerHTML=E.COMBO_STRUCTURES.map(r=>{const m=E.MODES.find(x=>x.id===r);return `<button type="button" data-combo-rule="${r}" aria-pressed="${r===comboStructure}"><span class="comboSymbol">${m.emoji}</span><span>${m.short}</span></button>`;}).join('');
+ $('comboSummary').textContent=`Выбрано: ${E.MODES.find(m=>m.id===comboStructure).short} + чётность. Строки, столбцы и блоки 3×3 действуют всегда.`;
+}
+function openCombo(){const rules=sessions.combo?.comboRules||[];comboStructure=rules?.[0]||'diagonal';$('comboResume').hidden=!sessions.combo;renderComboRules();$('comboBackdrop').hidden=false;}
+function closeCombo(){$('comboBackdrop').hidden=true;}
+function customCageCoverage(){
+ const taken=new Set(customCages.flatMap(c=>c.cells));$('customCageCoverage').textContent=`Размечено ${taken.size}/81 клеток · ${customCages.length} областей. Все клетки должны принадлежать ровно одной области.`;
+}
+function setCustomMode(mode,preserveName=false){
+ customMode=mode;const sp=E.makeSpec(mode,[],null,customComboRules);
+ customBoard=Array(sp.size).fill(0);customMarks=Array(sp.size).fill(0);customCages=[];customSelected=0;customParityEdit=false;customCageEdit=false;customCageSelection.clear();customEditId=null;
+ if(!preserveName)$('customName').value='';
+ $('customMode').value=mode;$('customParityToggle').hidden=!['parity','combo'].includes(mode);$('customParityToggle').setAttribute('aria-pressed','false');$('customParityToggle').textContent='○ / □ Метки: выкл';
+ $('customComboTools').hidden=mode!=='combo';$('customCageTools').hidden=mode!=='killer';$('customCageToggle').setAttribute('aria-pressed','false');
+ $('customCageToggle').textContent='▧ Выбрать клетки области';$('customComboRule').value=customComboRules[0];
+ customCageCoverage();renderCustomEditor();
 }
 function renderCustomEditor(){
- const sp=customSpec(),n=sp.n,grid=$('customGrid');grid.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;grid.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;
- grid.innerHTML=customBoard.map((v,i)=>{const r=Math.floor(i/n),c=i%n,boxR=(c+1)%sp.mode.bc===0&&c!==n-1?'boxR':'',boxB=(r+1)%sp.mode.br===0&&r!==n-1?'boxB':'',active=i===customSelected?'active':'',mark=customMarks[i]===1?'○':customMarks[i]===2?'□':'';
-  return `<button type="button" class="customCell ${boxR} ${boxB} ${active}" data-custom-cell="${i}" aria-label="${String.fromCharCode(65+c)}${r+1}: ${v||'пусто'}"><span class="customParity">${mark}</span>${v||''}</button>`;
- }).join('');
+ const sp=customSpec(),n=sp.n,grid=$('customGrid');
+ $('customParityToggle').hidden=!['parity','combo'].includes(customMode);
+ if(customMode==='septoku'){
+  grid.classList.add('hexEditor');grid.style.gridTemplateColumns='';grid.style.gridTemplateRows='';
+  const rt=Math.sqrt(3),pts=Array.from({length:6},(_,k)=>{const a=(-90+60*k)*Math.PI/180;return `${Math.cos(a).toFixed(3)},${Math.sin(a).toFixed(3)}`;}).join(' ');
+  grid.innerHTML=`<svg class="customHexSvg" viewBox="-6.19 -5.63 12.38 11.26" aria-label="Редактор септодоку">${sp.coords.map(([q,r],i)=>`<g class="customHexCell ${customSelected===i?'active':''}" data-custom-cell="${i}" transform="translate(${(rt*(q+r/2)).toFixed(3)},${(1.5*r).toFixed(3)})"><polygon points="${pts}"/><text x="0" y=".23" text-anchor="middle">${customBoard[i]||''}</text><text x="0" y="-.65" text-anchor="middle" class="hexSmall">H${i+1}</text></g>`).join('')}</svg>`;
+ }else{
+  grid.classList.remove('hexEditor');grid.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;grid.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;
+  const cageId=Array(n*n).fill(-1);for(let ci=0;ci<customCages.length;ci++)for(const p of customCages[ci].cells)cageId[p]=ci;
+  grid.innerHTML=customBoard.map((v,i)=>{
+   const r=Math.floor(i/n),c=i%n,boxR=(c+1)%sp.mode.bc===0&&c!==n-1?'boxR':'',boxB=(r+1)%sp.mode.br===0&&r!==n-1?'boxB':'',active=i===customSelected?'active':'',mark=customMarks[i]===1?'○':customMarks[i]===2?'□':'';
+   const ci=cageId[i],label=ci>=0&&customCages[ci].cells[0]===i?`<span class="customSum">${customCages[ci].sum}</span>`:'';
+   return `<button type="button" class="customCell ${boxR} ${boxB} ${active} ${ci>=0?'caged':''} ${customCageSelection.has(i)?'cagePaint':''}" data-custom-cell="${i}" aria-label="${String.fromCharCode(65+c)}${r+1}: ${v||'пусто'}"><span class="customParity">${mark}</span>${v||''}${label}</button>`;
+  }).join('');
+ }
  $('customKeypad').style.setProperty('--cells',n);
  $('customKeypad').innerHTML=Array.from({length:n},(_,i)=>`<button data-custom-digit="${i+1}" type="button">${i+1}</button>`).join('')+'<button type="button" class="eraseCustom" data-custom-digit="0">⌫</button>';
+ customCageCoverage();
 }
 function renderCustomLibrary(){
  const box=$('customLibrary');$('customLibraryCount').textContent=`(${customLibrary.length})`;
- box.innerHTML=customLibrary.length?customLibrary.map((p,i)=>{const mode=E.MODES.find(m=>m.id===p.mode);return `<article class="customRecord"><div><strong>✎ ${mode?.short||'Судоку'} · №${i+1}</strong><small>${p.puzzle.filter(Boolean).length} заданных · ${new Date(p.created).toLocaleDateString('ru-RU')}</small></div><nav><button type="button" data-custom-play="${i}">▶ Играть</button><button type="button" data-custom-delete="${i}">✕ Удалить</button></nav></article>`;}).join(''):'<p class="customIntro">Здесь появятся созданные тобой головоломки.</p>';
+ box.innerHTML=customLibrary.length?customLibrary.map((p,i)=>{const mode=E.MODES.find(m=>m.id===p.mode);return `<article class="customRecord"><div><strong>✎ ${escapeHtml(p.name||mode?.short||'Судоку')}</strong><small>${mode?.short||p.mode}${p.comboRules?.length?' · '+p.comboRules.map(r=>E.MODES.find(m=>m.id===r)?.short||r).join('+'):''} · ${p.puzzle.filter(Boolean).length} заданных · ${new Date(p.created).toLocaleDateString('ru-RU')}</small></div><nav><button type="button" data-custom-play="${i}">▶ Играть</button><button type="button" data-custom-edit="${i}">✎ Изменить</button><button type="button" data-custom-export="${i}">↓ Экспорт</button><button type="button" data-custom-delete="${i}">✕ Удалить</button></nav></article>`;}).join(''):'<p class="customIntro">Здесь появятся созданные тобой головоломки.</p>';
 }
-function openCustomEditor(){
- const from=E.MODES.some(m=>m.id===currentMode)&&!['killer','septoku'].includes(currentMode)?currentMode:'classic';setCustomMode(from);renderCustomLibrary();$('customBackdrop').hidden=false;
- editorStatus('Можно начать с пустого поля или скопировать заданные цифры текущей задачи.');
+function openCustomEditor(mode=null){
+ const current=mode||currentMode;
+ const from=E.MODES.some(m=>m.id===current)?current:'classic';
+ if(from==='combo'&&session()?.comboRules)customComboRules=E.comboValidated(session().comboRules);
+ setCustomMode(from);renderCustomLibrary();$('customBackdrop').hidden=false;
+ editorStatus(from==='killer'?'Выдели клетки будущей области, укажи её сумму и нажми «Создать». Или скопируй разметку текущего киллера.':'Можно начать с пустого поля или скопировать заданные цифры текущей задачи.');
 }
 function closeCustomEditor(){$('customBackdrop').hidden=true;}
-function getCustomFromCurrent(){const s=session();if(!s||s.mode!==customMode){editorStatus('Выбери те же правила, что у текущей игры.','error');return;}
- customBoard=s.puzzle.slice();customMarks=Array.isArray(s.parities)&&s.parities.length===s.puzzle.length?s.parities.slice():Array(s.puzzle.length).fill(0);renderCustomEditor();editorStatus('Заданные цифры скопированы. Можно изменить их и проверить задачу.');
+function getCustomFromCurrent(){
+ const ss=session();if(!ss||ss.mode!==customMode){editorStatus('Выбери те же правила, что у текущей игры.','error');return;}
+ if(customMode==='combo')customComboRules=E.comboValidated(ss.comboRules);
+ customBoard=ss.puzzle.slice();customMarks=Array.isArray(ss.parities)&&ss.parities.length===ss.puzzle.length?ss.parities.slice():Array(ss.puzzle.length).fill(0);
+ customCages=Array.isArray(ss.cages)?ss.cages.map(c=>({sum:c.sum,cells:c.cells.slice()})):[];
+ $('customComboRule').value=customComboRules[0];renderCustomEditor();editorStatus('Условия текущей задачи скопированы. Измени их и проверь уникальность.');
+}
+function editCustom(index){
+ const p=customLibrary[index];if(!p)return;
+ if(p.mode==='combo')customComboRules=E.comboValidated(p.comboRules);
+ setCustomMode(p.mode);customBoard=p.puzzle.slice();customMarks=p.parities.slice();customCages=p.cages.map(c=>({sum:c.sum,cells:c.cells.slice()}));customEditId=p.id;
+ $('customName').value=p.name||'';$('customComboRule').value=customComboRules[0];renderCustomEditor();editorStatus('Редактирование сохранённой задачи. Изменения вступят в силу после проверки и сохранения.');
+}
+function markCustomCage(){
+ if(customMode!=='killer')return;
+ const cells=[...customCageSelection].sort((a,b)=>a-b),sum=Number($('customCageSum').value);
+ if(!cells.length){editorStatus('Выдели хотя бы одну клетку области.','error');return;}
+ if(!Number.isInteger(sum)||sum<1||sum>45){editorStatus('Укажи целую положительную сумму.','error');return;}
+ if(cells.some(i=>customCages.some(c=>c.cells.includes(i)))){editorStatus('Клетки уже принадлежат другой области. Сначала удали её.','error');return;}
+ const n=9;
+ // Reachability check for a single new cage, without requiring full coverage yet.
+ const stack=[cells[0]],seen=new Set(stack),set=new Set(cells);
+ while(stack.length){const i=stack.pop(),r=Math.floor(i/9),c=i%9;for(const j of [r>0?i-9:-1,r<8?i+9:-1,c>0?i-1:-1,c<8?i+1:-1])if(set.has(j)&&!seen.has(j)){seen.add(j);stack.push(j);}}
+ const min=cells.length*(cells.length+1)/2,max=cells.length*(19-cells.length)/2;
+ if(seen.size!==cells.length||cells.length>9||sum<min||sum>max){editorStatus('Область должна быть связной, без повторов и с допустимой суммой.','error');return;}
+ customCages.push({cells,sum});customCageSelection.clear();customCageEdit=false;$('customCageToggle').setAttribute('aria-pressed','false');renderCustomEditor();editorStatus('Область создана. Можно размечать следующую.','good');
 }
 function createCustom(){
- const sp=customSpec();if(customBoard.every(Boolean)){editorStatus('Оставь хотя бы одну пустую клетку, иначе решать будет нечего.','error');return;}if(E.checkConflicts(customBoard,sp).size){editorStatus('Есть конфликт заданных цифр или меток. Исправь выделенные условия.','error');return;}
- const res=E.solveCount(customBoard.slice(),sp,2,450000);
+ const sp=customSpec();if(customBoard.every(Boolean)){editorStatus('Оставь хотя бы одну пустую клетку.','error');return;}
+ if(customMode==='combo'&&!customMarks.some(Boolean)){editorStatus('В комбо нужно отметить хотя бы одну клетку ○ или □, иначе правило чётности не действует.','error');return;}
+ if(customMode==='killer'&&!validateCages(customCages,9)){editorStatus('Нужно полностью покрыть все 81 клетки непересекающимися связными областями и указать их суммы.','error');return;}
+ if(E.checkConflicts(customBoard,sp).size){editorStatus('Есть конфликт заданных цифр, областей или меток. Исправь условия.','error');return;}
+ const res=E.solveCount(customBoard.slice(),sp,2,500000);
  if(res.limited){editorStatus('Проверка слишком сложная. Добавь несколько заданных цифр.','error');return;}
- if(res.count!==1){editorStatus(res.count===0?'У этой расстановки нет решения.':'У задачи несколько решений. Добавь подсказки, чтобы осталось одно.','error');return;}
- const record={id:'custom-'+Date.now()+'-'+Math.floor(Math.random()*10000),mode:customMode,puzzle:customBoard.slice(),solution:res.solution.slice(),parities:customMarks.slice(),created:Date.now()};
- customLibrary.unshift(record);customLibrary=customLibrary.slice(0,40);save();renderCustomLibrary();editorStatus('Задача проверена: решение единственное. Сохранено в «Мои головоломки» — нажми «Играть».','good');
+ if(res.count!==1){editorStatus(res.count===0?'У этой расстановки нет решения.':'У задачи несколько решений. Добавь заданные цифры или другие условия.','error');return;}
+ const id=customEditId||('custom-'+Date.now()+'-'+Math.floor(Math.random()*10000));
+ const record={id,mode:customMode,name:$('customName').value.trim().slice(0,48)||'Моя головоломка',puzzle:customBoard.slice(),solution:res.solution.slice(),parities:customMarks.slice(),cages:customCages.map(c=>({sum:c.sum,cells:c.cells.slice()})),comboRules:customMode==='combo'?E.comboValidated(customComboRules):[],created:Date.now()};
+ const ix=customLibrary.findIndex(p=>p.id===id);
+ if(ix>=0)customLibrary.splice(ix,1);
+ customLibrary.unshift(record);customLibrary=customLibrary.slice(0,40);customEditId=id;save();renderCustomLibrary();editorStatus('Единственное решение подтверждено. Задача сохранена в библиотеку.','good');
 }
 async function playCustom(index){
  const p=customLibrary[index];if(!p||busy)return;
  if(sessions[p.mode]&&!await window.SudokuConfirm({heading:'Открыть свою задачу?',message:'Текущая игра этого режима будет заменена. Перед заменой экспортируй её, если хочешь сохранить.',action:'Открыть',icon:'✎'}))return;
- currentMode=p.mode;const sp=E.makeSpec(p.mode,[],p.parities);
- const s={mode:p.mode,difficulty:'custom',custom:true,customId:p.id,puzzle:p.puzzle.slice(),solution:p.solution.slice(),cages:[],parities:p.parities.slice(),entries:p.puzzle.slice(),notes:Array(sp.size).fill(0),bans:Array(sp.size).fill(0),selected:-1,elapsed:0,created:Date.now(),clues:p.puzzle.filter(Boolean).length,logic:E.basicLogicStats(p.puzzle,sp),hintsUsed:0,mistakes:0,won:false};
- sessions[currentMode]=s;logStart(s);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeCustomEditor();closeVictory();clearCheck();save();refresh();toast('Своя головоломка загружена.');
+ currentMode=p.mode;const sp=E.makeSpec(p.mode,p.cages,p.parities,p.comboRules);
+ const ss={mode:p.mode,difficulty:'custom',custom:true,customId:p.id,puzzle:p.puzzle.slice(),solution:p.solution.slice(),cages:p.cages.map(c=>({sum:c.sum,cells:c.cells.slice()})),comboRules:p.comboRules.slice(),parities:p.parities.slice(),entries:p.puzzle.slice(),notes:Array(sp.size).fill(0),bans:Array(sp.size).fill(0),selected:-1,elapsed:0,created:Date.now(),clues:p.puzzle.filter(Boolean).length,logic:E.basicLogicStats(p.puzzle,sp),hintsUsed:0,mistakes:0,won:false};
+ sessions[currentMode]=ss;logStart(ss);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeCustomEditor();closeVictory();clearCheck();save();refresh();toast('Своя головоломка загружена.');
+}
+function downloadCustom(index){
+ const p=customLibrary[index];if(!p)return;
+ const data=JSON.stringify({type:'sudokulab-custom',version:1,puzzle:p},null,2);
+ if(window.SudokuNative?.saveExport){window.SudokuNative.saveExport(data);return;}
+ const blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SudokuLab-custom-'+p.mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+async function importCustom(file){
+ if(!file)return;
+ try{
+  const data=JSON.parse(await file.text()),obj=data?.type==='sudokulab-custom'&&data?.version===1?data.puzzle:null;
+  if(!obj)throw Error('Неверный формат файла');
+  const norm=normalizeCustomLibrary([obj]);if(!norm.length)throw Error('Некорректные клетки, области или правила');
+  const p=norm[0],sp=E.makeSpec(p.mode,p.cages,p.parities,p.comboRules),res=E.solveCount(p.puzzle,sp,2,400000);
+  if(res.limited||res.count!==1||res.solution.some((v,i)=>v!==p.solution[i]))throw Error('У задачи нет подтверждённого единственного решения');
+  p.id='custom-'+Date.now()+'-'+Math.floor(Math.random()*100000);customLibrary.unshift(p);customLibrary=customLibrary.slice(0,40);save();renderCustomLibrary();editorStatus('Своя задача импортирована и проверена.','good');
+ }catch(err){editorStatus('Ошибка импорта: '+err.message,'error');}
 }
 async function startNew(confirmFirst=true,seedData=null){if(busy)return;
  const target=seedData?.mode||currentMode,level=seedData?.difficulty||currentDifficulty;const old=sessions[target];if(confirmFirst&&old&&old.entries.some((d,i)=>d&&!old.puzzle[i]))if(!await window.SudokuConfirm({heading:'Новая головоломка?',message:'Текущая задача этого режима будет заменена новой. Сохранённые для неё маяки также будут потеряны.',action:'Создать новую',danger:true,icon:'✧'}))return;
  busy=true;$('newBtn').disabled=true;$('loading').hidden=false;$('generationPct').textContent='Подбираем головоломку…';await new Promise(r=>setTimeout(r,25));
  try{
-  const code=seedData?.code||seedCode(target,level);
-  const s=await E.generatePuzzle(target,level,pct=>{$('generationPct').textContent='Проверяем единственность решения · '+pct+'%';},code);
+  const comboRules=target==='combo'?E.comboValidated(seedData?.comboRules||sessions.combo?.comboRules||['diagonal','parity']):[];
+  const code=seedData?.code||seedCode(target,level,newSeedKey(),comboRules);
+  const s=await E.generatePuzzle(target,level,pct=>{$('generationPct').textContent='Проверяем единственность решения · '+pct+'%';},code,comboRules);
   s.seed=code;s.custom=false;currentMode=target;currentDifficulty=level;
   sessions[currentMode]=s;logStart(s);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeVictory();clearCheck();save();refresh();showSeed();toast('Новая задача создана. Решение единственно. '+(s.logic&&s.logic.remaining?'После базовых шагов остаётся '+s.logic.remaining+' клеток.':''),'good');
  }catch(err){console.error(err);toast('Не удалось создать задачу: '+err.message,'error');}
  finally{busy=false;$('newBtn').disabled=false;$('loading').hidden=true;renderBeacons();}
 }
-window.SudokuCreatePuzzle=()=>startNew(false);window.SudokuRestartPuzzle=resetCurrent;window.SudokuCustomOpen=openCustomEditor;
+window.SudokuCreatePuzzle=()=>startNew(false);window.SudokuRestartPuzzle=resetCurrent;window.SudokuCustomOpen=()=>openCustomEditor();
+async function generateCombo(){try{const rules=E.comboValidated([comboStructure,'parity']);closeCombo();await startNew(true,{mode:'combo',difficulty:currentDifficulty,comboRules:rules});}catch(err){toast(err.message,'error');}}
 async function selectMode(id){if(busy)return;currentMode=id;const s=session();selected=s?(Number.isInteger(s.selected)?s.selected:-1):-1;
  if(s&&s.difficulty!=='custom'&&DIFF_NAMES[s.difficulty])currentDifficulty=s.difficulty;
  focusDigit=selected>=0&&s?s.entries[selected]||0:0;clearCheck();$('gallery').hidden=true;$('modeRules').open=true;save();if(!s)await startNew(false);else refresh();}
@@ -1586,6 +1756,7 @@ async function importProgress(file){if(!file)return;
   const valid={};for(const [id,s] of Object.entries(data.sessions)){
    const m=E.MODES.find(x=>x.id===id);if(!m||!s||!Array.isArray(s.puzzle)||s.puzzle.length!==(m.size||m.n*m.n)||!Array.isArray(s.solution)||s.solution.length!==(m.size||m.n*m.n)||!Array.isArray(s.notes)||s.notes.length!==(m.size||m.n*m.n)||!Array.isArray(s.entries)||s.entries.length!==(m.size||m.n*m.n))continue;
    if(s.puzzle.some((v,i)=>v&&v!==s.solution[i]))continue;
+   if(id==='combo'){try{E.comboValidated(s.comboRules);}catch(err){continue;}}
    valid[id]={...s,bans:Array.isArray(s.bans)&&s.bans.length===s.puzzle.length?s.bans:Array(s.puzzle.length).fill(0),parities:Array.isArray(s.parities)&&s.parities.length===s.puzzle.length?s.parities:[],beacons:validBeacons(s),hintsUsed:Number(s.hintsUsed)||0,mistakes:Number(s.mistakes)||0,won:s.entries.every((v,i)=>v&&v===s.solution[i])};
   }
   if(!Object.keys(valid).length)throw Error('Нет подходящих задач');sessions=valid;if(data.stats)stats=cleanStats(data.stats);if(Array.isArray(data.customLibrary))customLibrary=normalizeCustomLibrary(data.customLibrary);history={};if(E.MODES.some(x=>x.id===data.currentMode))currentMode=data.currentMode;currentDifficulty=DIFF_NAMES[data.currentDifficulty]?data.currentDifficulty:'medium';if(data.prefs&&typeof data.prefs==='object'){for(const key of Object.keys(PREF_DEFAULTS))if(typeof data.prefs[key]==='boolean')prefs[key]=data.prefs[key];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];}selected=-1;focusDigit=0;closeVictory();clearCheck();save();refresh();applyPreferences();toast('Прогресс восстановлен.','good');
@@ -1618,16 +1789,43 @@ function wire(){
  $('coordMode').addEventListener('click',e=>{const b=e.target.closest('[data-coord]');if(!b)return;prefs.coordMode=b.dataset.coord;save();applyPreferences();});
  for(const [id,attr,key,allowed] of [['accentPalette','data-accent','accent',ACCENTS],['noteSizeMode','data-note-size','noteSize',NOTE_SIZES],['highlightStrength','data-strength','highlightStrength',HIGHLIGHT_STRENGTHS]])$(id).addEventListener('click',e=>{const b=e.target.closest('button['+attr+']');if(!b||!allowed.includes(b.getAttribute(attr)))return;prefs[key]=b.getAttribute(attr);save();applyPreferences();});
  applyPreferences();
+ $('comboClose').addEventListener('click',closeCombo);
+ $('comboBackdrop').addEventListener('click',e=>{if(e.target===$('comboBackdrop'))closeCombo();});
+ $('openCombo').addEventListener('click',()=>{$('newGameClose').click();openCombo();});
+ $('comboRuleGrid').addEventListener('click',e=>{const b=e.target.closest('[data-combo-rule]');if(!b)return;comboStructure=b.dataset.comboRule;renderComboRules();});
+ $('comboGenerate').addEventListener('click',generateCombo);
+ $('comboResume').addEventListener('click',()=>{if(!sessions.combo)return;closeCombo();currentMode='combo';currentDifficulty=DIFF_NAMES[sessions.combo.difficulty]&&sessions.combo.difficulty!=='custom'?sessions.combo.difficulty:currentDifficulty;selected=Number.isInteger(sessions.combo.selected)?sessions.combo.selected:-1;clearCheck();save();refresh();});
+ $('comboEdit').addEventListener('click',()=>{customComboRules=[comboStructure,'parity'];closeCombo();openCustomEditor('combo');});
  $('customClose').addEventListener('click',closeCustomEditor);
  $('customBackdrop').addEventListener('click',e=>{if(e.target===$('customBackdrop'))closeCustomEditor();});
- $('customMode').addEventListener('change',e=>{setCustomMode(e.target.value);editorStatus('Укажи заданные цифры для выбранных правил.');});
+ $('customMode').addEventListener('change',e=>{setCustomMode(e.target.value);editorStatus('Укажи заданные цифры и ограничения.');});
+ $('customComboRule').addEventListener('change',e=>{customComboRules=E.comboValidated([e.target.value,'parity']);customBoard.fill(0);customMarks.fill(0);renderCustomEditor();editorStatus('Правила комбо изменены — задавай новые цифры.');});
  $('customFromCurrent').addEventListener('click',getCustomFromCurrent);
- $('customClear').addEventListener('click',()=>{customBoard.fill(0);customMarks.fill(0);renderCustomEditor();editorStatus('Поле очищено.');});
+ $('customClear').addEventListener('click',()=>{customBoard.fill(0);customMarks.fill(0);renderCustomEditor();editorStatus('Заданные цифры и метки очищены. Области киллера сохранены.');});
  $('customParityToggle').addEventListener('click',()=>{customParityEdit=!customParityEdit;$('customParityToggle').setAttribute('aria-pressed',String(customParityEdit));$('customParityToggle').textContent=customParityEdit?'○ / □ Метки: вкл':'○ / □ Метки: выкл';});
- $('customGrid').addEventListener('click',e=>{const el=e.target.closest('[data-custom-cell]');if(!el)return;customSelected=Number(el.dataset.customCell);if(customParityEdit&&customMode==='parity'){customMarks[customSelected]=(customMarks[customSelected]+1)%3;if(customBoard[customSelected]&&customMarks[customSelected]&&customBoard[customSelected]%2!==(customMarks[customSelected]===1?1:0))customBoard[customSelected]=0;}renderCustomEditor();});
- $('customKeypad').addEventListener('click',e=>{const b=e.target.closest('[data-custom-digit]');if(!b)return;const d=Number(b.dataset.customDigit);if(customParityEdit&&customMode==='parity'){customMarks[customSelected]=(customMarks[customSelected]+1)%3;}else{customBoard[customSelected]=d;if(customMode==='parity'&&d&&customMarks[customSelected]&&d%2!==(customMarks[customSelected]===1?1:0))customMarks[customSelected]=0;}renderCustomEditor();});
+ $('customCageToggle').addEventListener('click',()=>{customCageEdit=!customCageEdit;customParityEdit=false;$('customCageToggle').setAttribute('aria-pressed',String(customCageEdit));$('customCageToggle').textContent=customCageEdit?'▧ Выдели клетки':'▧ Выбрать клетки области';renderCustomEditor();});
+ $('customCageAdd').addEventListener('click',markCustomCage);
+ $('customCageRemove').addEventListener('click',()=>{const p=customSelected,ix=customCages.findIndex(c=>c.cells.includes(p));if(ix<0){editorStatus('Выбери клетку существующей области, чтобы удалить её.','error');return;}customCages.splice(ix,1);renderCustomEditor();editorStatus('Область удалена.','good');});
+ $('customGrid').addEventListener('click',e=>{const el=e.target.closest('[data-custom-cell]');if(!el)return;customSelected=Number(el.dataset.customCell);
+  if(customMode==='killer'&&customCageEdit){if(customCageSelection.has(customSelected))customCageSelection.delete(customSelected);else customCageSelection.add(customSelected);}
+  else if(customParityEdit&&['parity','combo'].includes(customMode)){customMarks[customSelected]=(customMarks[customSelected]+1)%3;if(customBoard[customSelected]&&customMarks[customSelected]&&customBoard[customSelected]%2!==(customMarks[customSelected]===1?1:0))customBoard[customSelected]=0;}
+  renderCustomEditor();
+ });
+ $('customKeypad').addEventListener('click',e=>{const b=e.target.closest('[data-custom-digit]');if(!b)return;const d=Number(b.dataset.customDigit);if(customMode==='killer'&&customCageEdit){editorStatus('Сначала выключи выделение областей, чтобы вводить цифры.');return;}
+  if(customParityEdit&&['parity','combo'].includes(customMode)){customMarks[customSelected]=(customMarks[customSelected]+1)%3;}
+  else {customBoard[customSelected]=d;if(['parity','combo'].includes(customMode)&&d&&customMarks[customSelected]&&d%2!==(customMarks[customSelected]===1?1:0))customMarks[customSelected]=0;}
+  renderCustomEditor();
+ });
  $('customSave').addEventListener('click',createCustom);
- $('customLibrary').addEventListener('click',async e=>{const play=e.target.closest('[data-custom-play]'),del=e.target.closest('[data-custom-delete]');if(play){await playCustom(Number(play.dataset.customPlay));return;}if(del){const i=Number(del.dataset.customDelete);if(!customLibrary[i])return;if(!await window.SudokuConfirm({heading:'Удалить свою задачу?',message:'Задача исчезнет из библиотеки. Текущая партия останется на месте.',action:'Удалить',danger:true,icon:'✕'}))return;customLibrary.splice(i,1);save();renderCustomLibrary();}});
+ $('customImportBtn').addEventListener('click',()=>$('customImportFile').click());
+ $('customImportFile').addEventListener('change',async e=>{await importCustom(e.target.files[0]);e.target.value='';});
+ $('customLibrary').addEventListener('click',async e=>{
+  const play=e.target.closest('[data-custom-play]'),edit=e.target.closest('[data-custom-edit]'),exp=e.target.closest('[data-custom-export]'),del=e.target.closest('[data-custom-delete]');
+  if(play){await playCustom(Number(play.dataset.customPlay));return;}
+  if(edit){editCustom(Number(edit.dataset.customEdit));return;}
+  if(exp){downloadCustom(Number(exp.dataset.customExport));return;}
+  if(del){const i=Number(del.dataset.customDelete);if(!customLibrary[i])return;if(!await window.SudokuConfirm({heading:'Удалить свою задачу?',message:'Задача исчезнет из библиотеки. Текущая партия останется на месте.',action:'Удалить',danger:true,icon:'✕'}))return;customLibrary.splice(i,1);save();renderCustomLibrary();}
+ });
  $('copySeed').addEventListener('click',async()=>{const code=session()?.seed;if(!code)return;toast(await copyText(code)?'Код задачи скопирован.':'Не удалось скопировать код.','good');});
  $('loadSeed').addEventListener('click',async()=>{try{const data=parseSeedCode($('seedInput').value);await startNew(true,data);}catch(err){toast(err.message,'error');}});
  $('statsQuick').addEventListener('click',openStats);$('openStats').addEventListener('click',openStats);$('statsClose').addEventListener('click',closeStats);$('statsBackdrop').addEventListener('click',e=>{if(e.target===$('statsBackdrop'))closeStats();});
@@ -1635,7 +1833,7 @@ function wire(){
  $('statsReset').addEventListener('click',async()=>{if(!await window.SudokuConfirm({heading:'Очистить статистику?',message:'История побед и запусков будет удалена. Текущие игры, маяки и настройки останутся.',action:'Очистить',danger:true,icon:'▥'}))return;stats={starts:[],wins:[]};save();statsView();});
  $('exportBtn').addEventListener('click',exportProgress);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{await importProgress(e.target.files[0]);e.target.value='';});
  document.addEventListener('keydown',e=>{
-  if(!$('customBackdrop').hidden)return;if(!$('statsBackdrop').hidden){if(e.key==='Escape'){e.preventDefault();closeStats();}return;}if(!$('sudokuVictoryBackdrop').hidden||e.target.closest('input,textarea,select'))return;
+  if(!$('comboBackdrop').hidden)return;if(!$('customBackdrop').hidden)return;if(!$('statsBackdrop').hidden){if(e.key==='Escape'){e.preventDefault();closeStats();}return;}if(!$('sudokuVictoryBackdrop').hidden||e.target.closest('input,textarea,select'))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo(e.shiftKey);return;}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();undo(true);return;}
   const s=session();if(!s||busy)return;
@@ -1650,7 +1848,7 @@ function wire(){
  setInterval(()=>{if(!document.hidden&&!busy&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
  window.addEventListener('pagehide',save);
 }
-async function init(){load();$('customMode').innerHTML=E.MODES.filter(m=>!['killer','septoku'].includes(m.id)).map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
+async function init(){load();$('customComboRule').innerHTML=E.COMBO_STRUCTURES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
 init();
 })();
 </script>
@@ -1689,8 +1887,8 @@ init();
  for(const id of ['galleryClose','difficultyClose','newGameClose','rulesClose','beaconClose','optionsClose'])$(id).addEventListener('click',closePanels);
  $('hintClose').addEventListener('click',()=>{window.SudokuHintClose?.();});
  shade.addEventListener('click',closePanels);
- window.SudokuAndroidBack = function(){if(!$('customBackdrop').hidden){$('customClose').click();return true;}if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}return false;};
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('customBackdrop').hidden){$('customClose').click();e.preventDefault();}else if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
+ window.SudokuAndroidBack = function(){if(!$('comboBackdrop').hidden){$('comboClose').click();return true;}if(!$('customBackdrop').hidden){$('customClose').click();return true;}if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}return false;};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('comboBackdrop').hidden){$('comboClose').click();e.preventDefault();}else if(!$('customBackdrop').hidden){$('customClose').click();e.preventDefault();}else if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
  $('modeBtn').addEventListener('click',()=>{if(!small())return;queueMicrotask(()=>{if(!gallery.hidden)showPanel('gallery');else if(active==='gallery')closePanels();});});
  // The coach replaces the keypad without covering or dimming the game board.
  $('difficultyBtn').addEventListener('click',()=>{if(small())showPanel('difficulty');else{difficultyGallery.hidden=!difficultyGallery.hidden;$('difficultyBtn').setAttribute('aria-expanded',String(!difficultyGallery.hidden));}});
