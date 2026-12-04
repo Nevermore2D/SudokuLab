@@ -1,4 +1,4 @@
-# SudokuLab v6.5.0-rc1
+# SudokuLab v6.5.0-rc2
 
 **Release candidate / testing APK**
 
@@ -20,3 +20,12 @@
 - Some pairs on 4×4 and 6×6 have **no valid completed grid** and are unavailable (see compatibility report).
 - Generator difficulty outside curated classic puzzles is approximate.
 - APK not compiled on an Android SDK nor verified on a physical device in this environment. This is a debug prerelease, not a Play Store build.
+
+## RC2 changes
+
+- One **or** two extra rules can be selected after choosing the board geometry. A single rule is enough to enable generation and to edit a custom puzzle.
+- The in-game Rules panel now lists the actual geometry, each enabled constraint, and examples appropriate to the digit range. The combo selector has a collapsible rule preview.
+- The custom-puzzle editor has a **No second rule** option.
+- Singles on 4×4 exclude anti-king and non-consecutive because the complete constraint search finds no valid full grid; the known unsupported Hyper + Non-Consecutive pair remains unavailable.
+- New single-rule seed format: `SL5`. `SL1`–`SL4` remain backward compatible.
+- Added `tests/combo-single.cjs` to GitHub Actions.

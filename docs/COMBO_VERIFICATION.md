@@ -67,3 +67,9 @@ Board geometry and two additional rules are independent selections. Only rules d
 4. SL1/SL2/SL3 tests compared generated arrays against the previous RC2 engine, not merely their validity.
 
 **Limitations:** 252 generated puzzles are a regression sample, not a formal correctness proof for every random seed. The 9×9 hyper+nonconsecutive case is not claimed to be unsatisfiable.
+## Update for RC2
+
+- Single-rule combos are now available: **20** valid geometry/rule selections (8 on 9×9, 6 on 6×6, 4 on 4×4, 2 on septoku).
+- Each was generated and verified to have a unique solution with the `SL5` format.
+- 4×4 anti-king and non-consecutive are excluded: exhaustive solving yielded no complete grid.
+- The former set of **42 two-rule combos** remains unchanged; Hyper + Non-Consecutive is still excluded pending a conclusive result.

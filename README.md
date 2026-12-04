@@ -1,19 +1,19 @@
 # SudokuLab — Android
 
-**Version:** 6.5.0-rc1 (testing release)
+**Version:** 6.5.0-rc2 (testing release)
 
 SudokuLab is an offline Sudoku app for Android. The Android shell is written in Kotlin and hosts a bundled HTML/CSS/JavaScript puzzle engine inside a local WebView. No account or network connection is required to generate and solve puzzles.
 
 ## Features
 
 - 12 basic variants: classic, diagonal X, anti-knight, anti-king, hyper, non-consecutive, killer, 6×6, 4×4, septoku, disjoint groups, even/odd.
-- **Free two-rule constructor:** pick the board geometry independently (9×9, 6×6, 4×4 or 37-cell hexagonal septoku), then pick two compatible additional rules. Killer sums and parity markings now work within combinations, including **septoku + killer + even/odd**.
-- 42 verified valid pairs across the four geometries, see [`docs/COMBO_VERIFICATION.md`](docs/COMBO_VERIFICATION.md). Incompatible/undefined pairs are rejected explicitly. `hyper + nonconsecutive` on 9×9 remains disabled because its feasibility is not established.
+- **Free one- or two-rule constructor:** pick the board geometry independently (9×9, 6×6, 4×4 or 37-cell hexagonal septoku), then pick one or two compatible additional rules. Killer sums and parity markings now work within combinations, including **septoku + killer + even/odd**.
+- 42 verified valid pairs plus 20 available single rules across the four geometries, see [`docs/COMBO_VERIFICATION.md`](docs/COMBO_VERIFICATION.md). Incompatible/undefined pairs are rejected explicitly. `hyper + nonconsecutive` on 9×9 remains disabled because its feasibility is not established.
 - Six difficulty settings. Uniqueness is checked during puzzle generation. Apart from selected benchmark classic puzzles, difficulty is an estimate based on clues and basic logical techniques rather than a guarantee of advanced-technique requirements.
 - Step-by-step hints, pencil notes, candidate removal, highlighting and an optional solution-based error indicator.
 - Up to three **beacons** (snapshots) per game, undo/redo, timer, customization, statistics and a victory screen.
 - Custom puzzle editor with names, reopen/edit, local library and JSON export/import; custom rule combinations can include cages and parity marks on square and hexagonal boards.
-- Reproducible seed codes (`SL1`, `SL2`, `SL3`, `SL4`). Earlier codes remain backward compatible, and `SL4` records the geometry for new combos.
+- Reproducible seed codes (`SL1`–`SL5`). Earlier codes remain backward compatible, `SL4` records the geometry for two-rule combos, and `SL5` stores single-rule combos.
 
 ## Build
 
@@ -43,7 +43,8 @@ SudokuLabAndroid/
 ├── app/build.gradle.kts
 ├── .github/workflows/android.yml          # debug APK CI
 ├── .github/workflows/release.yml          # tagged pre-releases
-├── tests/combo-matrix.cjs                 # Node regression checks
+├── tests/combo-matrix.cjs                 # Two-rule regression checks
+├── tests/combo-single.cjs                 # One-rule regression checks
 ├── docs/COMBO_VERIFICATION.md
 └── RELEASE_NOTES.md
 ```
@@ -52,9 +53,10 @@ SudokuLabAndroid/
 
 ```sh
 node tests/combo-matrix.cjs
+node tests/combo-single.cjs
 ```
 
-The test checks puzzle uniqueness for all 42 supported pairs and six difficulties (252 cases), and deterministic generation for each pair. The browser UI was additionally exercised manually at mobile viewports. The Android APK was **not compiled or tested on a physical device** in this environment; this release is a candidate, not yet a production-signed release.
+The tests check puzzle uniqueness for 42 supported pairs across six difficulties (252 cases) plus 20 single-rule scenarios; unsupported 4×4 constraints are rejected. The combo rules panel now describes the actual geometry and selected rules rather than generic combo text. The browser UI was additionally exercised manually at mobile viewports. The Android APK was **not compiled or tested on a physical device** in this environment; this release is a candidate, not yet a production-signed release.
 
 ## Saves and upgrades
 

@@ -469,6 +469,12 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
 .hexCell.hexOdd.selected .hexShape,.hexCell.hexEven.selected .hexShape{fill:var(--chosen)}
 .hexParityMark{fill:#ffd59c;font-weight:900;font-size:.40px;paint-order:stroke;stroke:#142034;stroke-width:.04;pointer-events:none}
 .hexCageSum{fill:#a5eaff;font-weight:900;font-size:.39px;paint-order:stroke;stroke:#102037;stroke-width:.05;pointer-events:none}
+
+/* Rule explanations are part of the combo builder, never a native Android popup. */
+.comboRuleDetails{padding:7px 10px 11px;margin:6px 0 11px;border:1px solid var(--stroke);border-radius:11px;color:var(--fg)}
+.comboRuleDetails summary{font-size:12px;font-weight:750;cursor:pointer}
+.comboRulePreview p{font-size:12px;line-height:1.55;margin:9px 0 0;color:var(--muted)}
+.comboRulePreview b{color:var(--fg)}
 </style>
 </head>
 <body>
@@ -526,9 +532,9 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
  </div>
  </section>
 <section class="customBackdrop" id="comboBackdrop" hidden role="dialog" aria-modal="true" aria-label="Конструктор комбо">
- <div class="customWindow"><header class="customHeader"><div><span class="statsOverline">SudokuLab · два правила</span><h2>Комбо правил</h2></div><button id="comboClose" class="panelX" type="button">✕</button></header>
+ <div class="customWindow"><header class="customHeader"><div><span class="statsOverline">SudokuLab · конструктор правил</span><h2>Комбо правил</h2></div><button id="comboClose" class="panelX" type="button">✕</button></header>
  
- <p class="customIntro">Сначала выбери форму поля, затем ровно два дополнительных правила. Недоступные сочетания не будут запускаться.</p><div class="comboGeometryGrid" id="comboGeometryGrid" role="group" aria-label="Форма поля"></div><div class="comboRuleGrid" id="comboRuleGrid"></div><p id="comboSummary" class="customStatus" role="status"></p>
+ <p class="customIntro">Сначала выбери форму поля, затем одно или два правила. Одного достаточно, чтобы создать задачу. Несовместимые пары останутся недоступными.</p><div class="comboGeometryGrid" id="comboGeometryGrid" role="group" aria-label="Форма поля"></div><div class="comboRuleGrid" id="comboRuleGrid"></div><p id="comboSummary" class="customStatus" role="status"></p><details class="comboRuleDetails"><summary>Правила выбранного сочетания</summary><div id="comboRulePreview" class="comboRulePreview"></div></details>
  <button id="comboGenerate" class="customSave" type="button">✧ Создать комбо</button><button id="comboResume" class="gameChoiceCard" type="button" hidden><span class="choiceIcon">↩</span><span><strong>Продолжить комбо</strong><small>Вернуться к текущей задаче без потери прогресса</small></span><b>›</b></button>
  <button id="comboEdit" class="gameChoiceCard" type="button"><span class="choiceIcon">✎</span><span><strong>Своя задача с комбо</strong><small>Ввести свои цифры и метки, проверить уникальность</small></span><b>›</b></button>
  </div>
@@ -542,7 +548,7 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
   <p class="customLimitation">Можно редактировать все 12 режимов и комбо. Для киллера сначала создай пунктирные области с суммами; в септодоку используй шестиугольное поле.</p>
   <div id="customComboTools" class="customComboTools" hidden><div class="customModeLabel"><span>Форма поля</span><button type="button" class="customPickBtn" data-custom-pick="customGeometry">9×9 <span aria-hidden="true">⌄</span></button><select id="customGeometry" hidden><option value="classic">9×9</option><option value="mini6">6×6</option><option value="mini4">4×4</option><option value="septoku">Септодоку</option></select></div>
  <div class="customModeLabel"><span>Правило 1</span><button type="button" class="customPickBtn" data-custom-pick="customComboRuleA">Выбрать <span aria-hidden="true">⌄</span></button><select id="customComboRuleA" hidden></select></div>
- <div class="customModeLabel"><span>Правило 2</span><button type="button" class="customPickBtn" data-custom-pick="customComboRuleB">Выбрать <span aria-hidden="true">⌄</span></button><select id="customComboRuleB" hidden></select></div>
+ <div class="customModeLabel"><span>Правило 2 (необязательно)</span><button type="button" class="customPickBtn" data-custom-pick="customComboRuleB">Без второго правила <span aria-hidden="true">⌄</span></button><select id="customComboRuleB" hidden></select></div>
  <small>При выборе чётности метки ○ / □ можно расставить на поле.</small>
 </div>
   <div id="customCageTools" class="customCageTools" hidden><button type="button" id="customCageToggle" aria-pressed="false">▧ Выбрать клетки области</button><label>Сумма <input id="customCageSum" type="number" min="1" max="45" inputmode="numeric" value="10"></label><button type="button" id="customCageAdd">＋ Создать</button><button type="button" id="customCageRemove">✕ Удалить область</button><div id="customCageCoverage"></div></div>
@@ -648,7 +654,7 @@ const MODES = [
  {id:'mini4',name:'Судоку 4×4',short:'4×4',emoji:'4',n:4,br:2,bc:2,desc:'Цифры 1–4, блоки 2×2'},
  {id:'disjoint',name:'Дизъюнктные группы',short:'Одинаковые места',emoji:'⊞',n:9,br:3,bc:3,desc:'Одноимённые позиции в девяти блоках содержат 1–9'},
  {id:'parity',name:'Чётное и нечётное',short:'Чёт / нечёт',emoji:'◉',n:9,br:3,bc:3,desc:'Круги — нечётные, квадраты — чётные цифры'},
- {id:'combo',name:'Комбинация правил',short:'Комбо',emoji:'✧',n:9,br:3,bc:3,desc:'Два дополнительных правила на выбранном поле'},
+ {id:'combo',name:'Комбинация правил',short:'Комбо',emoji:'✧',n:9,br:3,bc:3,desc:'Одно или два дополнительных правила на выбранном поле'},
 ];
 let randomSource=Math.random;
 const random=(n)=>Math.floor(randomSource()*n);
@@ -682,19 +688,20 @@ const COMBO_SMALL_SOLUTIONS={"4":{"diagonal+parity":[1,2,3,4,3,4,1,2,4,3,2,1,2,1
 function comboAvailableRules(geometry='classic'){
  if(geometry==='classic')return COMBO_RULES.slice();
  if(geometry==='septoku')return ['parity','killer'];
- if(geometry==='mini4'||geometry==='mini6')return ['diagonal','antiKnight','antiKing','nonconsecutive','parity','killer'];
+ if(geometry==='mini4')return ['diagonal','antiKnight','parity','killer']; // AntiKing and nonconsecutive alone are unsatisfiable on 4×4.
+ if(geometry==='mini6')return ['diagonal','antiKnight','antiKing','nonconsecutive','parity','killer'];
  throw Error('Неизвестная форма поля');
 }
 function comboValidated(rules,geometry='classic'){
  const allowed=comboAvailableRules(geometry);
- if(!Array.isArray(rules)||rules.length!==2||new Set(rules).size!==2||rules.some(r=>!allowed.includes(r)))
-  throw Error('Выбери два разных правила, подходящих для этой формы поля.');
+ if(!Array.isArray(rules)||rules.length<1||rules.length>2||new Set(rules).size!==rules.length||rules.some(r=>!allowed.includes(r)))
+  throw Error('Выбери одно или два разных правила, подходящих для этой формы поля.');
  const sorted=COMBO_RULES.filter(r=>rules.includes(r));
- if(geometry==='classic' && sorted.includes('hyper') && sorted.includes('nonconsecutive'))
+ if(geometry==='classic' && sorted.length===2 && sorted.includes('hyper') && sorted.includes('nonconsecutive'))
   throw Error('Гипер + без соседних: совместимость пока не доказана.');
- if(geometry==='classic'&&!sorted.includes('killer')&&!sorted.includes('parity')&&!COMBO_PAIR_SOLUTIONS[sorted.join('+')])
+ if(geometry==='classic'&&sorted.length===2&&!sorted.includes('killer')&&!sorted.includes('parity')&&!COMBO_PAIR_SOLUTIONS[sorted.join('+')])
   throw Error('Для этой пары пока нет проверенной полной сетки.');
- if(['mini4','mini6'].includes(geometry)&&!COMBO_SMALL_SOLUTIONS[String(geometry==='mini4'?4:6)][sorted.join('+')])
+ if(['mini4','mini6'].includes(geometry)&&sorted.length===2&&!COMBO_SMALL_SOLUTIONS[String(geometry==='mini4'?4:6)][sorted.join('+')])
   throw Error('Для этого размера поля сочетание не имеет решения (проверен полный перебор).');
  return sorted;
 }
@@ -702,7 +709,14 @@ function generateComboSolution(rules,geometry='classic'){
  const chosen=comboValidated(rules,geometry);
  if(geometry==='septoku')return generateSolution('septoku');
  if(geometry==='mini4'||geometry==='mini6'){
-  const n=geometry==='mini4'?4:6,base=COMBO_SMALL_SOLUTIONS[String(n)][chosen.join('+')];
+  const n=geometry==='mini4'?4:6,verified=COMBO_SMALL_SOLUTIONS[String(n)];
+  // For a single rule reuse a complete grid verified with that rule and one
+  // additional rule. This does not alter the legacy two-rule generation path.
+  const sampleKey=chosen.length===1
+   ? Object.keys(verified).find(key=>key.split('+').includes(chosen[0]))
+   : chosen.join('+');
+  const base=verified[sampleKey];
+  if(!base)throw Error('Для этого одиночного правила нет проверенной сетки.');
   const flipped=random(4),map=chosen.includes('nonconsecutive')?(random(2)?[...Array(n)].map((_,i)=>n-i):[...Array(n)].map((_,i)=>i+1)):shuffled([...Array(n)].map((_,i)=>i+1));
   const transformed=Array(n*n);
   for(let r=0;r<n;r++)for(let c=0;c<n;c++){
@@ -711,6 +725,9 @@ function generateComboSolution(rules,geometry='classic'){
   }
   return transformed;
  }
+ // A singleton on a 9×9 field follows its corresponding standalone rules.
+ // Do not change random calls for older two-rule seed codes.
+ if(chosen.length===1)return generateSolution(['parity','killer'].includes(chosen[0])?'classic':chosen[0]);
  if(chosen.includes('killer')){
   const structural=chosen.find(r=>r!=='killer');
   return generateSolution(structural==='parity'?'classic':structural);
@@ -1423,7 +1440,7 @@ function renderGallery(){
  }
  const combo=document.createElement('button');combo.type='button';combo.id='galleryCombo';
  combo.className='modeCard modeComboStrip'+(currentMode==='combo'?' active':'');
- combo.innerHTML='<span class="symbol">✧</span><span class="comboStripText"><strong>Комбо правил</strong><small>Выбери форму поля и два правила</small></span><span class="comboStripEnd">Настроить ›</span>';
+ combo.innerHTML='<span class="symbol">✧</span><span class="comboStripText"><strong>Комбо правил</strong><small>Выбери форму поля и до двух правил</small></span><span class="comboStripEnd">Настроить ›</span>';
  combo.addEventListener('click',()=>{
   $('gallery').hidden=true;$('modeBtn').setAttribute('aria-expanded','false');
   // In compact layout close the gallery shade before opening the composer.
@@ -1433,7 +1450,7 @@ function renderGallery(){
  grid.appendChild(combo);
 }
 const RULES={
- combo:{title:'Комбинация правил',special:'Два дополнительных правила, выбранных в конструкторе, действуют одновременно. К ним всегда применяются базовые правила судоку.',example:'Например, «Диагонали + антиконь»: цифры не повторяются на обеих диагоналях и в клетках на расстоянии хода коня.'},
+ combo:{title:'Комбинация правил',special:'Одно или два выбранных дополнительных правила действуют вместе с базовыми ограничениями поля.',example:'Например, «Диагонали + антиконь»: диагонали тоже содержат все цифры, а совпадения на ходе коня запрещены.'},
  classic:{title:'Классическое',special:'Дополнительных правил нет.',example:'Если в строке уже стоят 1, 2 и 3, эти числа нельзя повторять в оставшихся клетках этой строки.'},
  diagonal:{title:'Диагональное X',special:'Каждая из двух больших диагоналей также содержит все цифры от 1 до 9 ровно по одному разу. Диагонали отмечены голубой и оранжевой линиями. Центральная клетка относится к обеим.',example:'Если на диагонали ↘ уже стоит 6, ни в одной другой клетке этой диагонали 6 быть не может.'},
  antiKnight:{title:'Антиконь',special:'Одинаковые цифры не могут стоять на расстоянии хода шахматного коня: на две клетки по одной оси и одну по другой.',example:'Если в R4C4 стоит 5, то в R2C3, R2C5, R3C2, R3C6, R5C2, R5C6, R6C3, R6C5 пятёрка запрещена.'},
@@ -1447,12 +1464,56 @@ const RULES={
  disjoint:{title:'Одинаковые места (Disjoint Groups)',special:'Смотри на одинаковые места внутри каждого из девяти блоков 3×3. Девять верхних левых клеток блоков должны содержать цифры 1–9 по разу; то же для верхних средних, центральных, нижних правых и остальных позиций.',example:'Если в центре верхнего левого блока стоит 5, во всех восьми центрах других блоков 3×3 пятёрка запрещена.',note:'При выборе клетки остальные клетки с такой же позицией внутри своего блока выделяются дополнительно.'},
  parity:{title:'Чётное и нечётное',special:'Метка ○ в клетке означает нечётную цифру (1, 3, 5, 7, 9), а метка □ — чётную (2, 4, 6, 8). Клетки без меток могут содержать любую цифру. Стандартные строки, столбцы и блоки 3×3 обязательны.',example:'В клетке с ○ нельзя ставить 2, 4, 6 или 8, даже если они отсутствуют в её строке и блоке.',note:'Значки ○ и □ остаются видны, когда ты вводишь цифры. Их набор формируется заново для каждой задачи.'}
 };
+function comboRuleDetails(rule,geometry){
+ const base=E.MODES.find(m=>m.id===geometry)||E.MODES[0],n=base.n;
+ const list=filter=>Array.from({length:n},(_,i)=>i+1).filter(filter).join(', ');
+ switch(rule){
+  case 'parity':return {
+   special:`○ допускает только нечётные цифры (${list(d=>d%2===1)}), □ — только чётные (${list(d=>d%2===0)}). Клетки без меток подчиняются обычным ограничениям.`,
+   example:`Если на клетке стоит □, ни одна из цифр ${list(d=>d%2===1)} в ней невозможна.`};
+  case 'diagonal':return {
+   special:`На каждой из двух главных диагоналей тоже должны встретиться все цифры от 1 до ${n} без повторов.`,
+   example:`Если на диагонали уже стоит ${n}, в остальных её клетках ${n} запрещена.`};
+  case 'antiKnight':return {
+   special:'Равные цифры запрещены в клетках, отстоящих на ход шахматного коня: на две клетки по одной оси и одну по другой.',
+   example:'Из клетки A1 цифра также исключается в B3 и C2, если эти клетки существуют.'};
+  case 'antiKing':return {
+   special:'Две одинаковые цифры не могут стоять по соседству по диагонали (ход короля).',
+   example:'Если в A1 стоит 2, в B2 цифра 2 запрещена.'};
+  case 'nonconsecutive':return {
+   special:`Соседние по стороне клетки не могут отличаться ровно на 1 (например, 2–3 или ${n-1}–${n}).`,
+   example:'Рядом с 3 по горизонтали или вертикали нельзя поставить 2 и 4 (если они входят в диапазон поля).'};
+  case 'killer':return {
+   special:`Каждая выделенная область имеет заданную сумму. Цифры 1–${n} внутри области не повторяются, а их сумма должна совпасть с подписью.`,
+   example:'В области из двух клеток с суммой 3 возможны только цифры 1 и 2. Сумма указана на поле.'};
+  default:return RULES[rule]||{special:'Дополнительное ограничение',example:''};
+ }
+}
 function modeRules(){
- const sp=spec(),a=RULES[currentMode],n=sp?.n||9;
- const sessionRules=session()?.comboRules||[];
+ const s=session(),a=RULES[currentMode]||RULES.classic;
+ // A combo has its own geometry and rule list; a static 'combo' description
+ // would be misleading when switching between saved combinations.
+ if(currentMode==='combo'){
+  const geometry=s?.comboGeometry||comboGeometry||'classic';
+  const chosen=s?.comboRules?.length?s.comboRules:comboSelected;
+  const baseMode=E.MODES.find(m=>m.id===geometry)||E.MODES[0];
+  const shape=geometry==='septoku'
+   ?'37 шестиугольников, цифры 1–7. Без повторов вдоль трёх направлений и в семи цветках.'
+   :`Поле ${baseMode.n}×${baseMode.n}, цифры 1–${baseMode.n}. Строки, столбцы и блоки ${baseMode.br}×${baseMode.bc} не допускают повторов.`;
+  const names=chosen.map(r=>E.MODES.find(m=>m.id===r)?.short||r);
+  $('modeRulesName').textContent=`Комбо · ${E.COMBO_GEOMETRIES.find(g=>g.id===geometry)?.short||geometry}`;
+  $('modeRulesBody').innerHTML=`<p><b>Форма поля.</b> ${shape}</p>`+
+   (chosen.length?chosen.map((r,i)=>{
+     const rule=comboRuleDetails(r,geometry);
+     return rule?`<p><b>Правило ${i+1}: ${E.MODES.find(m=>m.id===r)?.short||r}.</b> ${rule.special}</p><p><b>Пример.</b> ${rule.example}</p>${rule.note?`<p class="ruleFoot">${rule.note}</p>`:''}`:'';
+    }).join(''):'<p>Выбери одно или два дополнительных правила в конструкторе.</p>')+
+   `<p class="ruleFoot">${chosen.length===1?'Дополнительное правило одно.':'Оба дополнительных правила действуют одновременно.'} ${names.join(' + ')}.</p>`;
+  return;
+ }
+ const sp=spec(),n=sp?.n||9;
  $('modeRulesName').textContent=a.title;
  const base=sp?.id==='septoku'?'Основа: 37 шестиугольников, цифры 1–7 в трёх направлениях и семи цветках.':`Основа: цифры 1–${n}. В строках, столбцах и блоках ${sp?.mode.br||3}×${sp?.mode.bc||3} цифры не повторяются.`;
- $('modeRulesBody').innerHTML=`<p><b>1. Базовые ограничения.</b> ${base}</p><p><b>2. Особое правило.</b> ${a.special}${currentMode==='combo'?' Выбрано: '+sessionRules.map(r=>E.MODES.find(m=>m.id===r)?.short||r).join(' + ')+'.':''}</p><p><b>3. Пример.</b> ${a.example}</p>${a.note?`<p class="ruleFoot">${a.note}</p>`:''}`;
+ $('modeRulesBody').innerHTML=`<p><b>1. Базовые ограничения.</b> ${base}</p><p><b>2. Особое правило.</b> ${a.special}</p><p><b>3. Пример.</b> ${a.example}</p>${a.note?`<p class="ruleFoot">${a.note}</p>`:''}`;
 }
 function modeTitle(){const m=E.MODES.find(x=>x.id===currentMode);$('modeName').textContent=m.short;$('modeIcon').textContent=m.emoji;$('difficultyName').textContent=DIFF_NAMES[currentDifficulty];$('difficultyBtn').dataset.level=currentDifficulty;modeRules();renderGallery();renderDifficulty();}
 const DIFF_META=[['beginner','01','Новичок','Много открытых цифр, первые шаги'],['easy','02','Лёгкая','Одиночные кандидаты'],['medium','03','Средняя','Больше связей и ограничений'],['hard','04','Сложная','Нужен анализ кандидатов'],['expert','05','Эксперт','Многоэтапные рассуждения'],['master','06','Мастер','Для опытных решателей']];
@@ -1731,6 +1792,7 @@ function newSeedKey(){
 function seedCode(mode,difficulty,key=newSeedKey(),rules=null,geometry='classic'){
  if(mode==='combo'){
   const chosen=E.comboValidated(rules,geometry);
+  if(chosen.length===1)return `SL5:combo:${geometry}:${difficulty}:${chosen[0]}:${key}`;
   if(geometry!=='classic'||chosen.includes('killer'))return `SL4:combo:${geometry}:${difficulty}:${chosen.join('+')}:${key}`;
   return `${chosen.includes('parity')?'SL2':'SL3'}:combo:${difficulty}:${chosen.join('+')}:${key}`;
  }
@@ -1738,12 +1800,17 @@ function seedCode(mode,difficulty,key=newSeedKey(),rules=null,geometry='classic'
 }
 function parseSeedCode(value){
  const parts=String(value||'').trim().split(':');
+ if(parts[0]==='SL5'&&parts.length===6&&parts[1]==='combo'&&['beginner','easy','medium','hard','expert','master'].includes(parts[3])&&/^[A-Za-z0-9]{4,16}$/.test(parts[5])){
+  const comboGeometry=parts[2],comboRules=E.comboValidated([parts[4]],comboGeometry);
+  return {mode:'combo',comboGeometry,difficulty:parts[3],comboRules,code:parts.join(':')};
+ }
  if(parts[0]==='SL4'&&parts.length===6&&parts[1]==='combo'&&['beginner','easy','medium','hard','expert','master'].includes(parts[3])&&/^[A-Za-z0-9]{4,16}$/.test(parts[5])){
   const comboGeometry=parts[2],comboRules=E.comboValidated(parts[4].split('+'),comboGeometry);
+  if(comboRules.length!==2)throw Error('Код SL4 должен содержать два правила. Для одного используется SL5.');
   return {mode:'combo',comboGeometry,difficulty:parts[3],comboRules,code:parts.join(':')};
  }
  if(['SL2','SL3'].includes(parts[0])&&parts.length===5&&parts[1]==='combo'&&['beginner','easy','medium','hard','expert','master'].includes(parts[2])&&/^[A-Za-z0-9]{4,16}$/.test(parts[4])){
-  const comboRules=E.comboValidated(parts[3].split('+'));if((parts[0]==='SL2')!==comboRules.includes('parity'))throw Error('Код SL2 требует чётности, а SL3 — пару других правил');return {mode:'combo',difficulty:parts[2],comboRules,code:parts.join(':')};
+  const comboRules=E.comboValidated(parts[3].split('+'));if(comboRules.length!==2)throw Error('Старый код комбо содержит два правила.');if((parts[0]==='SL2')!==comboRules.includes('parity'))throw Error('Код SL2 требует чётности, а SL3 — пару других правил');return {mode:'combo',difficulty:parts[2],comboRules,code:parts.join(':')};
  }
  if(parts.length!==4||parts[0]!=='SL1'||!E.MODES.some(m=>m.id===parts[1]&&m.id!=='combo')||!['beginner','easy','medium','hard','expert','master'].includes(parts[2])||!/^[A-Za-z0-9]{4,16}$/.test(parts[3]))throw Error('Неверный код. Нужен SL1:вид:сложность:код или SL2:combo:сложность:правила:код');
  return {mode:parts[1],difficulty:parts[2],code:parts.join(':')};
@@ -1802,14 +1869,16 @@ function renderCustomPickerLabels(){
   const sel=$(id),btn=document.querySelector('[data-custom-pick="'+id+'"]');
   if(!sel||!btn)return;
   const m=E.MODES.find(x=>x.id===sel.value);
-  btn.innerHTML=`${m?m.emoji+' '+m.short:sel.value} <span aria-hidden="true">⌄</span>`;
+  const label=id==='customComboRuleB'&&!sel.value?'— Без второго правила':m?m.emoji+' '+m.short:sel.value;
+  btn.innerHTML=`${label} <span aria-hidden="true">⌄</span>`;
  }
 }
 function showCustomPicker(id){
  if(!['customMode','customGeometry','customComboRuleA','customComboRuleB'].includes(id))return;
  customPickerSelect=id;
  $('customPickerTitle').textContent=id==='customMode'?'Выбери разновидность':id==='customGeometry'?'Выбери форму поля':'Выбери дополнительное правило';
- const modeList=id==='customMode'?E.MODES:id==='customGeometry'?E.COMBO_GEOMETRIES.map(g=>({...g,id:g.id,emoji:g.symbol,short:g.short})):E.comboAvailableRules(customComboGeometry).map(v=>E.MODES.find(m=>m.id===v));
+ let modeList=id==='customMode'?E.MODES:id==='customGeometry'?E.COMBO_GEOMETRIES.map(g=>({...g,id:g.id,emoji:g.symbol,short:g.short})):E.comboAvailableRules(customComboGeometry).map(v=>E.MODES.find(m=>m.id===v));
+ if(id==='customComboRuleB')modeList=[{id:'',emoji:'—',short:'Без второго правила'},...modeList.filter(m=>m.id!==customComboRules[0])];
  $('customPickerGrid').innerHTML=modeList.map(m=>`<button type="button" data-pick-value="${m.id}" aria-pressed="${$(id).value===m.id}"><span class="symbol">${m.emoji}</span><span class="title">${m.short}</span></button>`).join('');
  $('customPickerBackdrop').hidden=false;
 }
@@ -1817,7 +1886,7 @@ function closeCustomPicker(){$('customPickerBackdrop').hidden=true;customPickerS
 window.SudokuCustomPickerClose=closeCustomPicker;
 
 function syncCustomComboControls(){
- $('customGeometry').value=customComboGeometry;$('customComboRuleA').value=customComboRules[0];$('customComboRuleB').value=customComboRules[1];renderCustomPickerLabels();
+ $('customGeometry').value=customComboGeometry;$('customComboRuleA').value=customComboRules[0]||'parity';$('customComboRuleB').value=customComboRules[1]||'';renderCustomPickerLabels();
  const parity=customComboRules.includes('parity');
  $('customParityToggle').hidden=!(customMode==='parity'||customMode==='combo'&&parity);
  if(!parity&&customMode==='combo')customMarks.fill(0);
@@ -1830,14 +1899,19 @@ function renderComboRules(){
  $('comboRuleGrid').innerHTML=E.COMBO_RULES.map(r=>{const m=E.MODES.find(x=>x.id===r),available=allowed.includes(r);return `<button type="button" data-combo-rule="${r}" aria-pressed="${comboSelected.includes(r)}" ${available?'':'disabled title="Это правило не определено для выбранного поля"'}><span class="comboSymbol">${m.emoji}</span><span>${m.short}</span></button>`;}).join('');
  const chosen=E.COMBO_RULES.filter(r=>comboSelected.includes(r));
  const names=chosen.map(r=>E.MODES.find(m=>m.id===r).short).join(' + ');
- let message=`${E.COMBO_GEOMETRIES.find(g=>g.id===comboGeometry).short}: выбрано ${chosen.length}/2${names?': '+names:''}.`;
- let ok=false;try{E.comboValidated(chosen,comboGeometry);ok=true;}catch(err){if(chosen.length===2)message+=' '+err.message;}
- if(chosen.length===2&&ok)message+=' Полная сетка подтверждена; задача проверяется на уникальность.';
+ let message=`${E.COMBO_GEOMETRIES.find(g=>g.id===comboGeometry).short}: выбрано ${chosen.length} из 1–2 правил${names?': '+names:''}.`;
+ let ok=false;try{E.comboValidated(chosen,comboGeometry);ok=true;}catch(err){if(chosen.length)message+=' '+err.message;}
+ if(ok)message+=' Можно создавать задачу с таким набором ограничений.';
+ else if(!chosen.length)message+=' Выбери хотя бы одно правило.';
  $('comboSummary').textContent=message;
- $('comboSummary').classList.toggle('error',chosen.length===2&&!ok);
+ $('comboSummary').classList.toggle('error',chosen.length>0&&!ok);
+ const geo=E.MODES.find(m=>m.id===comboGeometry);
+ $('comboRulePreview').innerHTML=chosen.length
+  ?chosen.map(r=>{const d=comboRuleDetails(r,comboGeometry);return `<p><b>${E.MODES.find(m=>m.id===r)?.short||r}.</b> ${d.special}</p>`;}).join('')
+  :'<p>Сначала выбери одно или два дополнительных правила.</p>';
  $('comboGenerate').disabled=!ok;$('comboEdit').disabled=!ok;
 }
-function openCombo(){const rules=sessions.combo?.comboRules||[];comboGeometry=sessions.combo?.comboGeometry||'classic';comboSelected=rules.length===2?rules.slice():['diagonal','parity'];$('comboResume').hidden=!sessions.combo;renderComboRules();$('comboBackdrop').hidden=false;}
+function openCombo(){const rules=sessions.combo?.comboRules||[];comboGeometry=sessions.combo?.comboGeometry||'classic';comboSelected=rules.length>=1&&rules.length<=2?rules.slice():['diagonal'];$('comboResume').hidden=!sessions.combo;renderComboRules();$('comboBackdrop').hidden=false;}
 function closeCombo(){$('comboBackdrop').hidden=true;}
 function customCageCoverage(){
  const taken=new Set(customCages.flatMap(c=>c.cells)),total=customSpec().size;$('customCageCoverage').textContent=`Размечено ${taken.size}/${total} клеток · ${customCages.length} областей. Все клетки должны принадлежать ровно одной области.`;
@@ -2021,7 +2095,7 @@ function wire(){
  applyPreferences();
  $('comboClose').addEventListener('click',closeCombo);
  $('comboBackdrop').addEventListener('click',e=>{if(e.target===$('comboBackdrop'))closeCombo();});
- $('comboGeometryGrid').addEventListener('click',e=>{const b=e.target.closest('[data-combo-geometry]');if(!b)return;comboGeometry=b.dataset.comboGeometry;const allowed=E.comboAvailableRules(comboGeometry);comboSelected=comboSelected.filter(r=>allowed.includes(r));if(comboGeometry==='septoku')comboSelected=['parity','killer'];renderComboRules();});
+ $('comboGeometryGrid').addEventListener('click',e=>{const b=e.target.closest('[data-combo-geometry]');if(!b)return;comboGeometry=b.dataset.comboGeometry;const allowed=E.comboAvailableRules(comboGeometry);comboSelected=comboSelected.filter(r=>allowed.includes(r));if(!comboSelected.length)comboSelected=['parity'];renderComboRules();});
  $('comboRuleGrid').addEventListener('click',e=>{const b=e.target.closest('[data-combo-rule]');if(!b)return;const r=b.dataset.comboRule;if(comboSelected.includes(r))comboSelected=comboSelected.filter(v=>v!==r);else if(comboSelected.length<2)comboSelected.push(r);else comboSelected=[comboSelected[1],r];renderComboRules();});
  $('comboGenerate').addEventListener('click',generateCombo);
  $('comboResume').addEventListener('click',()=>{if(!sessions.combo)return;closeCombo();currentMode='combo';currentDifficulty=DIFF_NAMES[sessions.combo.difficulty]&&sessions.combo.difficulty!=='custom'?sessions.combo.difficulty:currentDifficulty;selected=Number.isInteger(sessions.combo.selected)?sessions.combo.selected:-1;clearCheck();save();refresh();});
@@ -2042,11 +2116,12 @@ function wire(){
  $('customMode').addEventListener('change',e=>{setCustomMode(e.target.value);editorStatus('Укажи заданные цифры и ограничения.');});
  $('customGeometry').addEventListener('change',e=>{
   customComboGeometry=e.target.value;const allowed=E.comboAvailableRules(customComboGeometry);
-  customComboRules=customComboGeometry==='septoku'?['parity','killer']:(allowed.includes('diagonal')?['diagonal','parity']:['parity','killer']);
+  customComboRules=customComboRules.filter(r=>allowed.includes(r));
+  if(!customComboRules.length)customComboRules=[allowed.includes('diagonal')?'diagonal':'parity'];
   setCustomMode('combo',true);editorStatus('Форма поля изменена. Заданные цифры и области очищены.');
  });
  for(const el of ['customComboRuleA','customComboRuleB'])$(el).addEventListener('change',()=>{
-  try{const rules=E.comboValidated([$('customComboRuleA').value,$('customComboRuleB').value],customComboGeometry);
+  try{const rules=E.comboValidated([$('customComboRuleA').value,$('customComboRuleB').value].filter(Boolean),customComboGeometry);
    customComboRules=rules;customBoard.fill(0);customMarks.fill(0);customCages=[];customParityEdit=false;syncCustomComboControls();$('customCageTools').hidden=!rules.includes('killer');renderCustomEditor();editorStatus('Правила комбо изменены. Введи исходные цифры.');
   }catch(err){editorStatus(err.message,'error');syncCustomComboControls();}
  });
@@ -2098,7 +2173,7 @@ function wire(){
  setInterval(()=>{if(!document.hidden&&!busy&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
  window.addEventListener('pagehide',save);
 }
-async function init(){load();for(const el of ['customComboRuleA','customComboRuleB'])$(el).innerHTML=E.COMBO_RULES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
+async function init(){load();for(const el of ['customComboRuleA','customComboRuleB'])$(el).innerHTML=(el==='customComboRuleB'?'<option value="">Без второго правила</option>':'')+E.COMBO_RULES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
 init();
 })();
 </script>

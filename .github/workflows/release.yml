@@ -26,6 +26,8 @@ jobs:
           gradle-version: '8.13'
       - name: Verify Sudoku combinations
         run: node tests/combo-matrix.cjs
+      - name: Verify single-rule combinations
+        run: node tests/combo-single.cjs
       - name: Assemble debug APK
         run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
