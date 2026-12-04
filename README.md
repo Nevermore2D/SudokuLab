@@ -1,6 +1,6 @@
 # SudokuLab — Android
 
-**Version:** 6.5.0-rc2 (testing release)
+**Version:** 6.5.0 (stable source release)
 
 SudokuLab is an offline Sudoku app for Android. The Android shell is written in Kotlin and hosts a bundled HTML/CSS/JavaScript puzzle engine inside a local WebView. No account or network connection is required to generate and solve puzzles.
 
@@ -64,4 +64,4 @@ Progress and custom puzzles are saved in the WebView's local storage. Export a J
 
 ## Publishing
 
-The tag pattern `v6.5.*` triggers `.github/workflows/release.yml`, which builds a **debug** APK and attaches it to a GitHub **prerelease**. This APK is not a Play Store-ready, permanently signed release. Before a stable release, test upgrades, saves, puzzle editing and the victory screen on a real Android device, and configure a persistent release signing key.
+The tag pattern `v6.5.*` triggers `.github/workflows/release.yml`, which publishes `v6.5.0` as the **stable / Latest** GitHub Release and `-rc` tags as prereleases. The current workflow builds a **debug-signed APK**, suitable for testing only, not a Play Store-ready production build. Configure a persistent release signing key and verify upgrades, saves, puzzle editing, and victory behavior on a physical Android device before recommending the APK for general distribution.
