@@ -1,16 +1,22 @@
-# SudokuLab v6.4.0-rc2 — тестовый релиз
+# SudokuLab v6.5.0-rc1
 
-## Изменения
+**Release candidate / testing APK**
 
-- Комбо правил перенесено в «Вид судоку»: отдельная полноширинная полоса под сеткой из 12 режимов (3 колонки × 4 строки).
-- В редакторе собственных задач вместо системных выпадающих списков используются собственные карточки выбора вида, правила 1 и правила 2.
-- Меню поддерживают сенсорный ввод, отмену и системную кнопку Android «Назад».
-- Проверена корректность полных сеток 14 геометрических пар и воспроизводимость 4 дополнительных seed-сценариев; все проверенные задачи имели единственное решение.
-- Пара «Гипер + без последовательных соседей» **по-прежнему недоступна**. Расширенные вычислительные попытки (MILP/HiGHS и SAT/Z3) завершились без подтверждения существования или невозможности, поэтому необоснованных обещаний о 21-й паре нет.
-- Сохранены 20 ранее доступных сочетаний, 12 базовых режимов, редактор, маяки, статистика, настройки и `SL1` / `SL2` / `SL3`.
+### New
+- Board geometry is selected independently: **9×9, 6×6, 4×4, septoku (37 hexagons)**.
+- Two additional compatible rules can be combined. Killer is available in the combo constructor, including septoku with **killer + even/odd**.
+- Cages and parity markers are supported in the custom-puzzle editor for the new combo geometries.
+- **SL4** seed format includes board geometry; `SL1`–`SL3` seeds retain identical puzzles.
+- Dynamic rule filtering explains unsupported or mathematically inconsistent pairs.
 
-## Важно
+### Verified
+- **42** valid rule pairs: 27 (9×9), 9 (6×6), 5 (4×4), 1 (septoku).
+- **252** generated test puzzles (all pairs × six difficulties) had a unique solution.
+- Legacy seed regression tests: `SL1` 27/27 and `SL2/SL3` 12/12 exact matches against rc2.
+- Browser tests included generating and playing combos, saving/reopening custom hexagonal killer puzzles and selecting cards on a phone-sized viewport.
 
-Это *pre-release* и debug APK. Сборка GitHub Actions не является APK с постоянной релизной подписью. Перед обновлением с другой подписью экспортируйте прогресс JSON. APK на физическом Android в среде разработки не тестировался.
-
-Подробнее: `docs/COMBO_VERIFICATION.md` в исходниках.
+### Known limitations
+- 9×9 `hyper + nonconsecutive` is still disabled: neither existence nor impossibility has been established.
+- Some pairs on 4×4 and 6×6 have **no valid completed grid** and are unavailable (see compatibility report).
+- Generator difficulty outside curated classic puzzles is approximate.
+- APK not compiled on an Android SDK nor verified on a physical device in this environment. This is a debug prerelease, not a Play Store build.

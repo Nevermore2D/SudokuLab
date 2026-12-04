@@ -2,7 +2,7 @@ name: Publish SudokuLab test release
 on:
   push:
     tags:
-      - 'v6.4.*'
+      - 'v6.5.*'
   workflow_dispatch:
 
 permissions:
@@ -10,8 +10,7 @@ permissions:
 
 jobs:
   release:
-    # Tags are required to prevent accidental releases from default branch.
-    if: startsWith(github.ref, 'refs/tags/v6.4.')
+    if: startsWith(github.ref, 'refs/tags/v6.5.')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,10 +24,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
+      - name: Verify Sudoku combinations
+        run: node tests/combo-matrix.cjs
       - name: Assemble debug APK
         run: gradle --no-daemon :app:assembleDebug
-      - name: Attach build artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: SudokuLab-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
@@ -43,7 +43,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$ASSET" --clobber
           else
-            gh release create "$TAG" "$ASSET" \
-              --title "SudokuLab ${TAG} · test build" \
-              --notes-file RELEASE_NOTES.md --prerelease
+            gh release create "$TAG" "$ASSET" --title "SudokuLab ${TAG} · test build" --notes-file RELEASE_NOTES.md --prerelease
           fi

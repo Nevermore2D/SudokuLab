@@ -1,33 +1,69 @@
-# Проверка совместимости комбо — SudokuLab v6.4.0-rc2
+# SudokuLab — Compatibility and verification (v6.5.0-rc1)
 
-## Что проверяет генератор
+Board geometry and two additional rules are independent selections. Only rules defined for a geometry can be selected.
 
-Базовое судоку 9×9: цифры 1–9 по разу в каждой строке, столбце и стандартном блоке 3×3. При выборе двух специальных ограничений оба действуют одновременно. При генерации задачи движок `solveCount` проверяет, что решение единственное; при превышении бюджета проверки результат не считается подтверждённым.
+| Geometry | Supported pairs | Considered pairs | Status |
+|---|---:|---:|---|
+| 9×9 | 27 | 28 | Hyper + nonconsecutive remains unverified |
+| 6×6 (2×3 boxes) | 9 | 15 | Six impossible pairs excluded after exhaustive enumeration |
+| 4×4 (2×2 boxes) | 5 | 15 | Ten impossible pairs excluded after exhaustive enumeration |
+| Septoku (37 hexes) | 1 | 1 | Parity + killer |
 
-## Подтверждённые сочетания
+## Pair-by-pair status
 
-Правила: `diagonal`, `antiKnight`, `antiKing`, `hyper`, `nonconsecutive`, `disjoint`, `parity`.
+9×9 includes eight optional rules: diagonal, antiKnight, antiKing, hyper, nonconsecutive, disjoint, parity, killer.
 
-6 пар с чётностью используют генератор `SL2` предыдущей версии. Для 14 пар без чётности заранее подготовлены полные сетки в `COMBO_PAIR_SOLUTIONS`, которые отдельно проверяются движком. В Chromium были повторно проверены все 14 образцов: 14/14 удовлетворяют требованиям двух выбранных правил.
+**Unverified:** hyper + nonconsecutive (9×9); disabled pending either a valid completed grid or proof of impossibility.
 
-Контрольные задачи на однозначность и детерминизм проверены для `diagonal+hyper`, `antiKnight+nonconsecutive`, `antiKing+disjoint`, `hyper+parity` на уровне Easy: по одной задаче на сочетание с двукратной генерацией по одинаковому коду и проверкой `solveCount(..., maximum=2)`. Результат: 4/4 уникальных и идентичных для одинакового seed.
+### 6×6 grid
 
-## Неподтверждённая пара: `hyper + nonconsecutive`
+| Rules | Result |
+|---|---|
+| diagonal + antiKnight | No solution (exhaustive search) |
+| diagonal + antiKing | No solution (exhaustive search) |
+| diagonal + nonconsecutive | No solution (exhaustive search) |
+| diagonal + parity | Valid grid |
+| diagonal + killer | Valid grid |
+| antiKnight + antiKing | No solution (exhaustive search) |
+| antiKnight + nonconsecutive | No solution (exhaustive search) |
+| antiKnight + parity | Valid grid |
+| antiKnight + killer | Valid grid |
+| antiKing + nonconsecutive | No solution (exhaustive search) |
+| antiKing + parity | Valid grid |
+| antiKing + killer | Valid grid |
+| nonconsecutive + parity | Valid grid |
+| nonconsecutive + killer | Valid grid |
+| parity + killer | Valid grid |
 
-Проверялись исходные цифры 1–9 в **каждой из 81 клетки**, стандартные 27 областей (строки/столбцы/блоки) и четыре дополнительных гиперблока 3×3 (строки/столбцы с индексами 2–4 и 6–8). Для каждой ортогонально соседней пары запрещена разность цифр ровно 1.
+### 4×4 grid
 
-- **MILP / SciPy HiGHS:** 729 бинарных переменных, 2664 ограничений; остановка по лимиту 125 секунд без допустимой сетки и без доказательства невыполнимости (status 1, time limit).
-- **SAT / Z3:** 729 булевых переменных с `exactly-one` для каждой клетки и группы, плюс запреты последовательных соседей; остановка по тайм-ауту около 120 секунд со статусом `unknown`. Сертифицированной модели или результата `unsat` нет.
-- Внешний пример с названием «Non-Consecutive Windoku» использует **цифры 1–8 и одну пустую клетку**, то есть **не доказывает** существование сетки для нашего варианта 1–9.
+| Rules | Result |
+|---|---|
+| diagonal + antiKnight | No solution (exhaustive search) |
+| diagonal + antiKing | No solution (exhaustive search) |
+| diagonal + nonconsecutive | No solution (exhaustive search) |
+| diagonal + parity | Valid grid |
+| diagonal + killer | Valid grid |
+| antiKnight + antiKing | No solution (exhaustive search) |
+| antiKnight + nonconsecutive | No solution (exhaustive search) |
+| antiKnight + parity | Valid grid |
+| antiKnight + killer | Valid grid |
+| antiKing + nonconsecutive | No solution (exhaustive search) |
+| antiKing + parity | No solution (exhaustive search) |
+| antiKing + killer | No solution (exhaustive search) |
+| nonconsecutive + parity | No solution (exhaustive search) |
+| nonconsecutive + killer | No solution (exhaustive search) |
+| parity + killer | Valid grid |
 
-**Вывод:** однозначный математический ответ о существовании решения пока не получен. Пара сознательно отключена. Нельзя называть её невозможной и нельзя выдавать непроверенную сетку за решение.
+### Septoku
 
-## Изменения интерфейса и регрессионные проверки
+- `parity + killer`: valid, with connected hexagonal killer cages and parity symbols.
 
-- Меню выбора вида: 12 карточек (3×4), затем полноширинная полоса «Комбо».
-- Полоса открывает рабочий конструктор; в меню «Новая» её больше нет.
-- Редактор пользовательских задач: стилизованные кнопки и карточки вместо Android `<select>`; выбор записывается в прежнюю модель данных.
-- Системная кнопка «Назад» закрывает карточки редактора, не закрывая весь редактор.
-- Проверены открытие/закрытие галереи и редактора, выбор комбо, ограничение неподтверждённой пары, отсутствие ошибок JavaScript в этих сценариях.
+## Verification method
 
-Никакой формат сохраняемых партий не изменён; для выпуска в продакшен всё равно необходима проверка APK на Android.
+1. A direct backtracking solver exhaustively tested all rule pairs on 4×4 and 6×6 (using their respective subgrid structures). No timeouts occurred.
+2. For every supported pair, the SudokuLab engine generated puzzles on each of the six difficulty settings, and a full-solution counter confirmed exactly one completion.
+3. Repeated generation with an identical seed produced identical cells, killer cages and parity marks.
+4. SL1/SL2/SL3 tests compared generated arrays against the previous RC2 engine, not merely their validity.
+
+**Limitations:** 252 generated puzzles are a regression sample, not a formal correctness proof for every random seed. The 9×9 hyper+nonconsecutive case is not claimed to be unsatisfiable.

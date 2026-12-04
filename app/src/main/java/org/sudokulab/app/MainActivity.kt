@@ -26,7 +26,7 @@ import org.json.JSONObject
 import java.io.ByteArrayInputStream
 
 /**
- * Android host for the offline Sudoku Lab v4 engine.
+ * Android host for the offline Sudoku Lab v5 engine.
  * Puzzle generation/logic/UI remains within bundled assets/index.html.
  * The host supplies safe asset loading and Android's document picker for JSON backups.
  */
