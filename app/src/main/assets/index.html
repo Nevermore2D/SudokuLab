@@ -427,6 +427,28 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
 .comboRuleGrid .comboSymbol{flex:0 0 27px}
 #comboSummary.error{color:var(--wrong)}
 @media (max-width:380px){.comboRuleGrid button{min-height:53px;padding:7px;gap:5px}}
+
+/* v6.4 rc2: the combo occupies exactly one full-width row of the 3-column mode gallery. */
+.modeGrid .modeComboStrip{grid-column:1/-1;min-height:64px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;text-align:left;gap:8px;padding:10px 12px;border-color:var(--stroke2);background:linear-gradient(110deg,var(--accentBg),var(--surface2));border-radius:12px}
+.modeComboStrip .symbol{font-size:29px;align-self:center;text-align:center}
+.modeComboStrip .comboStripText{display:grid;gap:3px;min-width:0}
+.modeComboStrip .comboStripText strong{font-size:13px;font-weight:840}
+.modeComboStrip .comboStripText small{font-size:10px;color:var(--muted);line-height:1.25}
+.modeComboStrip .comboStripEnd{font-size:11px;color:var(--accent);font-weight:780;white-space:nowrap}
+@media (max-width:380px){.modeGrid .modeComboStrip{grid-template-columns:28px minmax(0,1fr) auto;min-height:60px;padding:9px;gap:5px}.modeComboStrip .symbol{font-size:22px}.modeComboStrip .comboStripEnd{font-size:10px}}
+/* No platform-native select dropdowns in the custom puzzle designer. */
+.customModeLabel .customPickBtn{max-width:70%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:770;padding:8px 10px;text-align:left;border-color:var(--stroke2);background:var(--surface2)}
+.customModeLabel .customPickBtn>span{color:var(--muted);font-size:17px;flex-shrink:0}
+.customModeLabel select[hidden],.customComboTools select[hidden]{display:none!important}
+.customPickerBackdrop[hidden]{display:none!important}
+.customPickerBackdrop{position:fixed;inset:0;z-index:250;background:rgba(2,7,18,.82);display:grid;place-items:center;padding:10px;backdrop-filter:blur(4px)}
+.customPickerWindow{background:var(--surface);color:var(--fg);border:1px solid var(--stroke2);border-radius:17px;padding:14px;width:min(100%,520px);max-height:87dvh;overflow-y:auto;box-shadow:0 12px 45px rgba(0,0,0,.4)}
+.customPickerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 3px}
+.customPickerGrid button{min-width:0;min-height:80px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:var(--surface2);border-color:var(--stroke);border-radius:10px}
+.customPickerGrid button .symbol{font-size:25px;line-height:1;color:var(--accent)}
+.customPickerGrid button .title{font-size:11px;font-weight:790;line-height:1.2;overflow-wrap:anywhere}
+.customPickerGrid button[aria-pressed=true]{border:2px solid var(--accent);background:var(--accentBg)}
+@media(max-width:365px){.customPickerGrid{gap:5px}.customPickerGrid button{min-height:73px;padding:5px 2px}.customPickerGrid button .symbol{font-size:22px}}
 </style>
 </head>
 <body>
@@ -438,7 +460,6 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
   <div class="seedCurrent"><code id="currentSeed">Код появится после генерации</code><button id="copySeed" type="button">Копировать</button></div>
   <label class="seedLabel" for="seedInput">Ввести seed друга или свою предыдущую задачу</label>
   <div class="seedInputRow"><input id="seedInput" type="text" placeholder="SL1:classic:hard:AB12CD34" autocapitalize="off" spellcheck="false" maxlength="90"><button type="button" id="loadSeed">Создать по коду</button></div>
-  <button type="button" class="gameChoiceCard" id="openCombo"><span class="choiceIcon">✧</span><span><strong>Комбо правил</strong><small>Выбрать любые два правила из доступных; сгенерировать по seed</small></span><b>›</b></button>
   <button type="button" class="gameChoiceCard" id="openCustom"><span class="choiceIcon">✎</span><span><strong>Своя головоломка</strong><small>Редактор заданных цифр, проверка решения и библиотека задач</small></span><b>›</b></button>
  </div></section>
  <section id="difficultyGallery" class="difficultyGallery" hidden role="dialog" aria-label="Выбор сложности"><div class="galleryTitle"><strong>Уровень сложности</strong><button class="panelX" id="difficultyClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбирай уровень для следующей задачи. Текущая игра не изменится, пока не нажмёшь «Новая».</p><div id="difficultyGrid" class="difficultyGrid"></div></section>
@@ -487,7 +508,7 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
 <section class="customBackdrop" id="comboBackdrop" hidden role="dialog" aria-modal="true" aria-label="Конструктор комбо">
  <div class="customWindow"><header class="customHeader"><div><span class="statsOverline">SudokuLab · два правила</span><h2>Комбо правил</h2></div><button id="comboClose" class="panelX" type="button">✕</button></header>
  
- <p class="customIntro">Выбери <b>два</b> правила. Ограничения действуют одновременно; генератор проверяет единственность решения.</p><div class="comboRuleGrid" id="comboRuleGrid"></div><p id="comboSummary" class="customStatus" role="status"></p>
+ <p class="customIntro">Выбери <b>два</b> правила. Они действуют одновременно. Некоторые пары требуют особой проверки — генерация разрешена только после неё.</p><div class="comboRuleGrid" id="comboRuleGrid"></div><p id="comboSummary" class="customStatus" role="status"></p>
  <button id="comboGenerate" class="customSave" type="button">✧ Создать комбо</button><button id="comboResume" class="gameChoiceCard" type="button" hidden><span class="choiceIcon">↩</span><span><strong>Продолжить комбо</strong><small>Вернуться к текущей задаче без потери прогресса</small></span><b>›</b></button>
  <button id="comboEdit" class="gameChoiceCard" type="button"><span class="choiceIcon">✎</span><span><strong>Своя задача с комбо</strong><small>Ввести свои цифры и метки, проверить уникальность</small></span><b>›</b></button>
  </div>
@@ -497,9 +518,13 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
   <header class="customHeader"><div><span class="statsOverline">SudokuLab · своя задача</span><h2>Редактор судоку</h2></div><button id="customClose" class="panelX" type="button" aria-label="Закрыть">✕</button></header>
   <p class="customIntro">Создавай свои условия, загружай ранее сохранённые задачи и проверяй единственность решения.</p>
   <label class="customModeLabel">Название <input id="customName" maxlength="48" placeholder="Мой сложный судоку" type="text"></label>
-  <label class="customModeLabel">Правила <select id="customMode" aria-label="Режим пользовательской задачи"></select></label>
+  <div class="customModeLabel"><span>Правила</span><button type="button" id="customModePick" data-custom-pick="customMode" class="customPickBtn" aria-label="Выбрать вид пользовательского судоку">Классика <span aria-hidden="true">⌄</span></button><select id="customMode" hidden aria-label="Режим пользовательской задачи"></select></div>
   <p class="customLimitation">Можно редактировать все 12 режимов и комбо. Для киллера сначала создай пунктирные области с суммами; в септодоку используй шестиугольное поле.</p>
-  <div id="customComboTools" class="customComboTools" hidden><label>Правило 1 <select id="customComboRuleA"></select></label><label>Правило 2 <select id="customComboRuleB"></select></label><small>Если выбрана чётность, метки ○ / □ можно расставить прямо на поле.</small></div>
+  <div id="customComboTools" class="customComboTools" hidden>
+ <div class="customModeLabel"><span>Правило 1</span><button type="button" class="customPickBtn" data-custom-pick="customComboRuleA">Выбрать <span aria-hidden="true">⌄</span></button><select id="customComboRuleA" hidden></select></div>
+ <div class="customModeLabel"><span>Правило 2</span><button type="button" class="customPickBtn" data-custom-pick="customComboRuleB">Выбрать <span aria-hidden="true">⌄</span></button><select id="customComboRuleB" hidden></select></div>
+ <small>При выборе чётности метки ○ / □ можно расставить на поле.</small>
+</div>
   <div id="customCageTools" class="customCageTools" hidden><button type="button" id="customCageToggle" aria-pressed="false">▧ Выбрать клетки области</button><label>Сумма <input id="customCageSum" type="number" min="1" max="45" inputmode="numeric" value="10"></label><button type="button" id="customCageAdd">＋ Создать</button><button type="button" id="customCageRemove">✕ Удалить область</button><div id="customCageCoverage"></div></div>
   <div class="customTools"><button id="customFromCurrent" type="button">Из текущей игры</button><button id="customClear" type="button">Очистить поле</button><button id="customParityToggle" type="button" hidden aria-pressed="false">○ / □ Метки: выкл</button></div>
   <div id="customGrid" class="customGrid" role="grid" aria-label="Заданные цифры"></div>
@@ -509,6 +534,11 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
   <div class="customLibraryTools"><button id="customImportBtn" type="button">↑ Импорт своей задачи</button><input id="customImportFile" type="file" accept=".json,application/json" hidden></div>
   <div class="statsSectionTitle">Мои головоломки <span id="customLibraryCount"></span></div>
   <div id="customLibrary" class="customLibrary"></div>
+ </div>
+</section>
+<section id="customPickerBackdrop" class="customPickerBackdrop" hidden role="dialog" aria-modal="true" aria-label="Выбор правил">
+ <div class="customPickerWindow"><div class="customHeader"><div><span class="statsOverline">SudokuLab · редактор</span><h2 id="customPickerTitle">Выбери правило</h2></div><button id="customPickerClose" class="panelX" type="button" aria-label="Закрыть выбор правил">✕</button></div>
+ <p class="customIntro">Коснись карточки для выбора. Редактор обновится автоматически.</p><div id="customPickerGrid" class="customPickerGrid"></div>
  </div>
 </section>
 <div id="overlayShade" class="overlayShade" hidden></div>
@@ -626,7 +656,7 @@ function comboValidated(rules){
   throw Error('Выбери ровно два разных правила');
  const sorted=COMBO_RULES.filter(r=>rules.includes(r));
  if(!sorted.includes('parity')&&!COMBO_PAIR_SOLUTIONS[sorted.join('+')])
-  throw Error('Для этой пары пока нет проверенной исходной сетки. Выбери другое сочетание.');
+  throw Error('Проверка этой пары не завершена. Нет подтверждённой полной сетки; невозможность сочетания тоже не доказана.');
  return sorted;
 }
 function generateComboSolution(rules){
@@ -1315,7 +1345,24 @@ function clearCheck(){checked=false;wrongCells.clear();feedback='';feedbackType=
 function toast(msg,type=''){feedback=msg;feedbackType=type;const msgEl=$('message');msgEl.textContent=msg;msgEl.className='message '+(type||'');}
 function updateTheme(){document.body.classList.toggle('light',light);$('themeBtn').textContent=light?'☾ Тёмная':'☀ Светлая';document.querySelector('meta[name=theme-color]').setAttribute('content',light?'#f4f7fc':'#0e1420');}
 function timeText(seconds){const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
-function renderGallery(){const grid=$('modeGrid');grid.innerHTML='';for(const m of E.MODES.filter(m=>m.id!=='combo')){const b=document.createElement('button');b.type='button';b.className='modeCard'+(m.id===currentMode?' active':'');b.innerHTML=`<span class="symbol">${m.emoji}</span><span class="title">${m.short}</span><span class="smallDescription">${sessions[m.id]?'Продолжить':'Новая игра'}</span>`;b.title=m.desc;b.addEventListener('click',()=>selectMode(m.id));grid.appendChild(b);}}
+function renderGallery(){
+ const grid=$('modeGrid');grid.innerHTML='';
+ for(const m of E.MODES.filter(m=>m.id!=='combo')){
+  const b=document.createElement('button');b.type='button';b.className='modeCard'+(m.id===currentMode?' active':'');
+  b.innerHTML=`<span class="symbol">${m.emoji}</span><span class="title">${m.short}</span><span class="smallDescription">${sessions[m.id]?'Продолжить':'Новая игра'}</span>`;
+  b.title=m.desc;b.addEventListener('click',()=>selectMode(m.id));grid.appendChild(b);
+ }
+ const combo=document.createElement('button');combo.type='button';combo.id='galleryCombo';
+ combo.className='modeCard modeComboStrip'+(currentMode==='combo'?' active':'');
+ combo.innerHTML='<span class="symbol">✧</span><span class="comboStripText"><strong>Комбо правил</strong><small>Сочетай любые два проверенных правила</small></span><span class="comboStripEnd">Настроить ›</span>';
+ combo.addEventListener('click',()=>{
+  $('gallery').hidden=true;$('modeBtn').setAttribute('aria-expanded','false');
+  // In compact layout close the gallery shade before opening the composer.
+  if(!$('overlayShade').hidden)$('overlayShade').click();
+  queueMicrotask(openCombo);
+ });
+ grid.appendChild(combo);
+}
 const RULES={
  combo:{title:'Комбинация правил',special:'Два дополнительных правила, выбранных в конструкторе, действуют одновременно. К ним всегда применяются базовые правила судоку.',example:'Например, «Диагонали + антиконь»: цифры не повторяются на обеих диагоналях и в клетках на расстоянии хода коня.'},
  classic:{title:'Классическое',special:'Дополнительных правил нет.',example:'Если в строке уже стоят 1, 2 и 3, эти числа нельзя повторять в оставшихся клетках этой строки.'},
@@ -1655,8 +1702,28 @@ function normalizeCustomLibrary(raw){
 }
 let customMode='classic',customBoard=[],customMarks=[],customCages=[],customComboRules=['diagonal','parity'],customSelected=0,customParityEdit=false,customCageEdit=false,customCageSelection=new Set(),customEditId=null;
 let comboSelected=['diagonal','parity'];
+let customPickerSelect=null;
+function renderCustomPickerLabels(){
+ for(const id of ['customMode','customComboRuleA','customComboRuleB']){
+  const sel=$(id),btn=document.querySelector('[data-custom-pick="'+id+'"]');
+  if(!sel||!btn)return;
+  const m=E.MODES.find(x=>x.id===sel.value);
+  btn.innerHTML=`${m?m.emoji+' '+m.short:sel.value} <span aria-hidden="true">⌄</span>`;
+ }
+}
+function showCustomPicker(id){
+ if(!['customMode','customComboRuleA','customComboRuleB'].includes(id))return;
+ customPickerSelect=id;
+ $('customPickerTitle').textContent=id==='customMode'?'Выбери разновидность':'Выбери дополнительное правило';
+ const modeList=id==='customMode'?E.MODES:E.COMBO_RULES.map(v=>E.MODES.find(m=>m.id===v));
+ $('customPickerGrid').innerHTML=modeList.map(m=>`<button type="button" data-pick-value="${m.id}" aria-pressed="${$(id).value===m.id}"><span class="symbol">${m.emoji}</span><span class="title">${m.short}</span></button>`).join('');
+ $('customPickerBackdrop').hidden=false;
+}
+function closeCustomPicker(){$('customPickerBackdrop').hidden=true;customPickerSelect=null;}
+window.SudokuCustomPickerClose=closeCustomPicker;
+
 function syncCustomComboControls(){
- $('customComboRuleA').value=customComboRules[0];$('customComboRuleB').value=customComboRules[1];
+ $('customComboRuleA').value=customComboRules[0];$('customComboRuleB').value=customComboRules[1];renderCustomPickerLabels();
  const parity=customComboRules.includes('parity');
  $('customParityToggle').hidden=!(customMode==='parity'||customMode==='combo'&&parity);
  if(!parity&&customMode==='combo')customMarks.fill(0);
@@ -1689,6 +1756,7 @@ function setCustomMode(mode,preserveName=false){
  customCageCoverage();renderCustomEditor();
 }
 function renderCustomEditor(){
+ renderCustomPickerLabels();
  const sp=customSpec(),n=sp.n,grid=$('customGrid');
  $('customParityToggle').hidden=!(customMode==='parity'||customMode==='combo'&&customComboRules.includes('parity'));
  if(customMode==='septoku'){
@@ -1720,7 +1788,7 @@ function openCustomEditor(mode=null,selectedRules=null){
  setCustomMode(from);renderCustomLibrary();$('customBackdrop').hidden=false;
  editorStatus(from==='killer'?'Выдели клетки будущей области, укажи её сумму и нажми «Создать». Или скопируй разметку текущего киллера.':'Можно начать с пустого поля или скопировать заданные цифры текущей задачи.');
 }
-function closeCustomEditor(){$('customBackdrop').hidden=true;}
+function closeCustomEditor(){closeCustomPicker();$('customBackdrop').hidden=true;}
 function getCustomFromCurrent(){
  const ss=session();if(!ss||ss.mode!==customMode){editorStatus('Выбери те же правила, что у текущей игры.','error');return;}
  if(customMode==='combo')customComboRules=E.comboValidated(ss.comboRules);
@@ -1850,12 +1918,22 @@ function wire(){
  applyPreferences();
  $('comboClose').addEventListener('click',closeCombo);
  $('comboBackdrop').addEventListener('click',e=>{if(e.target===$('comboBackdrop'))closeCombo();});
- $('openCombo').addEventListener('click',()=>{$('newGameClose').click();openCombo();});
  $('comboRuleGrid').addEventListener('click',e=>{const b=e.target.closest('[data-combo-rule]');if(!b)return;const r=b.dataset.comboRule;if(comboSelected.includes(r))comboSelected=comboSelected.filter(v=>v!==r);else if(comboSelected.length<2)comboSelected.push(r);else comboSelected=[comboSelected[1],r];renderComboRules();});
  $('comboGenerate').addEventListener('click',generateCombo);
  $('comboResume').addEventListener('click',()=>{if(!sessions.combo)return;closeCombo();currentMode='combo';currentDifficulty=DIFF_NAMES[sessions.combo.difficulty]&&sessions.combo.difficulty!=='custom'?sessions.combo.difficulty:currentDifficulty;selected=Number.isInteger(sessions.combo.selected)?sessions.combo.selected:-1;clearCheck();save();refresh();});
  $('comboEdit').addEventListener('click',()=>{try{customComboRules=E.comboValidated(comboSelected);}catch(err){toast(err.message,'error');return;}closeCombo();openCustomEditor('combo',customComboRules);});
  $('customClose').addEventListener('click',closeCustomEditor);
+ $('customBackdrop').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-custom-pick]');if(btn)showCustomPicker(btn.dataset.customPick);
+ });
+ $('customPickerClose').addEventListener('click',closeCustomPicker);
+ $('customPickerBackdrop').addEventListener('click',e=>{
+  if(e.target===$('customPickerBackdrop')){closeCustomPicker();return;}
+  const b=e.target.closest('[data-pick-value]');if(!b||!customPickerSelect)return;
+  const sel=$(customPickerSelect);sel.value=b.dataset.pickValue;closeCustomPicker();
+  sel.dispatchEvent(new Event('change',{bubbles:true}));renderCustomPickerLabels();
+ });
+
  $('customBackdrop').addEventListener('click',e=>{if(e.target===$('customBackdrop'))closeCustomEditor();});
  $('customMode').addEventListener('change',e=>{setCustomMode(e.target.value);editorStatus('Укажи заданные цифры и ограничения.');});
  for(const el of ['customComboRuleA','customComboRuleB'])$(el).addEventListener('change',()=>{
@@ -1950,8 +2028,8 @@ init();
  for(const id of ['galleryClose','difficultyClose','newGameClose','rulesClose','beaconClose','optionsClose'])$(id).addEventListener('click',closePanels);
  $('hintClose').addEventListener('click',()=>{window.SudokuHintClose?.();});
  shade.addEventListener('click',closePanels);
- window.SudokuAndroidBack = function(){if(!$('comboBackdrop').hidden){$('comboClose').click();return true;}if(!$('customBackdrop').hidden){$('customClose').click();return true;}if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}return false;};
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('comboBackdrop').hidden){$('comboClose').click();e.preventDefault();}else if(!$('customBackdrop').hidden){$('customClose').click();e.preventDefault();}else if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
+ window.SudokuAndroidBack = function(){if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();return true;}if(!$('comboBackdrop').hidden){$('comboClose').click();return true;}if(!$('customBackdrop').hidden){$('customClose').click();return true;}if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}return false;};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();e.preventDefault();}else if(!$('comboBackdrop').hidden){$('comboClose').click();e.preventDefault();}else if(!$('customBackdrop').hidden){$('customClose').click();e.preventDefault();}else if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
  $('modeBtn').addEventListener('click',()=>{if(!small())return;queueMicrotask(()=>{if(!gallery.hidden)showPanel('gallery');else if(active==='gallery')closePanels();});});
  // The coach replaces the keypad without covering or dimming the game board.
  $('difficultyBtn').addEventListener('click',()=>{if(small())showPanel('difficulty');else{difficultyGallery.hidden=!difficultyGallery.hidden;$('difficultyBtn').setAttribute('aria-expanded',String(!difficultyGallery.hidden));}});
