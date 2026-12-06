@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.6 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.8 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -723,12 +723,68 @@ body.sepia .customIntro{color:var(--muted)}
 #customStartPlay{width:100%;margin-top:7px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--bg);background:var(--accent);border:1px solid var(--accent);font-weight:850;font-size:14px}
 #customStartPlay .uiIcon{width:17px;height:17px}
 body.sepia #customStartPlay{color:#fff7e6}
+body.sepia .homePrimary{color:#fff7e6}
 @media (max-width:360px){.quickBar .uiIcon{width:13px;height:13px}.modeCard .symbol .uiIcon{width:22px;height:22px}}
+
+/* v6.5.8 — unified settings icons, a real home screen and an accessible win journal. */
+.homeBackdrop[hidden],.statsShowMore[hidden]{display:none!important}
+.homeBackdrop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);padding:16px max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-bottom))}
+.homeScreen{width:min(100%,460px);display:grid;gap:14px;margin:auto}
+.homeHeader{display:flex;align-items:center;gap:13px;padding:8px 0 10px}
+.homeMark{width:63px;height:63px;flex:none;border-radius:20px;display:grid;place-items:center;color:var(--accent);background:var(--accentBg);border:1px solid var(--stroke2)}
+.homeMark .uiIcon{width:34px;height:34px}
+.homeBrand{min-width:0}.homeBrand>span{display:block;color:var(--accent);font-size:10px;font-weight:840;letter-spacing:1.6px}.homeBrand h2{font-size:29px;letter-spacing:-.7px;margin:2px 0}.homeBrand p{margin:0;color:var(--muted);font-size:12px}
+.homeSession{display:grid;gap:7px;padding:17px;border-radius:16px;border:1px solid var(--stroke2);background:var(--surface)}
+.homeSession[hidden]{display:none}.homeEyebrow{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);font-weight:820}
+.homeSession strong{font-size:18px;line-height:1.3;overflow-wrap:anywhere}.homeSession>span:not(.homeEyebrow){font-size:12px;color:var(--muted)}
+.homeProgress{height:7px;background:var(--stroke);border-radius:8px;overflow:hidden}.homeProgress i{display:block;height:100%;border-radius:8px;background:var(--accent);transition:width .2s}
+.homePrimary{width:100%;min-height:55px;display:flex;align-items:center;justify-content:center;gap:10px;border-color:var(--accent);background:var(--accent);color:var(--bg);font-size:15px;font-weight:840}
+.homePrimary .uiIcon{width:22px;height:22px}
+.homeMenuGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.homeMenuGrid button{min-width:0;min-height:126px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;padding:16px 13px;border-radius:15px;background:var(--surface2)}
+.homeMenuGrid .uiIcon{color:var(--accent);width:27px;height:27px}
+.homeMenuGrid strong{font-size:14px}.homeMenuGrid small{font-size:11px;line-height:1.4;color:var(--muted)}
+.homeFootnote{text-align:center;font-size:10px;line-height:1.5;color:var(--muted);margin:3px 4px}
+.homeNavBtn{flex:none;display:flex;align-items:center;gap:5px;font-weight:730;font-size:12px;min-height:36px;padding:8px 10px;color:var(--accent)}
+.homeNavBtn .uiIcon{width:17px;height:17px}
+.settingSummaryTitle{display:inline-flex!important;align-items:center;gap:9px;min-width:0}
+.settingSummaryTitle .uiIcon{width:18px;height:18px;color:var(--accent);flex:none}
+.themeChoices button{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.themeChoices .uiIcon{width:15px;height:15px;flex:none}
+.statsJournalHeader{display:flex;align-items:center;justify-content:space-between;margin:17px 0 10px;padding-top:12px;border-top:1px solid var(--stroke)}
+.statsJournalHeader strong{font-size:13px}.statsJournalHeader small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.statsJournalHeader>.uiIcon{width:21px;height:21px;color:var(--accent)}
+.statsJournal{display:grid;gap:8px}
+.statsLogRow{display:flex;gap:9px;align-items:center;min-width:0;background:var(--surface2);border:1px solid var(--stroke);border-radius:12px;padding:11px 9px}
+.statsLogIcon{width:29px;height:29px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--accentBg);color:var(--accent)}
+.statsLogIcon .uiIcon{width:18px;height:18px}
+.statsLogDetails{display:grid;gap:3px;min-width:0;flex:1;overflow-wrap:anywhere}
+.statsLogDetails strong{font-size:12px}.statsLogDetails span{font-size:11px;color:var(--muted);line-height:1.35}.statsLogDetails small{font-size:10px;color:var(--muted);line-height:1.4}
+.statsLogRight{display:flex;align-items:flex-end;flex-direction:column;gap:6px;flex:none}
+.statsLogRight b{font-size:12px;font-variant-numeric:tabular-nums}
+.statsLogRight button{font-size:10px;min-height:25px;border-color:var(--stroke2);padding:4px 6px;display:flex;gap:3px;align-items:center}
+.statsLogRight .uiIcon{width:12px;height:12px}
+.statsShowMore{display:block;width:100%;margin-top:9px;border-color:var(--stroke2);color:var(--accent);font-size:12px;font-weight:750}
+@media (max-width:370px){.homeMenuGrid button{min-height:108px;padding:12px 10px}.homeHeader{padding:0}.homeMark{width:54px;height:54px}.homeScreen{gap:10px}}
 </style>
 </head>
 <body>
+<section id="homeBackdrop" class="homeBackdrop" role="dialog" aria-modal="true" aria-labelledby="homeTitle" hidden>
+ <div class="homeScreen">
+  <div class="homeHeader"><div class="homeMark"><span data-ui-icon="classic"></span></div><div class="homeBrand"><span>ГОЛОВОЛОМКИ И ЛОГИКА</span><h2 id="homeTitle">SudokuLab</h2><p>Выбери, чем заняться сегодня</p></div></div>
+  <div class="homeSession" id="homeSession"><span class="homeEyebrow">Текущая игра</span><strong id="homeSessionTitle">Головоломка</strong><span id="homeSessionSubtitle"></span><div class="homeProgress" aria-hidden="true"><i id="homeProgressFill"></i></div><span class="homeSessionStats" id="homeSessionStats"></span></div>
+  <button class="homePrimary" id="homeContinue" type="button"><span data-ui-icon="play"></span> Продолжить игру</button>
+  <div class="homeMenuGrid">
+   <button id="homeNew" type="button"><span data-ui-icon="plus-circle"></span><strong>Новая игра</strong><small>Создать или открыть задачу</small></button>
+   <button id="homeCustom" type="button"><span data-ui-icon="pencil"></span><strong>Свои задачи</strong><small>Редактор и библиотека</small></button>
+   <button id="homeStats" type="button"><span data-ui-icon="trophy"></span><strong>Статистика</strong><small id="homeWins">Журнал побед</small></button>
+   <button id="homeSettings" type="button"><span data-ui-icon="settings"></span><strong>Настройки</strong><small>Тема и управление</small></button>
+  </div>
+  <p class="homeFootnote">Все игры и результаты хранятся на устройстве. Для переноса используй экспорт прогресса.</p>
+ </div>
+</section>
 <main>
- <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div></header>
+ <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div><button type="button" class="homeNavBtn" id="homeNavBtn" aria-label="Главное меню"><span data-ui-icon="home"></span><span>Меню</span></button></header>
  <section class="setup" aria-label="Генератор"><button class="modeBtn" id="modeBtn" type="button" aria-expanded="false" aria-controls="gallery"><span class="modeIcon" id="modeIcon"></span><span class="modeText"><span class="overLabel">Вид судоку</span><span id="modeName">Классика</span></span><span class="chevron">⌄</span></button><button id="difficultyBtn" class="difficultyBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="difficultyGallery"><span class="diffDot">●</span><span class="diffText"><small>Сложность</small><strong id="difficultyName">Средняя</strong></span><span class="chevron">⌄</span></button><button id="newBtn" class="newBtn" type="button"><span data-ui-icon="plus-circle"></span> Новая</button></section>
  <section id="newGameGallery" class="newGameGallery" hidden role="dialog" aria-label="Действия с игрой"><div class="galleryTitle"><strong>Новая игра</strong><button class="panelX" id="newGameClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбери действие. Текущая игра сохранена, пока ты не подтвердил замену.</p><div class="gameChoiceGrid"><button type="button" class="gameChoiceCard primary" id="createPuzzle"><span class="choiceIcon" data-ui-icon="sparkles"></span><span><strong>Создать новую</strong><small>Текущий вид и выбранная сложность. Заменит текущую задачу этого вида.</small></span><b>›</b></button><button type="button" class="gameChoiceCard" id="restartPuzzle"><span class="choiceIcon" data-ui-icon="refresh"></span><span><strong>Начать заново</strong><small>Вернуть исходное поле, очистить цифры и заметки.</small></span><b>›</b></button></div><div class="seedTools">
   <div class="seedHeading"><strong>Обмен seed-кодами</strong><small>SL1–SL5 — генераторные задачи; SLC1 — собственные задачи с цифрами и областями. Прогресс и заметки код не переносит.</small></div>
@@ -755,25 +811,25 @@ body.sepia #customStartPlay{color:#fff7e6}
  <section class="hintPanel" id="hintPanel" hidden role="status" aria-live="polite"><div class="hintHead"><div class="hintTag" id="hintType">Логическая подсказка</div><span class="hintCounter" id="hintCounter">Шаг 1 из 3</span><button class="panelX" id="hintClose" type="button" aria-label="Закрыть подсказку">✕</button></div><strong id="hintTitle"></strong><div class="hintLegend"><span><b class="hintLegendFocus"></b> Цель</span><span><b class="hintLegendSupport"></b> Основание</span><span class="hintFlightLabel" id="hintFlightLabel">Выделенные клетки</span></div><p id="hintDescription"></p><div id="hintFacts" class="hintFacts" hidden aria-label="Причины исключения"></div><div class="hintNav"><button id="hintPrev" type="button" hidden>← Назад</button><button id="hintNext" type="button" class="hintNext">Дальше →</button><button id="hintApply" type="button" class="applyHint" hidden>✓ Применить ход</button></div></section>
  <section id="beaconPanel" class="beaconPanel" aria-label="Маяки сохранения"><div class="beaconTop"><strong>⚑ Маяки</strong><button id="beaconClose" class="panelX" type="button" aria-label="Закрыть маяки">✕</button></div><button id="beaconCreate" class="gameChoiceCard createBeacon" type="button"><span class="choiceIcon" data-ui-icon="plus-circle"></span><span><strong>Сохранить текущий ход</strong><small>Поставить новый маяк для возврата к этой позиции</small></span><b>›</b></button><p class="beaconNote">До 3 маяков на задачу. Каждый запоминает цифры, заметки и логические исключения. Можно пробовать гипотезы и вернуться к прежнему состоянию; таймер продолжит идти.</p><div id="beaconList" class="beaconList"></div></section>
  <section id="optionsPanel" class="optionsPanel" aria-label="Дополнительные настройки"><div class="optionsTitle"><strong>Настройки и сохранения</strong><button id="optionsClose" class="panelX" type="button">✕</button></div>
- <details class="settingsGroup" open><summary><span>🧩 Решение и проверки</span><small>5 параметров</small></summary><div class="settingsGroupBody"> <label class="setting"><span><strong>Проверять по решению</strong><small>Показывать неверно введённые цифры сразу. Пустые клетки не раскрываются.</small></span><input id="checkSolution" type="checkbox" role="switch"><i></i></label>
+ <details class="settingsGroup" open><summary><span class="settingSummaryTitle"><span data-ui-icon="shield-check"></span> Решение и проверки</span><small>5 параметров</small></summary><div class="settingsGroupBody"> <label class="setting"><span><strong>Проверять по решению</strong><small>Показывать неверно введённые цифры сразу. Пустые клетки не раскрываются.</small></span><input id="checkSolution" type="checkbox" role="switch"><i></i></label>
  <label class="setting"><span><strong>Подсветка конфликтов</strong><small>Повторы и нарушение правил варианта.</small></span><input id="showConflicts" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Одинаковые цифры</strong><small>Выделять совпадения в клетках и карандашных заметках. Долгое нажатие цифры включает её подсветку.</small></span><input id="highlightSame" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Связанные клетки</strong><small>Подсвечивать строку, столбец, блок и особые области.</small></span><input id="highlightRelated" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Автоудаление заметок</strong><small>Убирать кандидатов после установки числа.</small></span><input id="autoClean" type="checkbox" role="switch" checked><i></i></label></div></details>
- <details class="settingsGroup"><summary><span>🎨 Тема и оформление</span><small>Тёмная · светлая · сепия</small></summary><div class="settingsGroupBody">
- <div class="settingSelect themeSetting"><span><strong>Тема приложения</strong><small>Меняет фон, поверхность и контраст интерфейса.</small></span><div class="themeChoices" id="themeChoices" role="group" aria-label="Тема приложения"><button type="button" data-theme="dark">🌙 Тёмная</button><button type="button" data-theme="light">☀ Светлая</button><button type="button" data-theme="sepia">📜 Сепия</button></div></div>
+ <details class="settingsGroup"><summary><span class="settingSummaryTitle"><span data-ui-icon="palette"></span> Тема и оформление</span><small>Тёмная · светлая · сепия</small></summary><div class="settingsGroupBody">
+ <div class="settingSelect themeSetting"><span><strong>Тема приложения</strong><small>Меняет фон, поверхность и контраст интерфейса.</small></span><div class="themeChoices" id="themeChoices" role="group" aria-label="Тема приложения"><button type="button" data-theme="dark"><span data-ui-icon="moon"></span> Тёмная</button><button type="button" data-theme="light"><span data-ui-icon="sun"></span> Светлая</button><button type="button" data-theme="sepia"><span data-ui-icon="book-open"></span> Сепия</button></div></div>
 
  <label class="setting"><span><strong>Разноцветные киллер-области</strong><small>Соседние области получают разные оттенки. Если выключено, двойной пунктир окрашен в цвет темы. Работает и в септодоку.</small></span><input id="killerColored" type="checkbox" role="switch"><i></i></label>
  <div class="settingSelect customColorSetting"><span><strong>Цветовой акцент</strong><small>Цвет выделения клеток, кнопок и игровых элементов.</small></span><div id="accentPalette" class="accentPalette" role="group" aria-label="Цветовой акцент"><button type="button" data-accent="blue" aria-label="Голубой" title="Голубой"></button><button type="button" data-accent="violet" aria-label="Сиреневый" title="Сиреневый"></button><button type="button" data-accent="mint" aria-label="Мятный" title="Мятный"></button><button type="button" data-accent="amber" aria-label="Янтарный" title="Янтарный"></button></div></div>
  <div class="settingSelect"><span><strong>Размер карандашных заметок</strong><small>Меньше цифр или крупнее для чтения.</small></span><div id="noteSizeMode" class="coordChoices" role="group" aria-label="Размер заметок"><button type="button" data-note-size="small">Мелкие</button><button type="button" data-note-size="normal">Обычные</button><button type="button" data-note-size="large">Крупные</button></div></div>
  <div class="settingSelect"><span><strong>Яркость подсветки</strong><small>Выделение связанных клеток и элементов подсказки.</small></span><div id="highlightStrength" class="coordChoices" role="group" aria-label="Яркость подсветки"><button type="button" data-strength="soft">Мягкая</button><button type="button" data-strength="normal">Обычная</button><button type="button" data-strength="strong">Яркая</button></div></div>
 </div></details>
- <details class="settingsGroup"><summary><span>⚙️ Экран и счётчики</span><small>6 параметров</small></summary><div class="settingsGroupBody"> <label class="setting"><span><strong>Плавная камера подсказок</strong><small>Приближать область и перелетать между клетками по шагам.</small></span><input id="animateHints" type="checkbox" role="switch" checked><i></i></label>
+ <details class="settingsGroup"><summary><span class="settingSummaryTitle"><span data-ui-icon="monitor"></span> Экран и счётчики</span><small>6 параметров</small></summary><div class="settingsGroupBody"> <label class="setting"><span><strong>Плавная камера подсказок</strong><small>Приближать область и перелетать между клетками по шагам.</small></span><input id="animateHints" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Показывать таймер</strong><small>Скрыть время на основном экране, не прекращая отсчёт.</small></span><input id="showTimer" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Оставшиеся цифры</strong><small>Показывает, сколько цифр осталось для заполнения. В септодоку количество каждой цифры определяется конкретным решением.</small></span><input id="showRemaining" type="checkbox" role="switch"><i></i></label>
  <label class="setting"><span><strong>Счётчик подсказок</strong><small>Число открытых подсказок за текущую игру.</small></span><input id="showHintsCount" type="checkbox" role="switch" checked><i></i></label><label class="setting"><span><strong>Счётчик ошибок</strong><small>С проверкой по решению — неверные цифры; без неё — только новые видимые конфликты правил. При отключённой подсветке конфликтов ошибки скрытно не учитываются.</small></span><input id="showErrorsCount" type="checkbox" role="switch"><i></i></label>
  <div class="settingSelect"><span><strong>Координаты клеток</strong><small>Показывать буквы и цифры на поле: ярко, менее заметно или отключить.</small></span><span id="coordMode" class="coordChoices" role="group" aria-label="Видимость координат"><button type="button" data-coord="full">Видимые</button><button type="button" data-coord="soft">Мягкие</button><button type="button" data-coord="off">Выкл</button></span></div></div></details>
- <details class="settingsGroup"><summary><span>▥ Статистика и результаты</span></summary><div class="settingsGroupBody"><button id="openStats" type="button" class="gameChoiceCard statsEntry"><span class="choiceIcon" data-ui-icon="chart"></span><span><strong>Статистика и рекорды</strong><small>Победы, время и история по режимам и сложности</small></span><b>›</b></button></div></details>
+ <details class="settingsGroup"><summary><span class="settingSummaryTitle"><span data-ui-icon="chart"></span> Статистика и результаты</span></summary><div class="settingsGroupBody"><button id="openStats" type="button" class="gameChoiceCard statsEntry"><span class="choiceIcon" data-ui-icon="chart"></span><span><strong>Статистика и рекорды</strong><small>Победы, время и история по режимам и сложности</small></span><b>›</b></button></div></details>
  <div class="settingFooter"><button class="smallBtn" id="resetBtn" type="button">↺ Начать текущую задачу заново</button></div>
  <div id="message" class="message" role="status" aria-live="polite">Прогресс сохраняется автоматически.</div>
  <details><summary>Управление и сохранения</summary><p><strong>Управление:</strong> выберите клетку и нажмите цифру. Режим ✎ включает заметки. Красным подсвечиваются нарушения правил. Переключатель «Проверять по решению» в настройках выделяет неправильные цифры при вводе, не показывая ответы. Кнопка «Разобрать следующий ход» объясняет логические ходы прямо на поле. Вычёркивание предлагается только тогда, когда соответствующая цифра уже есть в твоих заметках. Кнопками «Дальше» и «Назад» можно идти по рассуждению. Если доступные приёмы не дают хода, прямой ответ можно раскрыть отдельно. Цифра не ставится автоматически. Можно отменять ходы и включить удаление кандидатов из связанных клеток.</p><p><strong>Сохранение:</strong> отдельный прогресс для каждого вида, без сети. Можно поставить до трёх маяков, сделать несколько пробных ходов и вернуть поле к выбранному маяку (заметки и исключения также восстановятся). Маяки сохраняются вместе с игрой и входят в экспорт. Если браузер не разрешает локальное хранилище для HTML-файлов, используйте экспорт.</p><div class="supportActions"><button id="exportBtn" type="button">↓ Экспорт прогресса</button><button id="importBtn" type="button">↑ Импорт прогресса</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></details>
@@ -783,8 +839,11 @@ body.sepia #customStartPlay{color:#fff7e6}
  <p class="statsIntro">Результаты записываются с версии 6.1. Старые игры и маяки останутся на месте.</p>
  <div class="statsFilters"><label>Режим<select id="statsMode" aria-label="Фильтр по разновидности"></select></label><label>Сложность<select id="statsDifficulty" aria-label="Фильтр по сложности"></select></label></div>
  <div class="statsMetrics" id="statsMetrics"></div>
+  <div class="statsJournalHeader"><div><strong>Журнал пройденных головоломок</strong><small id="statsJournalCount">0 записей</small></div><span data-ui-icon="history"></span></div>
+  <div id="statsJournal" class="statsJournal" aria-live="polite"></div>
+  <button id="statsShowMore" type="button" class="statsShowMore" hidden>Показать ещё 30 результатов</button>
  <div class="statsSectionTitle">Результаты по режимам</div><div id="statsByMode" class="statsModeList"></div>
- <div class="statsSectionTitle">Последние победы</div><div id="statsRecent" class="statsRecent"></div>
+  <div class="statsSectionTitle">Последние победы</div><div id="statsRecent" class="statsRecent"></div>
  <button id="statsReset" type="button" class="statsReset">Очистить только статистику</button>
  </div>
  </section>
@@ -1637,7 +1696,16 @@ const E=globalThis.SudokuEngine;
  'close':'<path d="M18 6 6 18M6 6l12 12"/>',
  'play':'<path d="m8 5 12 7-12 7V5Z"/>',
  'sparkles':'<path d="m12 3 2 6 6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/><path d="m20 2 .7 2.3L23 5l-2.3.8L20 8l-.8-2.2L17 5l2.2-.7Z"/>',
- 'check':'<path d="m5 12 5 5L20 7"/>'
+ 'check':'<path d="m5 12 5 5L20 7"/>',
+ 'home':'<path d="m3 10 9-7 9 7v11H3V10Z"/><path d="M9 21v-8h6v8"/>',
+ 'moon':'<path d="M20.5 14.8A8.4 8.4 0 0 1 9.2 3.5 8.5 8.5 0 1 0 20.5 14.8Z"/>',
+ 'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+ 'book-open':'<path d="M12 6c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v15"/>',
+ 'shield-check':'<path d="M12 22S4 18 4 11V5l8-3 8 3v6c0 7-8 11-8 11Z"/><path d="m9 12 2 2 4-4"/>',
+ 'palette':'<path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3A9 9 0 0 0 12 3Z"/><circle cx="7" cy="10" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="9" r="1"/>',
+ 'monitor':'<rect x="2" y="4" width="20" height="15" rx="2"/><path d="M8 22h8m-4-3v3"/>',
+ 'trophy':'<path d="M7 3h10v8a5 5 0 0 1-10 0V3Zm0 2H4v3a4 4 0 0 0 4 4m9-7h3v3a4 4 0 0 1-4 4M12 16v4m-5 2h10m-9-2h8"/>',
+ 'history':'<path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7"/><path d="M12 7v5l3 2"/>'
  };
  window.SudokuIcon=function(name){
   const path=paths[name]||paths.classic;
@@ -1661,24 +1729,53 @@ let prefs={...PREF_DEFAULTS,coordMode:'soft',accent:'blue',noteSize:'normal',hig
 function session(){return sessions[currentMode]}
 function spec(){const s=session();return s ? E.makeSpec(s.mode,s.cages,s.parities||[],s.comboRules,s.comboGeometry||'classic') : null}
 function save(){try{localStorage.setItem(STORAGE,JSON.stringify({sessions,currentMode,currentDifficulty,autoClean,light,prefs,stats,customLibrary}));return true;}catch(err){return false;}}
+// Statistics are stored with game progress; older records without a name or seed stay readable.
 function cleanStats(raw){
- const clean=(rows,win=false)=>Array.isArray(rows)?rows.filter(r=>r&&E.MODES.some(m=>m.id===r.mode)&&DIFF_NAMES[r.difficulty]&&Number.isFinite(r.when)&&r.when>0&&(!win||(Number.isFinite(r.seconds)&&r.seconds>=0))).slice(-5000).map(r=>({id:String(r.id||''),mode:r.mode,difficulty:r.difficulty,when:r.when,seconds:win?Math.max(0,Math.trunc(r.seconds)):0,hints:Math.max(0,Math.trunc(Number(r.hints)||0)),errors:Math.max(0,Math.trunc(Number(r.errors)||0))})):[];
+ const clean=(rows,win=false)=>Array.isArray(rows)?rows.filter(r=>r&&E.MODES.some(m=>m.id===r.mode)&&DIFF_NAMES[r.difficulty]&&Number.isFinite(r.when)&&r.when>0&&(!win||(Number.isFinite(r.seconds)&&r.seconds>=0))).slice(-5000).map(r=>({id:String(r.id||''),mode:r.mode,difficulty:r.difficulty,when:r.when,seconds:win?Math.max(0,Math.trunc(r.seconds)):0,hints:Math.max(0,Math.trunc(Number(r.hints)||0)),errors:Math.max(0,Math.trunc(Number(r.errors)||0)),name:win?String(r.name||'').slice(0,120):'',seed:win?String(r.seed||'').slice(0,12000):'',rules:win&&Array.isArray(r.rules)?r.rules.filter(x=>typeof x==='string').slice(0,2):[],geometry:win?String(r.geometry||'').slice(0,24):''})):[];
  return {starts:clean(raw?.starts),wins:clean(raw?.wins,true)};
 }
 function statId(s){return [s.mode,s.created||'',s.puzzle.join(',')].join('|');}
 function logStart(s){stats.starts.push({id:statId(s),mode:s.mode,difficulty:s.difficulty,when:Date.now()});}
-function logVictory(s){const id=statId(s);if(stats.wins.some(r=>r.id===id))return;if(!stats.starts.some(r=>r.id===id))logStart(s);stats.wins.push({id,mode:s.mode,difficulty:s.difficulty,when:Date.now(),seconds:Math.max(0,Math.trunc(s.elapsed||0)),hints:Number(s.hintsUsed)||0,errors:Number(s.mistakes)||0});}
+function logVictory(s){const id=statId(s);if(stats.wins.some(r=>r.id===id))return;if(!stats.starts.some(r=>r.id===id))logStart(s);stats.wins.push({id,mode:s.mode,difficulty:s.difficulty,when:Date.now(),seconds:Math.max(0,Math.trunc(s.elapsed||0)),hints:Number(s.hintsUsed)||0,errors:Number(s.mistakes)||0,name:String(s.customName||'').slice(0,120),seed:String(s.seed||'').slice(0,12000),rules:Array.isArray(s.comboRules)?s.comboRules.slice(0,2):[],geometry:s.comboGeometry||''});}
 function statsSummary(rows){const count=rows.length,total=rows.reduce((a,r)=>a+r.seconds,0);return {count,best:count?Math.min(...rows.map(r=>r.seconds)):null,avg:count?Math.round(total/count):null,total,hints:rows.reduce((a,r)=>a+r.hints,0),errors:rows.reduce((a,r)=>a+r.errors,0),clean:rows.filter(r=>r.hints===0&&r.errors===0).length};}
+function updateHome(){
+ const s=session(),mode=E.MODES.find(m=>m.id===currentMode);
+ $('homeSession').hidden=!s;$('homeContinue').disabled=!s;
+ if(s){
+  const filled=s.entries.filter(Boolean).length, total=s.entries.length;
+  $('homeSessionTitle').textContent=s.customName||mode?.name||'Головоломка';
+  $('homeSessionSubtitle').textContent=(s.custom?'Своя задача':DIFF_NAMES[s.difficulty]||'')+(s.mode==='combo'?' · '+(s.comboRules||[]).map(r=>E.MODES.find(m=>m.id===r)?.short||r).join(' + '):'');
+  $('homeProgressFill').style.width=(Math.round(filled/total*100))+'%';
+  $('homeSessionStats').textContent=(s.won?'Решено · ':'')+filled+'/'+total+' клеток · '+timeText(s.elapsed||0);
+ }
+ $('homeWins').textContent=stats.wins.length+' завершённых задач';
+}
+function showHome(){window.SudokuClosePanels?.();closeVictory();closeStats();updateHome();$('homeBackdrop').hidden=false;}
+function dismissHome(){$('homeBackdrop').hidden=true;}
+window.SudokuOpenHome=showHome;
+let statsJournalLimit=30, statsJournalMatches=[];
 function statsView(){
  const mode=$('statsMode').value,diff=$('statsDifficulty').value;
  const matches=r=>(mode==='all'||r.mode===mode)&&(diff==='all'||r.difficulty===diff);
  const wins=stats.wins.filter(matches),starts=stats.starts.filter(matches),v=statsSummary(wins);
- const metrics=[['Победы',v.count],['Запущено',starts.length],['Лучшее время',v.best===null?'—':timeText(v.best)],['Среднее время',v.avg===null?'—':timeText(v.avg)],['Без ошибок и подсказок',v.clean],['Всего подсказок',v.hints],['Всего ошибок',v.errors],['Время побед',timeText(v.total)],['Завершено',starts.length?Math.round(100*v.count/starts.length)+'%':'—']];
+ const metrics=[['Победы',v.count],['Запущено',starts.length],['Лучшее время',v.best===null?'—':timeText(v.best)],['Среднее время',v.avg===null?'—':timeText(v.avg)],['Без ошибок и подсказок',v.clean],['Всего подсказок',v.hints],['Всего ошибок',v.errors],['Время побед',timeText(v.total)],['Завершено',starts.length&&v.count<=starts.length?Math.round(100*v.count/starts.length)+'%':'—']];
  $('statsMetrics').innerHTML=metrics.map(([label,val])=>`<div class="statsMetric"><b>${val}</b><span>${label}</span></div>`).join('');
  const modes=E.MODES.filter(m=>mode==='all'||m.id===mode).map(m=>{const arr=wins.filter(r=>r.mode===m.id);return {m,rows:arr};}).filter(x=>x.rows.length);
  $('statsByMode').innerHTML=modes.length?modes.map(({m,rows})=>`<div class="statsModeRow"><span>${window.SudokuIcon(m.id)} ${m.short}<small>Лучшее: ${timeText(Math.min(...rows.map(r=>r.seconds)))}</small></span><b>${rows.length} побед</b></div>`).join(''):'<div class="statsEmpty">Пока нет побед с выбранными фильтрами.</div>';
  const recent=wins.slice().sort((a,b)=>b.when-a.when).slice(0,8);
- $('statsRecent').innerHTML=recent.length?recent.map(r=>{const m=E.MODES.find(x=>x.id===r.mode);return `<div class="statsRecentRow"><span>${m.short} · ${DIFF_NAMES[r.difficulty]}<small>${new Date(r.when).toLocaleDateString('ru-RU')} · подсказки: ${r.hints} · ошибки: ${r.errors}</small></span><b>${timeText(r.seconds)}</b></div>`;}).join(''):'<div class="statsEmpty">История побед будет появляться здесь.</div>';
+ $('statsRecent').innerHTML=recent.length?recent.map(r=>{const m=E.MODES.find(x=>x.id===r.mode);return `<div class="statsRecentRow"><span>${escapeHtml(r.name||m?.short||r.mode)} · ${DIFF_NAMES[r.difficulty]}<small>${new Date(r.when).toLocaleDateString('ru-RU')} · подсказки: ${r.hints} · ошибки: ${r.errors}</small></span><b>${timeText(r.seconds)}</b></div>`;}).join(''):'<div class="statsEmpty">История побед будет появляться здесь.</div>';
+ statsJournalMatches=wins.slice().sort((a,b)=>b.when-a.when);
+ $('statsJournalCount').textContent=statsJournalMatches.length+' '+(statsJournalMatches.length===1?'запись':statsJournalMatches.length>=2&&statsJournalMatches.length<=4?'записи':'записей');
+ const visible=statsJournalMatches.slice(0,statsJournalLimit);
+ $('statsJournal').innerHTML=visible.length?visible.map((r,i)=>{
+  const modeName=E.MODES.find(x=>x.id===r.mode)?.short||r.mode;
+  const title=escapeHtml(r.name||modeName);
+  const extra=r.mode==='combo'&&r.rules?.length?' · '+r.rules.map(x=>escapeHtml(E.MODES.find(m=>m.id===x)?.short||x)).join(' + '):'';
+  const date=new Date(r.when).toLocaleString('ru-RU',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+  return `<article class="statsLogRow"><div class="statsLogIcon">${window.SudokuIcon(r.mode)}</div><div class="statsLogDetails"><strong>${title}</strong><span>${escapeHtml(modeName)} · ${escapeHtml(DIFF_NAMES[r.difficulty])}${extra}</span><small>${date} · подсказки: ${r.hints} · ошибки: ${r.errors}</small></div><div class="statsLogRight"><b>${timeText(r.seconds)}</b>${r.seed?`<button type="button" data-log-copy="${i}" title="Скопировать код завершённой задачи">${window.SudokuIcon('copy')} Код</button>`:''}</div></article>`;
+ }).join(''):'<div class="statsEmpty">Пройденных головоломок пока нет. Они появятся здесь после первой победы.</div>';
+ $('statsShowMore').hidden=statsJournalMatches.length<=statsJournalLimit;
+ $('statsShowMore').textContent='Показать ещё ('+(statsJournalMatches.length-visible.length)+' осталось)';
 }
 function openStats(){const el=$('statsBackdrop');if(!el)return;statsView();el.hidden=false;}
 function closeStats(){const el=$('statsBackdrop');if(el)el.hidden=true;}
@@ -2775,8 +2872,16 @@ function wire(){
  $('openSeedFile').addEventListener('click',()=>$('seedFile').click());
  $('seedFile').addEventListener('change',async e=>{await importSeedFile(e.target.files?.[0]);e.target.value='';});
  $('loadSeed').addEventListener('click',async()=>{try{await applySeedCode($('seedInput').value);}catch(err){toast(err.message,'error');}});
+ $('homeNavBtn').addEventListener('click',showHome);
+ $('homeContinue').addEventListener('click',dismissHome);
+ $('homeNew').addEventListener('click',()=>{dismissHome();$('newBtn').click();});
+ $('homeCustom').addEventListener('click',()=>{dismissHome();openCustomEditor();});
+ $('homeStats').addEventListener('click',()=>{dismissHome();openStats();});
+ $('homeSettings').addEventListener('click',()=>{dismissHome();$('optionsQuick').click();});
+ $('statsJournal').addEventListener('click',async e=>{const b=e.target.closest('[data-log-copy]');if(!b)return;const r=statsJournalMatches[Number(b.dataset.logCopy)];if(!r?.seed)return;const okay=await copyText(r.seed);b.textContent=okay?'Скопировано':'Не удалось';});
+ $('statsShowMore').addEventListener('click',()=>{statsJournalLimit+=30;statsView();});
  $('statsQuick').addEventListener('click',openStats);$('openStats').addEventListener('click',openStats);$('statsClose').addEventListener('click',closeStats);$('statsBackdrop').addEventListener('click',e=>{if(e.target===$('statsBackdrop'))closeStats();});
- for(const id of ['statsMode','statsDifficulty'])$(id).addEventListener('change',statsView);
+ for(const id of ['statsMode','statsDifficulty'])$(id).addEventListener('change',()=>{statsJournalLimit=30;statsView();});
  $('statsReset').addEventListener('click',async()=>{if(!await window.SudokuConfirm({heading:'Очистить статистику?',message:'История побед и запусков будет удалена. Текущие игры, маяки и настройки останутся.',action:'Очистить',danger:true,icon:'▥'}))return;stats={starts:[],wins:[]};save();statsView();});
  $('exportBtn').addEventListener('click',exportProgress);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{await importProgress(e.target.files[0]);e.target.value='';});
  document.addEventListener('keydown',e=>{
@@ -2792,10 +2897,10 @@ function wire(){
    let next=selected<0?0:selected+delta;const sp=spec();if(sp.id==='septoku'){const [q,r]=sp.coords[Math.max(0,selected)];const move={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];next=sp.coords.findIndex(([a,b])=>a===q+move[0]&&b===r+move[1]);}if(next>=0&&next<sp.size)selectCell(next);
   }
  });
- setInterval(()=>{if(!document.hidden&&!busy&&$('customStartBackdrop').hidden&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
+ setInterval(()=>{if(!document.hidden&&!busy&&$('customStartBackdrop').hidden&&$('homeBackdrop').hidden&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
  window.addEventListener('pagehide',save);
 }
-async function init(){window.SudokuMountIcons();load();for(const el of ['customComboRuleA','customComboRuleB'])$(el).innerHTML=(el==='customComboRuleB'?'<option value="">Без второго правила</option>':'')+E.COMBO_RULES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
+async function init(){window.SudokuMountIcons();load();for(const el of ['customComboRuleA','customComboRuleB'])$(el).innerHTML=(el==='customComboRuleB'?'<option value="">Без второго правила</option>':'')+E.COMBO_RULES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}showHome();}
 init();
 })();
 </script>
@@ -2835,8 +2940,8 @@ init();
  $('hintClose').addEventListener('click',()=>{window.SudokuHintClose?.();});
  shade.addEventListener('click',closePanels);
  window.SudokuClosePanels=hidePanels;
- window.SudokuAndroidBack = function(){if(!$('customStartBackdrop').hidden){$('customStartPlay').click();return true;}if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();return true;}if(!$('comboBackdrop').hidden){$('comboClose').click();return true;}if(!$('customBackdrop').hidden){$('customClose').click();return true;}if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}return false;};
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('customStartBackdrop').hidden){$('customStartPlay').click();e.preventDefault();}else if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();e.preventDefault();}else if(!$('comboBackdrop').hidden){$('comboClose').click();e.preventDefault();}else if(!$('customBackdrop').hidden){$('customClose').click();e.preventDefault();}else if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
+ window.SudokuAndroidBack = function(){if(!$('homeBackdrop').hidden){$('homeContinue').click();return true;}if(!$('customStartBackdrop').hidden){$('customStartPlay').click();return true;}if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();return true;}if(!$('comboBackdrop').hidden){$('comboClose').click();return true;}if(!$('customBackdrop').hidden){$('customClose').click();return true;}if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}window.SudokuOpenHome?.();return true;};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('homeBackdrop').hidden){$('homeContinue').click();e.preventDefault();}else if(!$('customStartBackdrop').hidden){$('customStartPlay').click();e.preventDefault();}else if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();e.preventDefault();}else if(!$('comboBackdrop').hidden){$('comboClose').click();e.preventDefault();}else if(!$('customBackdrop').hidden){$('customClose').click();e.preventDefault();}else if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
  $('modeBtn').addEventListener('click',()=>{if(!small())return;queueMicrotask(()=>{if(!gallery.hidden)showPanel('gallery');else if(active==='gallery')closePanels();});});
  // The coach replaces the keypad without covering or dimming the game board.
  $('difficultyBtn').addEventListener('click',()=>{if(small())showPanel('difficulty');else{difficultyGallery.hidden=!difficultyGallery.hidden;$('difficultyBtn').setAttribute('aria-expanded',String(!difficultyGallery.hidden));}});

@@ -1,11 +1,14 @@
 # SudokuLab — Android
 
-**Version:** 6.5.3 (seed sharing release)
+**Version:** 6.5.8
 
 SudokuLab is an offline Sudoku app for Android. The Android shell is written in Kotlin and hosts a bundled HTML/CSS/JavaScript puzzle engine inside a local WebView. No account or network connection is required to generate and solve puzzles.
 
 ## Features
 
+- Home screen with Continue, New Puzzle, Custom Puzzles, Statistics, and Settings; hardware Back from the game opens Home. The in-game timer pauses while the Home screen is open.
+- Complete, filterable history of finished puzzles (up to 5,000 saved wins), including timestamps, mode, difficulty, time, hints, mistakes, custom titles and shareable seed where available. Prior statistics remain readable.
+- SVG settings icons, including dark/light/sepia themes, without emoji glyphs or an external icon font.
 - 12 basic variants: classic, diagonal X, anti-knight, anti-king, hyper, non-consecutive, killer, 6×6, 4×4, septoku, disjoint groups, even/odd.
 - **Free one- or two-rule constructor:** pick the board geometry independently (9×9, 6×6, 4×4 or 37-cell hexagonal septoku), then pick one or two compatible additional rules. Killer sums and parity markings now work within combinations, including **septoku + killer + even/odd**.
 - 42 verified valid pairs plus 20 available single rules across the four geometries, see [`docs/COMBO_VERIFICATION.md`](docs/COMBO_VERIFICATION.md). Incompatible/undefined pairs are rejected explicitly. `hyper + nonconsecutive` on 9×9 remains disabled because its feasibility is not established.

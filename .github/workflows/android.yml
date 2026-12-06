@@ -38,6 +38,8 @@ jobs:
         run: node tests/editor-regressions.cjs
       - name: Verify portable custom puzzle codes (SLC1)
         run: node tests/custom-seed.cjs
+      - name: Verify home menu and completed puzzle journal
+        run: node tests/home-journal.cjs
       - name: Assemble debug APK
         run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4
