@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.5 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.6 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -605,7 +605,7 @@ body.light.killer-colored .hexCell.hexInCage:not(.related):not(.same):not(.selec
 }
 
 /* v6.5.5: compact settings, sepia theme, readable hint fact grid. */
-html:has(body.sepia){background:#ede1c5}
+html:has(body.sepia){background:#ede2c9}
 body.sepia{color-scheme:light;--bg:#ede1c5;--surface:#f9f0da;--surface2:#f0e2c6;--stroke:#cfb998;--stroke2:#806f56;--fg:#34291e;--muted:#735f49;--accent:#94622f;--accentBg:#ead3aa;--chosen:#d8b77c;--related:#ebd9b7;--same:#e2c89d;--wrong:#b33d39;--wrongBg:#f1cbc0;--success:#397859;--gold:#8b5525;--purple:#74549b;--given:#30271e;--diagA:#7c7893;--diagB:#aa6932}
 body.sepia[data-accent="blue"]{--accent:#276c92;--accentBg:#d7e8e7;--chosen:#add0d6;--same:#c8dee0}
 body.sepia[data-accent="violet"]{--accent:#704899;--accentBg:#e2d5ee;--chosen:#ceb6df;--same:#dcc9e8}
@@ -644,6 +644,58 @@ body.hint-mode .hintFacts{max-height:min(160px,24dvh)!important;flex:1 1 auto}
 .customCell.invalid{background:var(--wrongBg)!important;outline:2px solid var(--wrong)!important;outline-offset:-2px}
 .customHexCell.invalid polygon{fill:var(--wrongBg)!important;stroke:var(--wrong)!important;stroke-width:.12}
 @media (max-width:365px){.settingsGroup>summary small{font-size:9px}.themeChoices button{font-size:10px}}
+
+/* v6.5.6: sepia is a coherent, warm monochrome palette, independent of accent choice.
+   Accent selection remains stored and returns when switching back to light/dark. */
+body.sepia[data-accent]{
+ --bg:#ede2c9;--surface:#f9f1dd;--surface2:#f1e4c9;
+ --stroke:#cdbb9c;--stroke2:#847157;--fg:#392b1e;--muted:#735b43;
+ --accent:#7a4e28;--accent-on:#fff4d9;--accentBg:#e6d0a6;
+ --chosen:#d8b27e;--related:#eee0c2;--same:#e2c99e;
+ --given:#392b1e;--purple:#846449;--gold:#80502d;
+ --success:#386547;--wrong:#a42d2d;--wrongBg:#ecc8bb;
+ --hint-focus-color:#9c652e;--hint-support-color:#a48c60;
+ --hyper-color:#9b7450;--cage-line:#88532b;--cage-soft:#e5d6b8;
+ --diagA:#8c6745;--diagB:#aa8859;
+ --cage-palette-0:#865e37;--cage-palette-1:#765b49;
+ --cage-palette-2:#935b44;--cage-palette-3:#666a49;
+ --cage-palette-4:#997440;--cage-palette-5:#806356;
+ --accent-button-shadow:rgba(95,65,35,.18);
+}
+body.sepia .cell .digit,body.sepia .cell.given .digit,
+body.sepia .cell.same .digit,body.sepia .cell.selected .digit,
+body.sepia .cell.hintFocus .digit{color:#3c2b1d;text-shadow:none}
+body.sepia .hexDigit,body.sepia .hexCell.given .hexDigit,
+body.sepia .hexCell.same .hexDigit,body.sepia .hexCell.selected .hexDigit,
+body.sepia .hexCell.hintFocus .hexDigit{fill:#4c3422;stroke:none}
+body.sepia .cell .notes,body.sepia .hexNote{color:#4b3525;fill:#4b3525}
+body.sepia .cell .notes span.noteMatch{color:#342414;background:#d6ae6e;box-shadow:inset 0 0 0 1px #8f6633}
+body.sepia .hexNote.noteMatch{fill:#69481e;stroke:#e6cfaa}
+body.sepia .cell:not(.given):not(.bad):not(.answerWrong) .digit{color:#79502c}
+body.sepia .hexCell:not(.given):not(.bad):not(.answerWrong) .hexDigit{fill:#79502c}
+body.sepia .cell.bad .digit,body.sepia .cell.answerWrong .digit{color:#8e302b}
+body.sepia .hexCell.bad .hexDigit,body.sepia .hexCell.answerWrong .hexDigit{fill:#8e302b}
+body.sepia .cell.answerWrong{background:#ecc8bb;box-shadow:inset 0 0 0 2px #a42d2d}
+body.sepia .num.selectedDigit,body.sepia .tool.active{color:#3b2817;background:#e8c99a}
+body.sepia .newBtn,body.sepia .hintBtn,body.sepia .assistRow .hintBtn{
+ background:linear-gradient(110deg,#8c6036,#a17a4b)!important;
+ color:#fff5e0!important;border-color:#79502a!important;
+ box-shadow:0 3px 12px rgba(104,72,37,.16)!important;
+}
+body.sepia .applyHint,body.sepia .hintNav .applyHint{background:#6e6950;color:#fff4d9;border-color:#73684a}
+body.sepia .cageSum,body.sepia .hexCageSum{color:var(--cage-line);fill:var(--cage-line)}
+body.sepia .hexSumPlate{fill:var(--surface)}
+body.sepia .hintPanel,body.sepia .hintFact{background:var(--surface)}
+body.sepia .coordCol,body.sepia .coordRow{color:#80674b;background:rgba(249,241,221,.85)}
+body.sepia .accentPalette{opacity:.5;pointer-events:none}
+body.sepia .customIntro{color:var(--muted)}
+/* Custom sharing options remain compact on a phone. */
+.customExportChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:3px 0 6px}
+.customExportChoices button{min-width:0;font-size:10px;min-height:37px;line-height:1.2;padding:5px 3px;white-space:normal;border-color:var(--accent);background:var(--accentBg)}
+.customSeedImport{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.customSeedImport input{grid-column:1/-1;min-width:0;width:100%;background:var(--surface2);color:var(--fg);border:1px solid var(--stroke2);border-radius:8px;min-height:38px;padding:8px;font-size:12px}
+.customSeedImport button{min-width:0;min-height:36px;font-size:11px;line-height:1.25;padding:6px}
+
 </style>
 </head>
 <body>
@@ -651,12 +703,12 @@ body.hint-mode .hintFacts{max-height:min(160px,24dvh)!important;flex:1 1 auto}
  <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div></header>
  <section class="setup" aria-label="Генератор"><button class="modeBtn" id="modeBtn" type="button" aria-expanded="false" aria-controls="gallery"><span class="modeIcon" id="modeIcon">▦</span><span class="modeText"><span class="overLabel">Вид судоку</span><span id="modeName">Классика</span></span><span class="chevron">⌄</span></button><button id="difficultyBtn" class="difficultyBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="difficultyGallery"><span class="diffDot">●</span><span class="diffText"><small>Сложность</small><strong id="difficultyName">Средняя</strong></span><span class="chevron">⌄</span></button><button id="newBtn" class="newBtn" type="button">↻ Новая</button></section>
  <section id="newGameGallery" class="newGameGallery" hidden role="dialog" aria-label="Действия с игрой"><div class="galleryTitle"><strong>Новая игра</strong><button class="panelX" id="newGameClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбери действие. Текущая игра сохранена, пока ты не подтвердил замену.</p><div class="gameChoiceGrid"><button type="button" class="gameChoiceCard primary" id="createPuzzle"><span class="choiceIcon">✧</span><span><strong>Создать новую</strong><small>Текущий вид и выбранная сложность. Заменит текущую задачу этого вида.</small></span><b>›</b></button><button type="button" class="gameChoiceCard" id="restartPuzzle"><span class="choiceIcon">↺</span><span><strong>Начать заново</strong><small>Вернуть исходное поле, очистить цифры и заметки.</small></span><b>›</b></button></div><div class="seedTools">
-  <div class="seedHeading"><strong>Обмен seed-кодами</strong><small>SL1–SL5 · Seed задаёт ту же головоломку, но не переносит заполнение и заметки.</small></div>
+  <div class="seedHeading"><strong>Обмен seed-кодами</strong><small>SL1–SL5 — генераторные задачи; SLC1 — собственные задачи с цифрами и областями. Прогресс и заметки код не переносит.</small></div>
   <label class="seedLabel" for="currentSeed">Код текущей задачи</label>
   <div class="seedCurrent"><code id="currentSeed">Код появится после генерации</code></div>
   <div class="seedActionGrid" aria-label="Экспорт seed-кода"><button id="copySeed" type="button">⧉ Копировать строку</button><button id="saveSeedFile" type="button">↓ Сохранить .txt</button></div>
   <label class="seedLabel" for="seedInput">Импортировать задачу по seed-коду</label>
-  <div class="seedInputRow"><input id="seedInput" type="text" placeholder="SL1:classic:hard:AB12CD34" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="180" aria-label="Seed-код"></div>
+  <div class="seedInputRow"><input id="seedInput" type="text" placeholder="SL1…SL5 или SLC1:…" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12000" aria-label="Seed-код"></div>
   <div class="seedActionGrid" aria-label="Импорт seed-кода"><button id="pasteSeed" type="button">⧉ Из буфера</button><button id="openSeedFile" type="button">↑ Открыть .txt</button></div>
   <button type="button" id="loadSeed" class="seedStartBtn">▶ Создать по введённому коду</button>
   <input id="seedFile" type="file" accept=".txt,.seed,text/plain" hidden>
@@ -735,7 +787,8 @@ body.hint-mode .hintFacts{max-height:min(160px,24dvh)!important;flex:1 1 auto}
   <section class="customAssistant" aria-label="Проверка пользовательской головоломки"><h3>Помощник конструктора</h3><div class="customMetrics"><span>Задано: <b id="customGivenMetric">0</b></span><span>Конфликтов: <b id="customConflictMetric">0</b></span><span id="customSolutionMetric">Решений: —</span></div><div class="customAssistantTools"><button type="button" id="customAutoBase">✧ Создать основу</button><button type="button" id="customDiagnose">⌕ Проверить задачу</button><button type="button" id="customAddClue" hidden>＋ Добавить исходную цифру</button></div><p id="customGuidance">Можно автоматически создать корректную основу выбранного вида и затем изменить её.</p></section>
   <p id="customStatus" class="customStatus" role="status">Нажми «Создать основу», чтобы получить корректную заготовку, или вводи условия вручную.</p>
   <button type="button" id="customSave" class="customSave">✓ Проверить и сохранить</button>
-  <div class="customLibraryTools"><button id="customImportBtn" type="button">↑ Импорт своей задачи</button><input id="customImportFile" type="file" accept=".json,application/json" hidden></div>
+  <div class="customLibraryTools"><button id="customImportBtn" type="button">↑ Импорт .json / .txt</button><input id="customImportFile" type="file" accept=".json,.txt,.seed,application/json,text/plain" hidden></div>
+  <div class="customSeedImport"><input type="text" id="customSeedInput" maxlength="12000" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="SLC1: код своей головоломки" aria-label="Код своей головоломки"><button id="customSeedPaste" type="button">⧉ Из буфера</button><button id="customSeedLoad" type="button">↑ Импортировать код</button></div>
   <div class="statsSectionTitle">Мои головоломки <span id="customLibraryCount"></span></div>
   <div id="customLibrary" class="customLibrary"></div>
  </div>
@@ -2090,7 +2143,7 @@ function parseSeedCode(value){
 }
 function showSeed(){const field=$('currentSeed');if(!field)return;const s=session();field.textContent=s?.seed||'Нет кода — создай новую задачу';for(const id of ['copySeed','saveSeedFile'])$(id).disabled=!s?.seed;}
 async function copyText(text){
- try{if(window.SudokuNative?.copySeedToClipboard && /^SL[1-5]:/.test(text))return !!window.SudokuNative.copySeedToClipboard(text);}catch(e){}
+ try{if(window.SudokuNative?.copySeedToClipboard && /^(?:SL[1-5]|SLC1):/.test(text))return !!window.SudokuNative.copySeedToClipboard(text);}catch(e){}
  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
  try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return !!ok;}catch(e){return false;}
 }
@@ -2098,13 +2151,14 @@ async function copyText(text){
 // intentionally contain no board entries, notes, beacons, or personal statistics.
 function parseSeedText(content){
  const value=String(content||'').replace(/^\uFEFF/,'').trim();
- if(!value||value.length>180||/[\r\n]/.test(value))throw Error('Файл должен содержать один seed-код в одной строке.');
+ if(!value||value.length>12000||/[\r\n]/.test(value))throw Error('Файл должен содержать один код в одной строке.');
+ if(value.startsWith('SLC1:'))return {type:'custom',code:value};
  return parseSeedCode(value);
 }
 function saveSeedFile(){
  const code=session()?.seed;
  if(!code){toast('У этой задачи нет seed-кода.','error');return;}
- try{parseSeedCode(code);}catch(err){toast('Seed-код текущей задачи повреждён.','error');return;}
+ try{parseSeedText(code);}catch(err){toast('Код текущей задачи повреждён.','error');return;}
  try{
   if(window.SudokuNative?.saveSeedFile){window.SudokuNative.saveSeedFile(code);return;}
   const blob=new Blob([code+'\n'],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
@@ -2116,6 +2170,7 @@ function saveSeedFile(){
 async function applySeedCode(input){
  const seed=parseSeedText(input);
  $('seedInput').value=seed.code;
+ if(seed.type==='custom'){const ix=importPortableCustom(seed.code);await playCustom(ix);if(session()?.seed===seed.code)$('newGameGallery').hidden=true;return;}
  await startNew(true,seed);
  // Closing the menu is only appropriate if the new game was created.
  if(session()?.seed===seed.code)$('newGameGallery').hidden=true;
@@ -2130,10 +2185,82 @@ async function pasteSeedCode(){
 async function importSeedFile(file){
  if(!file)return;
  try{
-  if(file.size>2048)throw Error('Файл слишком большой — нужен только короткий seed-код.');
+  if(file.size>12000)throw Error('Файл слишком большой для seed-кода.');
   await applySeedCode(await file.text());
  }catch(err){toast('Не удалось импортировать seed: '+err.message,'error');}
 }
+// Portable custom puzzle code. A generated SL1–SL5 seed is not sufficient for
+// manually arranged givens/cages. SLC1 embeds the *puzzle only*, never a solution.
+// This format is offline, versioned and checksummed; importing re-solves it.
+function portableHash(text){let h=2166136261;for(let i=0;i<text.length;i++){h^=text.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function encodePortableCustom(p){
+ const payload=JSON.stringify({v:1,m:p.mode,g:p.comboGeometry||'',r:p.comboRules||[],
+  b:p.puzzle.join(''),p:(p.parities||[]).join(''),
+  c:(p.cages||[]).map(c=>[c.sum,c.cells]),t:String(p.name||'Моя головоломка').slice(0,48)});
+ const bytes=new TextEncoder().encode(payload);
+ if(bytes.length>8000)throw Error('Слишком большая пользовательская задача');
+ const code=btoa(Array.from(bytes,x=>String.fromCharCode(x)).join(''))
+  .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ return 'SLC1:'+code+'.'+portableHash(payload).toString(16).padStart(8,'0').toUpperCase();
+}
+function decodePortableCustom(raw){
+ const value=String(raw||'').trim();
+ const match=/^SLC1:([A-Za-z0-9_-]{20,11000})\.([A-Fa-f0-9]{8})$/.exec(value);
+ if(!match)throw Error('Неверный формат SLC1');
+ let str;
+ try{
+  const encoded=match[1].replace(/-/g,'+').replace(/_/g,'/');
+  const bytes=Uint8Array.from(atob(encoded+'='.repeat((4-encoded.length%4)%4)),c=>c.charCodeAt(0));
+  str=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ }catch(e){throw Error('Не удалось декодировать SLC1');}
+ if(portableHash(str).toString(16).padStart(8,'0').toUpperCase()!==match[2].toUpperCase())throw Error('Контрольная сумма SLC1 неверна');
+ let x;try{x=JSON.parse(str);}catch(e){throw Error('Повреждены данные SLC1');}
+ if(!x||x.v!==1||typeof x.m!=='string'||typeof x.b!=='string'||!/^\d{16,81}$/.test(x.b)
+  ||typeof x.p!=='string'||!/^\d{16,81}$/.test(x.p)||x.p.length!==x.b.length
+  ||!Array.isArray(x.r)||!Array.isArray(x.c)||x.c.length>81||typeof x.t!=='string')throw Error('Недопустимые поля SLC1');
+ const mode=E.MODES.find(m=>m.id===x.m);
+ const geometry=x.m==='combo'?x.g:'classic';
+ const shape=x.m==='combo'?E.MODES.find(m=>m.id===geometry):mode;
+ if(!mode||!shape||x.b.length!==(shape.size||shape.n*shape.n))throw Error('Неизвестный вид или размер поля');
+ if(!x.p.split('').every(v=>v==='0'||v==='1'||v==='2'))throw Error('Недопустимые метки чётности');
+ const cages=x.c.map(c=>({sum:c?.[0],cells:c?.[1]}));
+ const rules=x.m==='combo'?E.comboValidated(x.r,geometry):[];
+ if((x.m==='killer'||rules.includes('killer'))&&!validateCages(cages,shape.n,shape.id==='septoku'?E.makeSpec('septoku').coords:null))throw Error('Нарушена разметка киллер-областей');
+ if(!(x.m==='killer'||rules.includes('killer'))&&cages.length)throw Error('Лишние киллер-области');
+ const puzzle=[...x.b].map(Number),parities=[...x.p].map(Number);
+ if(!rules.includes('parity')&&x.m!=='parity'&&parities.some(Boolean))throw Error('Метки чётности несовместимы с правилами');
+ const sp=E.makeSpec(x.m,cages,parities,rules,geometry);
+ if(E.checkConflicts(puzzle,sp).size)throw Error('Исходные цифры противоречат правилам');
+ const res=E.solveCount(puzzle.slice(),sp,2,1000000);
+ if(res.limited)throw Error('Проверка слишком сложна — нужен JSON с подтверждённым решением');
+ if(res.count!==1||!res.solution)throw Error(res.count===0?'У задачи нет решения':'У задачи несколько решений');
+ const record={id:'custom-import-'+portableHash(value).toString(16),mode:x.m,
+  name:x.t.slice(0,48)||'Импорт из кода',puzzle,solution:res.solution,
+  parities,cages,comboRules:rules,comboGeometry:geometry,created:Date.now()};
+ const norm=normalizeCustomLibrary([record]);
+ if(!norm.length)throw Error('Задача не прошла проверку условий');
+ return norm[0];
+}
+function importPortableCustom(code){
+ const p=decodePortableCustom(code);
+ const index=customLibrary.findIndex(x=>x.id===p.id);
+ if(index<0){customLibrary.unshift(p);customLibrary=customLibrary.slice(0,40);}
+ save();renderCustomLibrary();
+ return index<0?0:index;
+}
+async function clipboardSeedText(){
+ let value='';try{if(window.SudokuNative?.readSeedClipboard)value=window.SudokuNative.readSeedClipboard();}catch(e){}
+ if(!value)try{value=await navigator.clipboard?.readText()||'';}catch(e){}
+ return value;
+}
+function savePortableSeed(code){
+ if(!code||!code.startsWith('SLC1:'))throw Error('Нет переносимого кода');
+ if(window.SudokuNative?.saveSeedFile){window.SudokuNative.saveSeedFile(code);return;}
+ const blob=new Blob([code+'\n'],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='SudokuLab-custom-'+new Date().toISOString().slice(0,10)+'.txt';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
 // Import/export for custom designs is explicit; old saved puzzles are upgraded lazily.
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function validateCages(cages,n,hexCoords=null){
@@ -2175,6 +2302,7 @@ function normalizeCustomLibrary(raw){
  }
  return result;
 }
+let customExportExpanded=null;
 let customMode='classic',customBoard=[],customMarks=[],customCages=[],customComboRules=['diagonal','parity'],customSelected=0,customParityEdit=false,customCageEdit=false,customCageSelection=new Set(),customEditId=null;
 let comboSelected=['diagonal','parity'],comboGeometry='classic',customComboGeometry='classic';
 let customPickerSelect=null;
@@ -2335,9 +2463,9 @@ function renderCustomEditor(){
 }
 function renderCustomLibrary(){
  const box=$('customLibrary');$('customLibraryCount').textContent=`(${customLibrary.length})`;
- box.innerHTML=customLibrary.length?customLibrary.map((p,i)=>{const mode=E.MODES.find(m=>m.id===p.mode);return `<article class="customRecord"><div><strong>✎ ${escapeHtml(p.name||mode?.short||'Судоку')}</strong><small>${mode?.short||p.mode}${p.comboRules?.length?' · '+p.comboRules.map(r=>E.MODES.find(m=>m.id===r)?.short||r).join('+'):''} · ${p.puzzle.filter(Boolean).length} заданных · ${new Date(p.created).toLocaleDateString('ru-RU')}</small></div><nav><button type="button" data-custom-play="${i}">▶ Играть</button><button type="button" data-custom-edit="${i}">✎ Изменить</button><button type="button" data-custom-export="${i}">↓ Экспорт</button><button type="button" data-custom-delete="${i}">✕ Удалить</button></nav></article>`;}).join(''):'<p class="customIntro">Здесь появятся созданные тобой головоломки.</p>';
+ box.innerHTML=customLibrary.length?customLibrary.map((p,i)=>{const mode=E.MODES.find(m=>m.id===p.mode);return `<article class="customRecord"><div><strong>✎ ${escapeHtml(p.name||mode?.short||'Судоку')}</strong><small>${mode?.short||p.mode}${p.comboRules?.length?' · '+p.comboRules.map(r=>E.MODES.find(m=>m.id===r)?.short||r).join('+'):''} · ${p.puzzle.filter(Boolean).length} заданных · ${new Date(p.created).toLocaleDateString('ru-RU')}</small></div><nav><button type="button" data-custom-play="${i}">▶ Играть</button><button type="button" data-custom-edit="${i}">✎ Изменить</button><button type="button" data-custom-export="${i}" aria-expanded="${customExportExpanded===p.id}">↓ Экспорт ▾</button><button type="button" data-custom-delete="${i}">✕ Удалить</button></nav>${customExportExpanded===p.id?`<div class="customExportChoices" role="group" aria-label="Экспорт своей задачи"><button data-custom-json="${i}" type="button">↓ JSON</button><button data-custom-code="${i}" type="button">⧉ Код</button><button data-custom-txt="${i}" type="button">↓ Код .txt</button></div>`:''}</article>`;}).join(''):'<p class="customIntro">Здесь появятся созданные тобой головоломки.</p>';
 }
-function openCustomEditor(mode=null,selectedRules=null){
+function openCustomEditor(mode=null,selectedRules=null){customExportExpanded=null;
  const current=mode||currentMode;
  const from=E.MODES.some(m=>m.id===current)?current:'classic';
  if(from==='combo'&&selectedRules)customComboRules=E.comboValidated(selectedRules,customComboGeometry);
@@ -2393,7 +2521,7 @@ async function playCustom(index){
  const p=customLibrary[index];if(!p||busy)return;
  if(sessions[p.mode]&&!await window.SudokuConfirm({heading:'Открыть свою задачу?',message:'Текущая игра этого режима будет заменена. Перед заменой экспортируй её, если хочешь сохранить.',action:'Открыть',icon:'✎'}))return;
  currentMode=p.mode;const sp=E.makeSpec(p.mode,p.cages,p.parities,p.comboRules,p.comboGeometry||'classic');
- const ss={mode:p.mode,difficulty:'custom',custom:true,customId:p.id,puzzle:p.puzzle.slice(),solution:p.solution.slice(),cages:p.cages.map(c=>({sum:c.sum,cells:c.cells.slice()})),comboRules:p.comboRules.slice(),comboGeometry:p.comboGeometry||'classic',parities:p.parities.slice(),entries:p.puzzle.slice(),notes:Array(sp.size).fill(0),bans:Array(sp.size).fill(0),selected:-1,elapsed:0,created:Date.now(),clues:p.puzzle.filter(Boolean).length,logic:E.basicLogicStats(p.puzzle,sp),hintsUsed:0,mistakes:0,won:false};
+ const ss={mode:p.mode,difficulty:'custom',custom:true,customId:p.id,puzzle:p.puzzle.slice(),solution:p.solution.slice(),cages:p.cages.map(c=>({sum:c.sum,cells:c.cells.slice()})),comboRules:p.comboRules.slice(),comboGeometry:p.comboGeometry||'classic',parities:p.parities.slice(),entries:p.puzzle.slice(),notes:Array(sp.size).fill(0),bans:Array(sp.size).fill(0),selected:-1,elapsed:0,created:Date.now(),clues:p.puzzle.filter(Boolean).length,logic:E.basicLogicStats(p.puzzle,sp),hintsUsed:0,mistakes:0,won:false,seed:encodePortableCustom(p)};
  sessions[currentMode]=ss;logStart(ss);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeCustomEditor();closeVictory();clearCheck();save();refresh();toast('Своя головоломка загружена.');
 }
 function downloadCustom(index){
@@ -2405,7 +2533,9 @@ function downloadCustom(index){
 async function importCustom(file){
  if(!file)return;
  try{
-  const data=JSON.parse(await file.text()),obj=data?.type==='sudokulab-custom'&&data?.version===1?data.puzzle:null;
+  const contents=await file.text();
+  if(contents.trim().startsWith('SLC1:')){importPortableCustom(contents.trim());editorStatus('Задача импортирована из кода и проверена.','good');return;}
+  const data=JSON.parse(contents),obj=data?.type==='sudokulab-custom'&&data?.version===1?data.puzzle:null;
   if(!obj)throw Error('Неверный формат файла');
   const norm=normalizeCustomLibrary([obj]);if(!norm.length)throw Error('Некорректные клетки, области или правила');
   const p=norm[0],sp=E.makeSpec(p.mode,p.cages,p.parities,p.comboRules,p.comboGeometry||'classic'),res=E.solveCount(p.puzzle,sp,2,400000);
@@ -2528,11 +2658,17 @@ function wire(){
  $('customSave').addEventListener('click',createCustom);
  $('customImportBtn').addEventListener('click',()=>$('customImportFile').click());
  $('customImportFile').addEventListener('change',async e=>{await importCustom(e.target.files[0]);e.target.value='';});
+ $('customSeedLoad').addEventListener('click',()=>{try{importPortableCustom($('customSeedInput').value.trim());editorStatus('Код импортирован, задача доступна в библиотеке.','good');}catch(e){editorStatus('Неверный код: '+e.message,'error');}});
+ $('customSeedPaste').addEventListener('click',async()=>{const text=await clipboardSeedText();if(!text){editorStatus('Буфер пуст. Вставь код вручную.','error');return;}$('customSeedInput').value=text;try{importPortableCustom(text.trim());editorStatus('Задача импортирована из буфера.','good');}catch(e){editorStatus('Ошибка кода: '+e.message,'error');}});
  $('customLibrary').addEventListener('click',async e=>{
   const play=e.target.closest('[data-custom-play]'),edit=e.target.closest('[data-custom-edit]'),exp=e.target.closest('[data-custom-export]'),del=e.target.closest('[data-custom-delete]');
+  const json=e.target.closest('[data-custom-json]'),code=e.target.closest('[data-custom-code]'),txt=e.target.closest('[data-custom-txt]');
   if(play){await playCustom(Number(play.dataset.customPlay));return;}
   if(edit){editCustom(Number(edit.dataset.customEdit));return;}
-  if(exp){downloadCustom(Number(exp.dataset.customExport));return;}
+  if(exp){const p=customLibrary[Number(exp.dataset.customExport)];customExportExpanded=customExportExpanded===p?.id?null:p?.id;renderCustomLibrary();return;}
+  if(json){downloadCustom(Number(json.dataset.customJson));return;}
+  if(code){try{const p=customLibrary[Number(code.dataset.customCode)],ok=await copyText(encodePortableCustom(p));editorStatus(ok?'Код SLC1 скопирован. Его можно вставить на другом устройстве.':'Не удалось скопировать код.',ok?'good':'error');}catch(err){editorStatus(err.message,'error');}return;}
+  if(txt){try{savePortableSeed(encodePortableCustom(customLibrary[Number(txt.dataset.customTxt)]));editorStatus('Открылось сохранение кода .txt.','good');}catch(err){editorStatus(err.message,'error');}return;}
   if(del){const i=Number(del.dataset.customDelete);if(!customLibrary[i])return;if(!await window.SudokuConfirm({heading:'Удалить свою задачу?',message:'Задача исчезнет из библиотеки. Текущая партия останется на месте.',action:'Удалить',danger:true,icon:'✕'}))return;customLibrary.splice(i,1);save();renderCustomLibrary();}
  });
  $('copySeed').addEventListener('click',async()=>{const code=session()?.seed;if(!code)return;const ok=await copyText(code);toast(ok?'Seed-код скопирован в буфер.':'Не удалось скопировать seed.',''+(ok?'good':'error'));});

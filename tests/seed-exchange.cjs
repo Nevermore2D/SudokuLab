@@ -44,5 +44,5 @@ for(const id of ['copySeedToClipboard','readSeedClipboard','saveSeedFile'])asser
 assert.match(native,/Intent\.ACTION_CREATE_DOCUMENT/);
 assert.match(native,/Intent\.ACTION_OPEN_DOCUMENT/);
 assert.match(native,/"text\/plain"/);
-assert.match(html,/Seed задаёт ту же головоломку, но не переносит заполнение и заметки/);
+assert.match(html,/Прогресс и заметки код не переносит/);
 console.log(`Seed exchange PASS: ${cases.length} formats, invalid inputs, native/document/clipboard hooks`);

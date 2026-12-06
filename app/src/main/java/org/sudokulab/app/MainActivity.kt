@@ -168,7 +168,7 @@ class MainActivity : Activity() {
     }
 
     private inner class BackupBridge {
-        private val validSeed = Regex("^SL[1-5]:[A-Za-z0-9:+_-]{1,160}$")
+        private val validSeed = Regex("^(?:SL[1-5]:[A-Za-z0-9:+_-]{1,160}|SLC1:[A-Za-z0-9_-]{20,11000}\\.[A-Fa-f0-9]{8})$")
 
         @JavascriptInterface
         fun saveExport(json: String) {
@@ -222,7 +222,7 @@ class MainActivity : Activity() {
                 val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 val contents = clipboard.primaryClip ?: return ""
                 (contents.getItemAt(0).coerceToText(this@MainActivity)?.toString() ?: "")
-                    .trim().take(180)
+                    .trim().take(12000)
             } catch (_: Exception) { "" }
         }
     }
