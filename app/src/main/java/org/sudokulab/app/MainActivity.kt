@@ -183,6 +183,21 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
+        fun saveCustomPuzzle(json: String, mode: String) {
+            if (json.length > MAX_BACKUP_SIZE) return
+            try {
+                val obj = JSONObject(json)
+                if (obj.optString("type") != "sudokulab-custom" || obj.optInt("version") != 1 ||
+                    !obj.has("puzzle")) return
+            } catch (_: Exception) { return }
+            val safeMode = mode.replace(Regex("[^a-zA-Z0-9_-]"), "").take(32)
+            val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.ROOT)
+                .format(java.util.Date())
+            openSaveDialog(json, "SudokuLab-custom-$safeMode-$stamp.json",
+                "application/json", "Своя головоломка сохранена")
+        }
+
+        @JavascriptInterface
         fun saveSeedFile(code: String) {
             val clean = code.trim()
             if (!validSeed.matches(clean)) return

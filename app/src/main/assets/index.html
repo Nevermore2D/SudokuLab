@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.3 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.5 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -603,11 +603,52 @@ body.killer-colored .hexCell.hexInCage:not(.related):not(.same):not(.selected):n
 body.light.killer-colored .hexCell.hexInCage:not(.related):not(.same):not(.selected):not(.bad):not(.answerWrong):not(.hintFocus):not(.hintSupport) .hexShape{
  fill:color-mix(in srgb,var(--cage-color) 10%,var(--surface));
 }
+
+/* v6.5.5: compact settings, sepia theme, readable hint fact grid. */
+html:has(body.sepia){background:#ede1c5}
+body.sepia{color-scheme:light;--bg:#ede1c5;--surface:#f9f0da;--surface2:#f0e2c6;--stroke:#cfb998;--stroke2:#806f56;--fg:#34291e;--muted:#735f49;--accent:#94622f;--accentBg:#ead3aa;--chosen:#d8b77c;--related:#ebd9b7;--same:#e2c89d;--wrong:#b33d39;--wrongBg:#f1cbc0;--success:#397859;--gold:#8b5525;--purple:#74549b;--given:#30271e;--diagA:#7c7893;--diagB:#aa6932}
+body.sepia[data-accent="blue"]{--accent:#276c92;--accentBg:#d7e8e7;--chosen:#add0d6;--same:#c8dee0}
+body.sepia[data-accent="violet"]{--accent:#704899;--accentBg:#e2d5ee;--chosen:#ceb6df;--same:#dcc9e8}
+body.sepia[data-accent="mint"]{--accent:#367969;--accentBg:#d5ead9;--chosen:#b2d8be;--same:#cbe3cb}
+body.sepia[data-accent="amber"]{--accent:#94622f;--accentBg:#ead3aa;--chosen:#d8b77c;--same:#e2c89d}
+.settingsGroup{margin:6px 0!important;padding:0!important;border:1px solid var(--stroke)!important;border-radius:12px;background:var(--surface2);overflow:visible}
+.settingsGroup>summary{list-style:none;padding:13px 12px!important;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:13px;min-height:45px!important;color:var(--fg)}
+.settingsGroup>summary::-webkit-details-marker{display:none}
+.settingsGroup>summary:after{content:'⌄';font-size:17px;color:var(--muted);transition:transform .15s}
+.settingsGroup[open]>summary:after{transform:rotate(180deg)}
+.settingsGroup>summary span{font-weight:850}.settingsGroup>summary small{margin-left:auto;font-size:10px;font-weight:500;color:var(--muted)}
+.settingsGroupBody{padding:1px 12px 12px;border-top:1px solid var(--stroke)}
+.settingsGroupBody>.setting:last-child,.settingsGroupBody>.settingSelect:last-child{border-bottom:0}
+.themeChoices{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.themeChoices button{min-width:0;min-height:40px;padding:5px 3px;font-size:11px;font-weight:780;white-space:normal;line-height:1.2}
+.themeChoices button[aria-pressed=true]{border:2px solid var(--accent);background:var(--accentBg)}
+.themeSetting{flex-direction:column;align-items:stretch}
+.hintFacts{display:grid!important;grid-template-columns:repeat(var(--hint-cols,2),minmax(0,1fr));grid-auto-rows:minmax(0,auto);align-content:start;max-height:min(160px,24dvh)!important;overflow-y:auto!important;overflow-x:hidden!important;min-height:0;flex:0 1 auto;padding:2px;gap:5px}
+.hintFacts .hintFact{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;min-width:0!important;max-width:none!important;width:100%!important;height:auto!important;min-height:42px;padding:6px!important;overflow:hidden!important}
+.hintFacts .hintFact b{display:block;max-width:100%;font-size:11px;white-space:normal;overflow-wrap:anywhere}
+.hintFacts .hintFact span{display:block!important;max-width:100%;font-size:10px;line-height:1.25;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;overflow-wrap:anywhere;word-break:normal}
+body.hint-mode .hintPanel:not([hidden]):has(.hintFacts:not([hidden])){height:clamp(207px,39dvh,310px)!important}
+body.hint-mode .hintPanel:has(.hintFacts:not([hidden])) p{max-height:47px!important;flex:0 0 auto;overflow-y:auto}
+body.hint-mode .hintFacts{max-height:min(160px,24dvh)!important;flex:1 1 auto}
+/* Custom puzzle helper. */
+.customAssistant{background:var(--surface2);border:1px solid var(--stroke);border-radius:12px;padding:9px;margin:9px 0}
+.customAssistant h3{margin:0 0 5px;font-size:13px;color:var(--fg)}
+.customAssistant p{font-size:11px;line-height:1.45;color:var(--muted);margin:4px 0}
+.customAssistant .customMetrics{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--fg)}
+.customAssistant .customMetrics b{color:var(--accent)}
+.customAssistantTools{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.customAssistantTools button{min-width:0;min-height:39px;font-size:11px;font-weight:750;padding:6px;line-height:1.2}
+.customAssistantTools button:first-child{background:var(--accentBg);border-color:var(--accent)}
+.customAssistantTools #customAddClue{grid-column:1/-1}
+.customAssistantTools button[hidden]{display:none}
+.customCell.invalid{background:var(--wrongBg)!important;outline:2px solid var(--wrong)!important;outline-offset:-2px}
+.customHexCell.invalid polygon{fill:var(--wrongBg)!important;stroke:var(--wrong)!important;stroke-width:.12}
+@media (max-width:365px){.settingsGroup>summary small{font-size:9px}.themeChoices button{font-size:10px}}
 </style>
 </head>
 <body>
 <main>
- <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div><button id="themeBtn" class="themeBtn" type="button">☀ Светлая</button></header>
+ <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div></header>
  <section class="setup" aria-label="Генератор"><button class="modeBtn" id="modeBtn" type="button" aria-expanded="false" aria-controls="gallery"><span class="modeIcon" id="modeIcon">▦</span><span class="modeText"><span class="overLabel">Вид судоку</span><span id="modeName">Классика</span></span><span class="chevron">⌄</span></button><button id="difficultyBtn" class="difficultyBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="difficultyGallery"><span class="diffDot">●</span><span class="diffText"><small>Сложность</small><strong id="difficultyName">Средняя</strong></span><span class="chevron">⌄</span></button><button id="newBtn" class="newBtn" type="button">↻ Новая</button></section>
  <section id="newGameGallery" class="newGameGallery" hidden role="dialog" aria-label="Действия с игрой"><div class="galleryTitle"><strong>Новая игра</strong><button class="panelX" id="newGameClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбери действие. Текущая игра сохранена, пока ты не подтвердил замену.</p><div class="gameChoiceGrid"><button type="button" class="gameChoiceCard primary" id="createPuzzle"><span class="choiceIcon">✧</span><span><strong>Создать новую</strong><small>Текущий вид и выбранная сложность. Заменит текущую задачу этого вида.</small></span><b>›</b></button><button type="button" class="gameChoiceCard" id="restartPuzzle"><span class="choiceIcon">↺</span><span><strong>Начать заново</strong><small>Вернуть исходное поле, очистить цифры и заметки.</small></span><b>›</b></button></div><div class="seedTools">
   <div class="seedHeading"><strong>Обмен seed-кодами</strong><small>SL1–SL5 · Seed задаёт ту же головоломку, но не переносит заполнение и заметки.</small></div>
@@ -634,23 +675,25 @@ body.light.killer-colored .hexCell.hexInCage:not(.related):not(.same):not(.selec
  <section class="hintPanel" id="hintPanel" hidden role="status" aria-live="polite"><div class="hintHead"><div class="hintTag" id="hintType">Логическая подсказка</div><span class="hintCounter" id="hintCounter">Шаг 1 из 3</span><button class="panelX" id="hintClose" type="button" aria-label="Закрыть подсказку">✕</button></div><strong id="hintTitle"></strong><div class="hintLegend"><span><b class="hintLegendFocus"></b> Цель</span><span><b class="hintLegendSupport"></b> Основание</span><span class="hintFlightLabel" id="hintFlightLabel">Выделенные клетки</span></div><p id="hintDescription"></p><div id="hintFacts" class="hintFacts" hidden aria-label="Причины исключения"></div><div class="hintNav"><button id="hintPrev" type="button" hidden>← Назад</button><button id="hintNext" type="button" class="hintNext">Дальше →</button><button id="hintApply" type="button" class="applyHint" hidden>✓ Применить ход</button></div></section>
  <section id="beaconPanel" class="beaconPanel" aria-label="Маяки сохранения"><div class="beaconTop"><strong>⚑ Маяки</strong><button id="beaconClose" class="panelX" type="button" aria-label="Закрыть маяки">✕</button></div><button id="beaconCreate" class="gameChoiceCard createBeacon" type="button"><span class="choiceIcon">＋</span><span><strong>Сохранить текущий ход</strong><small>Поставить новый маяк для возврата к этой позиции</small></span><b>›</b></button><p class="beaconNote">До 3 маяков на задачу. Каждый запоминает цифры, заметки и логические исключения. Можно пробовать гипотезы и вернуться к прежнему состоянию; таймер продолжит идти.</p><div id="beaconList" class="beaconList"></div></section>
  <section id="optionsPanel" class="optionsPanel" aria-label="Дополнительные настройки"><div class="optionsTitle"><strong>Настройки и сохранения</strong><button id="optionsClose" class="panelX" type="button">✕</button></div>
- <div class="settingSection"><div class="settingSectionTitle">Помощь при решении</div>
- <label class="setting"><span><strong>Проверять по решению</strong><small>Показывать неверно введённые цифры сразу. Пустые клетки не раскрываются.</small></span><input id="checkSolution" type="checkbox" role="switch"><i></i></label>
+ <details class="settingsGroup" open><summary><span>🧩 Решение и проверки</span><small>5 параметров</small></summary><div class="settingsGroupBody"> <label class="setting"><span><strong>Проверять по решению</strong><small>Показывать неверно введённые цифры сразу. Пустые клетки не раскрываются.</small></span><input id="checkSolution" type="checkbox" role="switch"><i></i></label>
  <label class="setting"><span><strong>Подсветка конфликтов</strong><small>Повторы и нарушение правил варианта.</small></span><input id="showConflicts" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Одинаковые цифры</strong><small>Выделять совпадения в клетках и карандашных заметках. Долгое нажатие цифры включает её подсветку.</small></span><input id="highlightSame" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Связанные клетки</strong><small>Подсвечивать строку, столбец, блок и особые области.</small></span><input id="highlightRelated" type="checkbox" role="switch" checked><i></i></label>
- <label class="setting"><span><strong>Автоудаление заметок</strong><small>Убирать кандидатов после установки числа.</small></span><input id="autoClean" type="checkbox" role="switch" checked><i></i></label></div>
- <div class="settingSection"><div class="settingSectionTitle">Внешний вид</div>
+ <label class="setting"><span><strong>Автоудаление заметок</strong><small>Убирать кандидатов после установки числа.</small></span><input id="autoClean" type="checkbox" role="switch" checked><i></i></label></div></details>
+ <details class="settingsGroup"><summary><span>🎨 Тема и оформление</span><small>Тёмная · светлая · сепия</small></summary><div class="settingsGroupBody">
+ <div class="settingSelect themeSetting"><span><strong>Тема приложения</strong><small>Меняет фон, поверхность и контраст интерфейса.</small></span><div class="themeChoices" id="themeChoices" role="group" aria-label="Тема приложения"><button type="button" data-theme="dark">🌙 Тёмная</button><button type="button" data-theme="light">☀ Светлая</button><button type="button" data-theme="sepia">📜 Сепия</button></div></div>
+
  <label class="setting"><span><strong>Разноцветные киллер-области</strong><small>Соседние области получают разные оттенки. Если выключено, двойной пунктир окрашен в цвет темы. Работает и в септодоку.</small></span><input id="killerColored" type="checkbox" role="switch"><i></i></label>
  <div class="settingSelect customColorSetting"><span><strong>Цветовой акцент</strong><small>Цвет выделения клеток, кнопок и игровых элементов.</small></span><div id="accentPalette" class="accentPalette" role="group" aria-label="Цветовой акцент"><button type="button" data-accent="blue" aria-label="Голубой" title="Голубой"></button><button type="button" data-accent="violet" aria-label="Сиреневый" title="Сиреневый"></button><button type="button" data-accent="mint" aria-label="Мятный" title="Мятный"></button><button type="button" data-accent="amber" aria-label="Янтарный" title="Янтарный"></button></div></div>
  <div class="settingSelect"><span><strong>Размер карандашных заметок</strong><small>Меньше цифр или крупнее для чтения.</small></span><div id="noteSizeMode" class="coordChoices" role="group" aria-label="Размер заметок"><button type="button" data-note-size="small">Мелкие</button><button type="button" data-note-size="normal">Обычные</button><button type="button" data-note-size="large">Крупные</button></div></div>
  <div class="settingSelect"><span><strong>Яркость подсветки</strong><small>Выделение связанных клеток и элементов подсказки.</small></span><div id="highlightStrength" class="coordChoices" role="group" aria-label="Яркость подсветки"><button type="button" data-strength="soft">Мягкая</button><button type="button" data-strength="normal">Обычная</button><button type="button" data-strength="strong">Яркая</button></div></div>
- <label class="setting"><span><strong>Плавная камера подсказок</strong><small>Приближать область и перелетать между клетками по шагам.</small></span><input id="animateHints" type="checkbox" role="switch" checked><i></i></label>
+</div></details>
+ <details class="settingsGroup"><summary><span>⚙️ Экран и счётчики</span><small>6 параметров</small></summary><div class="settingsGroupBody"> <label class="setting"><span><strong>Плавная камера подсказок</strong><small>Приближать область и перелетать между клетками по шагам.</small></span><input id="animateHints" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Показывать таймер</strong><small>Скрыть время на основном экране, не прекращая отсчёт.</small></span><input id="showTimer" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Оставшиеся цифры</strong><small>Показывает, сколько цифр осталось для заполнения. В септодоку количество каждой цифры определяется конкретным решением.</small></span><input id="showRemaining" type="checkbox" role="switch"><i></i></label>
  <label class="setting"><span><strong>Счётчик подсказок</strong><small>Число открытых подсказок за текущую игру.</small></span><input id="showHintsCount" type="checkbox" role="switch" checked><i></i></label><label class="setting"><span><strong>Счётчик ошибок</strong><small>С проверкой по решению — неверные цифры; без неё — только новые видимые конфликты правил. При отключённой подсветке конфликтов ошибки скрытно не учитываются.</small></span><input id="showErrorsCount" type="checkbox" role="switch"><i></i></label>
- <div class="settingSelect"><span><strong>Координаты клеток</strong><small>Показывать буквы и цифры на поле: ярко, менее заметно или отключить.</small></span><span id="coordMode" class="coordChoices" role="group" aria-label="Видимость координат"><button type="button" data-coord="full">Видимые</button><button type="button" data-coord="soft">Мягкие</button><button type="button" data-coord="off">Выкл</button></span></div></div>
- <div class="settingSection"><div class="settingSectionTitle">Результаты</div><button id="openStats" type="button" class="gameChoiceCard statsEntry"><span class="choiceIcon">▥</span><span><strong>Статистика и рекорды</strong><small>Победы, время и история по режимам и сложности</small></span><b>›</b></button></div>
+ <div class="settingSelect"><span><strong>Координаты клеток</strong><small>Показывать буквы и цифры на поле: ярко, менее заметно или отключить.</small></span><span id="coordMode" class="coordChoices" role="group" aria-label="Видимость координат"><button type="button" data-coord="full">Видимые</button><button type="button" data-coord="soft">Мягкие</button><button type="button" data-coord="off">Выкл</button></span></div></div></details>
+ <details class="settingsGroup"><summary><span>▥ Статистика и результаты</span></summary><div class="settingsGroupBody"><button id="openStats" type="button" class="gameChoiceCard statsEntry"><span class="choiceIcon">▥</span><span><strong>Статистика и рекорды</strong><small>Победы, время и история по режимам и сложности</small></span><b>›</b></button></div></details>
  <div class="settingFooter"><button class="smallBtn" id="resetBtn" type="button">↺ Начать текущую задачу заново</button></div>
  <div id="message" class="message" role="status" aria-live="polite">Прогресс сохраняется автоматически.</div>
  <details><summary>Управление и сохранения</summary><p><strong>Управление:</strong> выберите клетку и нажмите цифру. Режим ✎ включает заметки. Красным подсвечиваются нарушения правил. Переключатель «Проверять по решению» в настройках выделяет неправильные цифры при вводе, не показывая ответы. Кнопка «Разобрать следующий ход» объясняет логические ходы прямо на поле. Вычёркивание предлагается только тогда, когда соответствующая цифра уже есть в твоих заметках. Кнопками «Дальше» и «Назад» можно идти по рассуждению. Если доступные приёмы не дают хода, прямой ответ можно раскрыть отдельно. Цифра не ставится автоматически. Можно отменять ходы и включить удаление кандидатов из связанных клеток.</p><p><strong>Сохранение:</strong> отдельный прогресс для каждого вида, без сети. Можно поставить до трёх маяков, сделать несколько пробных ходов и вернуть поле к выбранному маяку (заметки и исключения также восстановятся). Маяки сохраняются вместе с игрой и входят в экспорт. Если браузер не разрешает локальное хранилище для HTML-файлов, используйте экспорт.</p><div class="supportActions"><button id="exportBtn" type="button">↓ Экспорт прогресса</button><button id="importBtn" type="button">↑ Импорт прогресса</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></details>
@@ -689,7 +732,8 @@ body.light.killer-colored .hexCell.hexInCage:not(.related):not(.same):not(.selec
   <div class="customTools"><button id="customFromCurrent" type="button">Из текущей игры</button><button id="customClear" type="button">Очистить поле</button><button id="customParityToggle" type="button" hidden aria-pressed="false">○ / □ Метки: выкл</button></div>
   <div id="customGrid" class="customGrid" role="grid" aria-label="Заданные цифры"></div>
   <div id="customKeypad" class="customKeypad"></div>
-  <p id="customStatus" class="customStatus" role="status">Выбери клетку, затем цифру. Задачи с несколькими решениями не сохраняются.</p>
+  <section class="customAssistant" aria-label="Проверка пользовательской головоломки"><h3>Помощник конструктора</h3><div class="customMetrics"><span>Задано: <b id="customGivenMetric">0</b></span><span>Конфликтов: <b id="customConflictMetric">0</b></span><span id="customSolutionMetric">Решений: —</span></div><div class="customAssistantTools"><button type="button" id="customAutoBase">✧ Создать основу</button><button type="button" id="customDiagnose">⌕ Проверить задачу</button><button type="button" id="customAddClue" hidden>＋ Добавить исходную цифру</button></div><p id="customGuidance">Можно автоматически создать корректную основу выбранного вида и затем изменить её.</p></section>
+  <p id="customStatus" class="customStatus" role="status">Нажми «Создать основу», чтобы получить корректную заготовку, или вводи условия вручную.</p>
   <button type="button" id="customSave" class="customSave">✓ Проверить и сохранить</button>
   <div class="customLibraryTools"><button id="customImportBtn" type="button">↑ Импорт своей задачи</button><input id="customImportFile" type="file" accept=".json,application/json" hidden></div>
   <div class="statsSectionTitle">Мои головоломки <span id="customLibraryCount"></span></div>
@@ -966,7 +1010,7 @@ function solveCount(grid,spec,maximum=2,budget=40000){
   }
   return mask & all;
  }
- let count=0,nodes=0,limited=false,first=null;
+ let count=0,nodes=0,limited=false,first=null,alternative=null;
  function dfs(){
   if(count>=maximum||limited)return;
   if(++nodes>budget){limited=true;return;}
@@ -975,7 +1019,7 @@ function solveCount(grid,spec,maximum=2,budget=40000){
    const mask=candidates(i);if(!mask)return;
    const pop=popcount(mask);if(pop<bestNum){best=i;bestMask=mask;bestNum=pop;if(pop===1)break;}
   }
-  if(best<0){count++;if(!first)first=board.slice();return;}
+  if(best<0){count++;if(!first)first=board.slice();else if(!alternative)alternative=board.slice();return;}
   for(let mask=bestMask;mask;mask&=mask-1){
    const bit=mask&-mask,d=32-Math.clz32(bit);board[best]=d;
    for(let gi of groupIds[best])used[gi]|=bit;
@@ -987,7 +1031,7 @@ function solveCount(grid,spec,maximum=2,budget=40000){
    if(count>=maximum||limited)break;
   }
  }
- dfs();return {count,limited,nodes,solution:first};
+ dfs();return {count,limited,nodes,solution:first,alternative};
 }
 function popcount(x){x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);return (((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24;}
 function generateSolution(id){
@@ -1478,7 +1522,7 @@ let sessions={}, history={},stats={starts:[],wins:[]},customLibrary=[],hintFactF
 const PREF_DEFAULTS={checkSolution:false,showConflicts:true,highlightSame:true,highlightRelated:true,animateHints:true,showTimer:true,showRemaining:false,showHintsCount:true,showErrorsCount:false,killerColored:false};
 const COORD_MODES=['full','soft','off'];
 const ACCENTS=['blue','violet','mint','amber'], NOTE_SIZES=['small','normal','large'], HIGHLIGHT_STRENGTHS=['soft','normal','strong'];
-let prefs={...PREF_DEFAULTS,coordMode:'soft',accent:'blue',noteSize:'normal',highlightStrength:'normal'};
+let prefs={...PREF_DEFAULTS,coordMode:'soft',accent:'blue',noteSize:'normal',highlightStrength:'normal',theme:'dark'};
 function session(){return sessions[currentMode]}
 function spec(){const s=session();return s ? E.makeSpec(s.mode,s.cages,s.parities||[],s.comboRules,s.comboGeometry||'classic') : null}
 function save(){try{localStorage.setItem(STORAGE,JSON.stringify({sessions,currentMode,currentDifficulty,autoClean,light,prefs,stats,customLibrary}));return true;}catch(err){return false;}}
@@ -1511,12 +1555,12 @@ function load(){try{const data=JSON.parse(localStorage.getItem(STORAGE));if(!dat
   if(id==='combo'){try{E.comboValidated(s.comboRules,s.comboGeometry||'classic');}catch(err){continue;}}
   sessions[id]={...s,elapsed:Number(s.elapsed)||0,bans:Array.isArray(s.bans)&&s.bans.length===s.puzzle.length?s.bans:Array(s.puzzle.length).fill(0),parities:Array.isArray(s.parities)&&s.parities.length===s.puzzle.length?s.parities:[],beacons:validBeacons(s),hintsUsed:Number(s.hintsUsed)||0,mistakes:Number(s.mistakes)||0,won:s.entries.every((v,i)=>v&&v===s.solution[i])};
  }
- if(data.prefs&&typeof data.prefs==='object'){for(const [k,v] of Object.entries(PREF_DEFAULTS))if(typeof data.prefs[k]==='boolean')prefs[k]=data.prefs[k];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];}
+ if(data.prefs&&typeof data.prefs==='object'){for(const [k,v] of Object.entries(PREF_DEFAULTS))if(typeof data.prefs[k]==='boolean')prefs[k]=data.prefs[k];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;if(['dark','light','sepia'].includes(data.prefs.theme))prefs.theme=data.prefs.theme;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];if(['dark','light','sepia'].includes(data.prefs.theme))prefs.theme=data.prefs.theme;}
  stats=cleanStats(data.stats);
  customLibrary=normalizeCustomLibrary(data.customLibrary);
  if(E.MODES.some(m=>m.id===data.currentMode))currentMode=data.currentMode;
  if(DIFF_NAMES[data.currentDifficulty])currentDifficulty=data.currentDifficulty;
- autoClean=data.autoClean!==false;light=!!data.light;
+ autoClean=data.autoClean!==false;light=!!data.light;if(!data.prefs?.theme)prefs.theme=light?'light':'dark';
  }catch(err){console.warn('Сохранение не прочитано:',err);}}
 // Beacon data belongs to the exact puzzle. Old v3 games simply start with none.
 function puzzleStamp(s){return [s.mode,s.created||'',s.puzzle.join(',')].join('|');}
@@ -1563,7 +1607,12 @@ function storeAction(){if(!history[currentMode])history[currentMode]={undo:[],re
 function fromSnap(state){const s=session();s.entries=state.entries.slice();s.notes=state.notes.slice();s.bans=state.bans?state.bans.slice():Array(s.entries.length).fill(0);s.won=false;closeVictory();clearCheck();save();renderBoard();renderBottom();finishIfSolved();}
 function clearCheck(){checked=false;wrongCells.clear();feedback='';feedbackType='';hintStep=null;hintFactFocus=-1;hintCycleSeen.clear();document.body.classList.remove('hint-mode');resetHintCamera();}
 function toast(msg,type=''){feedback=msg;feedbackType=type;const msgEl=$('message');msgEl.textContent=msg;msgEl.className='message '+(type||'');}
-function updateTheme(){document.body.classList.toggle('light',light);$('themeBtn').textContent=light?'☾ Тёмная':'☀ Светлая';document.querySelector('meta[name=theme-color]').setAttribute('content',light?'#f4f7fc':'#0e1420');}
+function updateTheme(){
+ const theme=['dark','light','sepia'].includes(prefs.theme)?prefs.theme:(light?'light':'dark');
+ light=theme==='light';document.body.classList.toggle('light',theme==='light');document.body.classList.toggle('sepia',theme==='sepia');
+ document.querySelector('meta[name=theme-color]').setAttribute('content',theme==='light'?'#f4f7fc':theme==='sepia'?'#ede1c5':'#0e1420');
+ const group=$('themeChoices');if(group)group.querySelectorAll('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));
+}
 function timeText(seconds){const h=Math.floor(seconds/3600),m=Math.floor(seconds/60)%60,s=seconds%60;return (h?String(h).padStart(2,'0')+':':'')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
 function renderGallery(){
  const grid=$('modeGrid');grid.innerHTML='';
@@ -1813,6 +1862,7 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
 }
 
 function applyPreferences(){
+ updateTheme();
  for(const k of Object.keys(PREF_DEFAULTS)){const el=$(k);if(el)el.checked=prefs[k];}
  $('autoClean').checked=autoClean;
  $('coordMode').querySelectorAll('[data-coord]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coord===prefs.coordMode)));
@@ -2128,6 +2178,7 @@ function normalizeCustomLibrary(raw){
 let customMode='classic',customBoard=[],customMarks=[],customCages=[],customComboRules=['diagonal','parity'],customSelected=0,customParityEdit=false,customCageEdit=false,customCageSelection=new Set(),customEditId=null;
 let comboSelected=['diagonal','parity'],comboGeometry='classic',customComboGeometry='classic';
 let customPickerSelect=null;
+let customInvalid=new Set(),customSuggestSolution=null,customAlternativeSolution=null,customCheckDirty=true,customAssisting=false;
 function renderCustomPickerLabels(){
  for(const id of ['customMode','customGeometry','customComboRuleA','customComboRuleB']){
   const sel=$(id),btn=document.querySelector('[data-custom-pick="'+id+'"]');
@@ -2157,6 +2208,72 @@ function syncCustomComboControls(){
 }
 function customSpec(){return E.makeSpec(customMode,customCages,customMarks,customComboRules,customComboGeometry);}
 function editorStatus(text='',kind=''){$('customStatus').textContent=text;$('customStatus').className='customStatus '+kind;}
+function customCheckState(){
+ const sp=customSpec();customInvalid=E.checkConflicts(customBoard,sp);
+ $('customGivenMetric').textContent=String(customBoard.filter(Boolean).length)+'/'+sp.size;
+ $('customConflictMetric').textContent=String(customInvalid.size);
+ if(customCheckDirty){$('customSolutionMetric').textContent='Решений: —';customSuggestSolution=null;customAlternativeSolution=null;}
+ return customInvalid;
+}
+function customInvalidate(){customCheckDirty=true;customSuggestSolution=null;customAlternativeSolution=null;customCheckState();}
+async function customDiagnostics(){
+ if(customAssisting)return;
+ const sp=customSpec();const n=sp.n;
+ const killer=hasRule(sp,'killer');
+ if(killer&&!validateCages(customCages,n,sp.id==='septoku'?sp.coords:null)){
+  $('customSolutionMetric').textContent='Решений: не проверено';
+  editorStatus('Сначала разметь все киллер-области. Клетки не должны пересекаться.','error');
+  $('customGuidance').textContent='Для киллера проще нажать «Создать основу», чтобы получить готовую связную разметку и суммы.';
+  return;
+ }
+ const invalid=customCheckState();renderCustomEditor();
+ if(invalid.size){editorStatus('Конфликт в '+[...invalid].slice(0,4).map(i=>cellName(sp,i)).join(', ')+'. Исправь выделенные красным клетки.','error');return;}
+ if(customMode==='combo'&&customComboRules.includes('parity')&&!customMarks.some(Boolean)){
+  editorStatus('Добавь хотя бы одну метку ○/□, чтобы правило чётности участвовало в задаче.','error');return;
+ }
+ customAssisting=true;$('customDiagnose').disabled=true;
+ $('customGuidance').textContent='Проверяем единственность решения…';
+ await new Promise(r=>setTimeout(r,30));
+ try{
+  const res=E.solveCount(customBoard.slice(),sp,2,350000);
+  customCheckDirty=false;customSuggestSolution=null;customAlternativeSolution=null;
+  if(res.limited){$('customSolutionMetric').textContent='Решений: неизвестно';editorStatus('Проверка достигла предела. Добавь несколько исходных цифр или используй готовую основу.','error');$('customGuidance').textContent='Это не означает, что решений нет: решатель остановился по лимиту.';}
+  else if(res.count===0){$('customSolutionMetric').textContent='Решений: 0';editorStatus('Условия противоречат друг другу: решений нет.','error');$('customGuidance').textContent='Проверь суммы, метки чётности и последние введённые цифры. При необходимости создай основу автоматически.';}
+  else if(res.count===1){$('customSolutionMetric').textContent='Решений: 1';editorStatus('Условия корректны: найдено единственное решение. Можно сохранить.','good');$('customGuidance').textContent='Головоломка готова: нажми «Проверить и сохранить».';}
+  else{$('customSolutionMetric').textContent='Решений: 2+';customSuggestSolution=res.solution;customAlternativeSolution=res.alternative;editorStatus('У задачи несколько решений. Можно добавить одну исходную цифру из найденного заполнения.','error');$('customGuidance').textContent='Нажми «Добавить исходную цифру», затем проверь снова. Предложенное число — один допустимый вариант, а не обязательный вывод.';}
+  $('customAddClue').hidden=!customSuggestSolution;
+ }catch(err){editorStatus('Не удалось проверить: '+err.message,'error');}
+ finally{customAssisting=false;$('customDiagnose').disabled=false;}
+}
+function customAddGiven(){
+ if(!customSuggestSolution)return;
+ const sp=customSpec(),masks=E.candidateMasks(customBoard,sp),choices=customBoard.map((v,i)=>!v?{i,n:Number(masks[i]).toString(2).replace(/0/g,'').length}:null).filter(Boolean).sort((a,b)=>{const aDiff=customAlternativeSolution&&customAlternativeSolution[a.i]!==customSuggestSolution[a.i]?1:0;const bDiff=customAlternativeSolution&&customAlternativeSolution[b.i]!==customSuggestSolution[b.i]?1:0;return bDiff-aDiff||a.n-b.n;});
+ if(!choices.length)return;const cell=choices[0].i;
+ customBoard[cell]=customSuggestSolution[cell];customInvalidate();renderCustomEditor();
+ editorStatus('Добавлена '+cellName(sp,cell)+' = '+customBoard[cell]+'. Проверь число решений повторно.','good');
+ $('customGuidance').textContent='Выбрана клетка, в которой найденные решения различались. Добавленная цифра исключает альтернативное заполнение; возможно, потребуется ещё один шаг.';
+}
+async function customAutoBase(){
+ if(customAssisting)return;
+ if(customBoard.some(Boolean)||customCages.length||customMarks.some(Boolean)){const yes=await window.SudokuConfirm({heading:'Заменить черновик готовой основой?',message:'Текущие цифры, области и метки редактора будут заменены. Сохранённые в библиотеке задачи не изменятся.',action:'Создать основу',danger:true,icon:'✧'});if(!yes)return;}
+ customAssisting=true;
+ $('customAutoBase').disabled=true;$('customDiagnose').disabled=true;
+ editorStatus('Генерирую корректную основу с единственным решением…');
+ await new Promise(r=>setTimeout(r,40));
+ try{
+  const rules=customMode==='combo'?E.comboValidated(customComboRules,customComboGeometry):null;
+  const game=await E.generatePuzzle(customMode,'medium',()=>{},null,rules,customComboGeometry);
+  customBoard=game.puzzle.slice();customMarks=Array.isArray(game.parities)?game.parities.slice():Array(game.puzzle.length).fill(0);
+  customCages=Array.isArray(game.cages)?game.cages.map(c=>({sum:c.sum,cells:c.cells.slice()})):[];
+  customEditId=null;customCageSelection.clear();customCageEdit=false;customParityEdit=false;
+  $('customCageToggle').setAttribute('aria-pressed','false');
+  $('customCageToggle').textContent='▧ Выбрать клетки области';
+  customInvalidate();customCheckDirty=false;$('customSolutionMetric').textContent='Решений: 1';renderCustomEditor();
+  editorStatus('Готовая основа создана: '+customBoard.filter(Boolean).length+' исходных цифр. Можно менять числа и условия, затем проверить.','good');
+  $('customGuidance').textContent='Это проверенная заготовка. Изменения в ней могут нарушить уникальность — после редактирования нажми «Проверить задачу».';
+ }catch(err){editorStatus('Не удалось создать основу: '+err.message,'error');}
+ finally{customAssisting=false;$('customAutoBase').disabled=false;$('customDiagnose').disabled=false;}
+}
 function renderComboRules(){
  $('comboGeometryGrid').innerHTML=E.COMBO_GEOMETRIES.map(g=>`<button type="button" data-combo-geometry="${g.id}" aria-pressed="${comboGeometry===g.id}"><span>${g.symbol}</span>${g.short}</button>`).join('');
  const allowed=E.comboAvailableRules(comboGeometry);
@@ -2182,14 +2299,16 @@ function customCageCoverage(){
 }
 function setCustomMode(mode,preserveName=false){
  customMode=mode;const sp=E.makeSpec(mode,[],null,customComboRules,customComboGeometry);
- customBoard=Array(sp.size).fill(0);customMarks=Array(sp.size).fill(0);customCages=[];customSelected=0;customParityEdit=false;customCageEdit=false;customCageSelection.clear();customEditId=null;
+ customBoard=Array(sp.size).fill(0);customMarks=Array(sp.size).fill(0);customCages=[];customSelected=0;customParityEdit=false;customCageEdit=false;customCageSelection.clear();customEditId=null;customInvalidate();
  if(!preserveName)$('customName').value='';
- $('customMode').value=mode;$('customParityToggle').hidden=!(mode==='parity'||mode==='combo'&&customComboRules.includes('parity'));$('customParityToggle').setAttribute('aria-pressed','false');$('customParityToggle').textContent='○ / □ Метки: выкл';
+ $('customMode').value=mode;$('customGuidance').textContent='Начни с «Создать основу» либо введи собственные условия и нажми «Проверить задачу».';$('customParityToggle').hidden=!(mode==='parity'||mode==='combo'&&customComboRules.includes('parity'));$('customParityToggle').setAttribute('aria-pressed','false');$('customParityToggle').textContent='○ / □ Метки: выкл';
  $('customComboTools').hidden=mode!=='combo';$('customCageTools').hidden=!(mode==='killer'||mode==='combo'&&customComboRules.includes('killer'));$('customCageToggle').setAttribute('aria-pressed','false');
  $('customCageToggle').textContent='▧ Выбрать клетки области';syncCustomComboControls();
  customCageCoverage();renderCustomEditor();
 }
 function renderCustomEditor(){
+ customCheckState();
+ $('customAddClue').hidden=!customSuggestSolution;
  renderCustomPickerLabels();
  const sp=customSpec(),n=sp.n,grid=$('customGrid');
  $('customParityToggle').hidden=!(customMode==='parity'||customMode==='combo'&&customComboRules.includes('parity'));
@@ -2198,7 +2317,7 @@ function renderCustomEditor(){
   const rt=Math.sqrt(3),pts=Array.from({length:6},(_,k)=>{const a=(-90+60*k)*Math.PI/180;return `${Math.cos(a).toFixed(3)},${Math.sin(a).toFixed(3)}`;}).join(' ');
   grid.innerHTML=`<svg class="customHexSvg" viewBox="-6.19 -5.63 12.38 11.26" aria-label="Редактор септодоку">${sp.coords.map(([q,r],i)=>{
    const c=customCages.find(c=>c.cells.includes(i)),first=c&&c.cells[0]===i;
-   return `<g class="customHexCell ${customSelected===i?'active':''} ${customCageSelection.has(i)?'cagePaint':''}" data-custom-cell="${i}" transform="translate(${(rt*(q+r/2)).toFixed(3)},${(1.5*r).toFixed(3)})"><polygon points="${pts}"/><text x="0" y=".23" text-anchor="middle">${customBoard[i]||''}</text><text x="0" y="-.65" text-anchor="middle" class="hexSmall">H${i+1}</text>${customMarks[i]?`<text class="customHexParity" x="-.48" y=".56">${customMarks[i]===1?'○':'□'}</text>`:''}${first?`<text class="customHexCage" x=".4" y="-.45">${c.sum}</text>`:''}</g>`;
+   return `<g class="customHexCell ${customSelected===i?'active':''} ${customInvalid.has(i)?'invalid':''} ${customCageSelection.has(i)?'cagePaint':''}" data-custom-cell="${i}" transform="translate(${(rt*(q+r/2)).toFixed(3)},${(1.5*r).toFixed(3)})"><polygon points="${pts}"/><text x="0" y=".23" text-anchor="middle">${customBoard[i]||''}</text><text x="0" y="-.65" text-anchor="middle" class="hexSmall">H${i+1}</text>${customMarks[i]?`<text class="customHexParity" x="-.48" y=".56">${customMarks[i]===1?'○':'□'}</text>`:''}${first?`<text class="customHexCage" x=".4" y="-.45">${c.sum}</text>`:''}</g>`;
   }).join('')}</svg>`;
  }else{
   grid.classList.remove('hexEditor');grid.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;grid.style.gridTemplateRows=`repeat(${n},minmax(0,1fr))`;
@@ -2206,7 +2325,7 @@ function renderCustomEditor(){
   grid.innerHTML=customBoard.map((v,i)=>{
    const r=Math.floor(i/n),c=i%n,boxR=(c+1)%sp.mode.bc===0&&c!==n-1?'boxR':'',boxB=(r+1)%sp.mode.br===0&&r!==n-1?'boxB':'',active=i===customSelected?'active':'',mark=customMarks[i]===1?'○':customMarks[i]===2?'□':'';
    const ci=cageId[i],label=ci>=0&&customCages[ci].cells[0]===i?`<span class="customSum">${customCages[ci].sum}</span>`:'';
-   return `<button type="button" class="customCell ${boxR} ${boxB} ${active} ${ci>=0?'caged':''} ${customCageSelection.has(i)?'cagePaint':''}" data-custom-cell="${i}" aria-label="${String.fromCharCode(65+c)}${r+1}: ${v||'пусто'}"><span class="customParity">${mark}</span>${v||''}${label}</button>`;
+   return `<button type="button" class="customCell ${boxR} ${boxB} ${active} ${ci>=0?'caged':''} ${customInvalid.has(i)?'invalid':''} ${customCageSelection.has(i)?'cagePaint':''}" data-custom-cell="${i}" aria-label="${String.fromCharCode(65+c)}${r+1}: ${v||'пусто'}"><span class="customParity">${mark}</span>${v||''}${label}</button>`;
   }).join('');
  }
  $('customCageSum').max=String(n*(n+1)/2);
@@ -2232,12 +2351,12 @@ function getCustomFromCurrent(){
  if(customMode==='combo'){customComboGeometry=ss.comboGeometry||'classic';customComboRules=E.comboValidated(ss.comboRules,customComboGeometry);}
  customBoard=ss.puzzle.slice();customMarks=Array.isArray(ss.parities)&&ss.parities.length===ss.puzzle.length?ss.parities.slice():Array(ss.puzzle.length).fill(0);
  customCages=Array.isArray(ss.cages)?ss.cages.map(c=>({sum:c.sum,cells:c.cells.slice()})):[];
- syncCustomComboControls();renderCustomEditor();editorStatus('Условия текущей задачи скопированы. Измени их и проверь уникальность.');
+ customInvalidate();syncCustomComboControls();renderCustomEditor();editorStatus('Условия текущей задачи скопированы. Измени их и проверь уникальность.');
 }
 function editCustom(index){
  const p=customLibrary[index];if(!p)return;
  if(p.mode==='combo'){customComboGeometry=p.comboGeometry||'classic';customComboRules=E.comboValidated(p.comboRules,customComboGeometry);}
- setCustomMode(p.mode);customBoard=p.puzzle.slice();customMarks=p.parities.slice();customCages=p.cages.map(c=>({sum:c.sum,cells:c.cells.slice()}));customEditId=p.id;
+ setCustomMode(p.mode);customBoard=p.puzzle.slice();customMarks=p.parities.slice();customCages=p.cages.map(c=>({sum:c.sum,cells:c.cells.slice()}));customEditId=p.id;customInvalidate();
  $('customName').value=p.name||'';syncCustomComboControls();renderCustomEditor();editorStatus('Редактирование сохранённой задачи. Изменения вступят в силу после проверки и сохранения.');
 }
 function markCustomCage(){
@@ -2254,7 +2373,7 @@ function markCustomCage(){
  }
  const min=cells.length*(cells.length+1)/2,max=cells.length*(2*n-cells.length+1)/2;
  if(seen.size!==cells.length||cells.length>n||sum<min||sum>max){editorStatus('Область должна быть связной, без повторов и с допустимой суммой.','error');return;}
- customCages.push({cells,sum});customCageSelection.clear();customCageEdit=false;$('customCageToggle').setAttribute('aria-pressed','false');renderCustomEditor();editorStatus('Область создана. Можно размечать следующую.','good');
+ customCages.push({cells,sum});customInvalidate();customCageSelection.clear();customCageEdit=false;$('customCageToggle').setAttribute('aria-pressed','false');renderCustomEditor();editorStatus('Область создана. Можно размечать следующую.','good');
 }
 function createCustom(){
  const sp=customSpec();if(customBoard.every(Boolean)){editorStatus('Оставь хотя бы одну пустую клетку.','error');return;}
@@ -2280,8 +2399,8 @@ async function playCustom(index){
 function downloadCustom(index){
  const p=customLibrary[index];if(!p)return;
  const data=JSON.stringify({type:'sudokulab-custom',version:1,puzzle:p},null,2);
- if(window.SudokuNative?.saveExport){window.SudokuNative.saveExport(data);return;}
- const blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SudokuLab-custom-'+p.mode+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ if(window.SudokuNative?.saveCustomPuzzle){window.SudokuNative.saveCustomPuzzle(data,p.mode);editorStatus('Открылось системное сохранение файла.','good');return;}
+ const blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SudokuLab-custom-'+p.mode+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 async function importCustom(file){
  if(!file)return;
@@ -2330,7 +2449,7 @@ async function importProgress(file){if(!file)return;
   if(!Object.keys(valid).length)throw Error('Нет подходящих задач');sessions=valid;if(data.stats)stats=cleanStats(data.stats);if(Array.isArray(data.customLibrary))customLibrary=normalizeCustomLibrary(data.customLibrary);history={};if(E.MODES.some(x=>x.id===data.currentMode))currentMode=data.currentMode;currentDifficulty=DIFF_NAMES[data.currentDifficulty]?data.currentDifficulty:'medium';if(data.prefs&&typeof data.prefs==='object'){for(const key of Object.keys(PREF_DEFAULTS))if(typeof data.prefs[key]==='boolean')prefs[key]=data.prefs[key];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];}selected=-1;focusDigit=0;closeVictory();clearCheck();save();refresh();applyPreferences();toast('Прогресс восстановлен.','good');
  }catch(err){toast('Ошибка импорта: '+err.message,'error');}}
 function wire(){
- $('themeBtn').addEventListener('click',()=>{light=!light;updateTheme();save();});
+ $('themeChoices').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;prefs.theme=b.dataset.theme;updateTheme();applyPreferences();save();});
  $('modeBtn').addEventListener('click',()=>{$('gallery').hidden=!$('gallery').hidden;renderGallery();$('modeBtn').setAttribute('aria-expanded',String(!$('gallery').hidden));});
  $('difficultyGrid').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(b)selectDifficulty(b.dataset.level);});
  /* New game button is handled by the matching styled menu. */
@@ -2386,25 +2505,26 @@ function wire(){
  });
  for(const el of ['customComboRuleA','customComboRuleB'])$(el).addEventListener('change',()=>{
   try{const rules=E.comboValidated([$('customComboRuleA').value,$('customComboRuleB').value].filter(Boolean),customComboGeometry);
-   customComboRules=rules;customBoard.fill(0);customMarks.fill(0);customCages=[];customParityEdit=false;syncCustomComboControls();$('customCageTools').hidden=!rules.includes('killer');renderCustomEditor();editorStatus('Правила комбо изменены. Введи исходные цифры.');
+   customComboRules=rules;customBoard.fill(0);customMarks.fill(0);customCages=[];customParityEdit=false;customInvalidate();syncCustomComboControls();$('customCageTools').hidden=!rules.includes('killer');renderCustomEditor();editorStatus('Правила комбо изменены. Введи исходные цифры.');
   }catch(err){editorStatus(err.message,'error');syncCustomComboControls();}
  });
  $('customFromCurrent').addEventListener('click',getCustomFromCurrent);
- $('customClear').addEventListener('click',()=>{customBoard.fill(0);customMarks.fill(0);renderCustomEditor();editorStatus('Заданные цифры и метки очищены. Области киллера сохранены.');});
+ $('customClear').addEventListener('click',()=>{customBoard.fill(0);customMarks.fill(0);customInvalidate();renderCustomEditor();editorStatus('Заданные цифры и метки очищены. Области киллера сохранены.');});
  $('customParityToggle').addEventListener('click',()=>{customParityEdit=!customParityEdit;$('customParityToggle').setAttribute('aria-pressed',String(customParityEdit));$('customParityToggle').textContent=customParityEdit?'○ / □ Метки: вкл':'○ / □ Метки: выкл';});
  $('customCageToggle').addEventListener('click',()=>{customCageEdit=!customCageEdit;customParityEdit=false;$('customCageToggle').setAttribute('aria-pressed',String(customCageEdit));$('customCageToggle').textContent=customCageEdit?'▧ Выдели клетки':'▧ Выбрать клетки области';renderCustomEditor();});
  $('customCageAdd').addEventListener('click',markCustomCage);
- $('customCageRemove').addEventListener('click',()=>{const p=customSelected,ix=customCages.findIndex(c=>c.cells.includes(p));if(ix<0){editorStatus('Выбери клетку существующей области, чтобы удалить её.','error');return;}customCages.splice(ix,1);renderCustomEditor();editorStatus('Область удалена.','good');});
+ $('customCageRemove').addEventListener('click',()=>{const p=customSelected,ix=customCages.findIndex(c=>c.cells.includes(p));if(ix<0){editorStatus('Выбери клетку существующей области, чтобы удалить её.','error');return;}customCages.splice(ix,1);customInvalidate();renderCustomEditor();editorStatus('Область удалена.','good');});
  $('customGrid').addEventListener('click',e=>{const el=e.target.closest('[data-custom-cell]');if(!el)return;customSelected=Number(el.dataset.customCell);
   if((customMode==='killer'||customMode==='combo'&&customComboRules.includes('killer'))&&customCageEdit){if(customCageSelection.has(customSelected))customCageSelection.delete(customSelected);else customCageSelection.add(customSelected);}
   else if(customParityEdit&&(customMode==='parity'||customMode==='combo'&&customComboRules.includes('parity'))){customMarks[customSelected]=(customMarks[customSelected]+1)%3;if(customBoard[customSelected]&&customMarks[customSelected]&&customBoard[customSelected]%2!==(customMarks[customSelected]===1?1:0))customBoard[customSelected]=0;}
-  renderCustomEditor();
+  customInvalidate();renderCustomEditor();
  });
  $('customKeypad').addEventListener('click',e=>{const b=e.target.closest('[data-custom-digit]');if(!b)return;const d=Number(b.dataset.customDigit);if((customMode==='killer'||customMode==='combo'&&customComboRules.includes('killer'))&&customCageEdit){editorStatus('Сначала выключи выделение областей, чтобы вводить цифры.');return;}
   if(customParityEdit&&(customMode==='parity'||customMode==='combo'&&customComboRules.includes('parity'))){customMarks[customSelected]=(customMarks[customSelected]+1)%3;}
   else {customBoard[customSelected]=d;if((customMode==='parity'||customMode==='combo'&&customComboRules.includes('parity'))&&d&&customMarks[customSelected]&&d%2!==(customMarks[customSelected]===1?1:0))customMarks[customSelected]=0;}
-  renderCustomEditor();
+  customInvalidate();renderCustomEditor();
  });
+ $('customAutoBase').addEventListener('click',customAutoBase);$('customDiagnose').addEventListener('click',customDiagnostics);$('customAddClue').addEventListener('click',customAddGiven);
  $('customSave').addEventListener('click',createCustom);
  $('customImportBtn').addEventListener('click',()=>$('customImportFile').click());
  $('customImportFile').addEventListener('change',async e=>{await importCustom(e.target.files[0]);e.target.value='';});
