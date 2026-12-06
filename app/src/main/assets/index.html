@@ -696,13 +696,41 @@ body.sepia .customIntro{color:var(--muted)}
 .customSeedImport input{grid-column:1/-1;min-width:0;width:100%;background:var(--surface2);color:var(--fg);border:1px solid var(--stroke2);border-radius:8px;min-height:38px;padding:8px;font-size:12px}
 .customSeedImport button{min-width:0;min-height:36px;font-size:11px;line-height:1.25;padding:6px}
 
+
+/* 6.5.7 — offline, unified outline iconography. */
+.uiIcon{display:inline-block;width:1em;height:1em;flex:none;vertical-align:-.13em;overflow:visible;stroke:currentColor;fill:none}
+.modeIcon .uiIcon{width:21px;height:21px}
+.modeCard .symbol .uiIcon,.customPickerGrid .symbol .uiIcon{width:26px;height:26px}
+.modeComboStrip .symbol .uiIcon{width:29px;height:29px}
+.choiceIcon .uiIcon{width:22px;height:22px}
+.comboSymbol .uiIcon{width:21px;height:21px}
+.comboGeometryGrid .uiIcon{width:25px;height:25px;display:block;margin:auto auto 5px}
+.statsMiniBtn .uiIcon{width:18px;height:18px}
+#newBtn .uiIcon{width:14px;height:14px}
+.quickBar .uiIcon{width:15px;height:15px;margin-right:3px}
+.beaconSymbol .uiIcon{width:24px;height:24px}
+.statsModeRow .uiIcon{width:15px;height:15px;vertical-align:-.18em}
+.customRecord nav .uiIcon{width:13px;height:13px;margin-right:2px}
+.customRecord strong .uiIcon{width:13px;height:13px;vertical-align:-.15em}
+.customStartBackdrop[hidden]{display:none!important}
+.customStartBackdrop{position:fixed;inset:0;z-index:270;background:rgba(4,9,20,.78);display:grid;place-items:center;padding:18px;backdrop-filter:blur(4px)}
+.customStartCard{width:min(100%,390px);background:var(--surface);color:var(--fg);border:1px solid var(--stroke2);border-radius:20px;box-shadow:0 20px 70px rgba(0,0,0,.4);padding:26px 20px;text-align:center;display:grid;justify-items:center;gap:12px}
+.customStartLogo{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:var(--accentBg);color:var(--accent)}
+.customStartLogo .uiIcon{width:30px;height:30px}
+.customStartEyebrow{font-size:11px;font-weight:750;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.customStartCard h2{margin:0;max-width:100%;overflow-wrap:anywhere;font-size:clamp(20px,5vw,27px);line-height:1.2}
+.customStartCard p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+#customStartPlay{width:100%;margin-top:7px;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--bg);background:var(--accent);border:1px solid var(--accent);font-weight:850;font-size:14px}
+#customStartPlay .uiIcon{width:17px;height:17px}
+body.sepia #customStartPlay{color:#fff7e6}
+@media (max-width:360px){.quickBar .uiIcon{width:13px;height:13px}.modeCard .symbol .uiIcon{width:22px;height:22px}}
 </style>
 </head>
 <body>
 <main>
  <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div></header>
- <section class="setup" aria-label="Генератор"><button class="modeBtn" id="modeBtn" type="button" aria-expanded="false" aria-controls="gallery"><span class="modeIcon" id="modeIcon">▦</span><span class="modeText"><span class="overLabel">Вид судоку</span><span id="modeName">Классика</span></span><span class="chevron">⌄</span></button><button id="difficultyBtn" class="difficultyBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="difficultyGallery"><span class="diffDot">●</span><span class="diffText"><small>Сложность</small><strong id="difficultyName">Средняя</strong></span><span class="chevron">⌄</span></button><button id="newBtn" class="newBtn" type="button">↻ Новая</button></section>
- <section id="newGameGallery" class="newGameGallery" hidden role="dialog" aria-label="Действия с игрой"><div class="galleryTitle"><strong>Новая игра</strong><button class="panelX" id="newGameClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбери действие. Текущая игра сохранена, пока ты не подтвердил замену.</p><div class="gameChoiceGrid"><button type="button" class="gameChoiceCard primary" id="createPuzzle"><span class="choiceIcon">✧</span><span><strong>Создать новую</strong><small>Текущий вид и выбранная сложность. Заменит текущую задачу этого вида.</small></span><b>›</b></button><button type="button" class="gameChoiceCard" id="restartPuzzle"><span class="choiceIcon">↺</span><span><strong>Начать заново</strong><small>Вернуть исходное поле, очистить цифры и заметки.</small></span><b>›</b></button></div><div class="seedTools">
+ <section class="setup" aria-label="Генератор"><button class="modeBtn" id="modeBtn" type="button" aria-expanded="false" aria-controls="gallery"><span class="modeIcon" id="modeIcon"></span><span class="modeText"><span class="overLabel">Вид судоку</span><span id="modeName">Классика</span></span><span class="chevron">⌄</span></button><button id="difficultyBtn" class="difficultyBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="difficultyGallery"><span class="diffDot">●</span><span class="diffText"><small>Сложность</small><strong id="difficultyName">Средняя</strong></span><span class="chevron">⌄</span></button><button id="newBtn" class="newBtn" type="button"><span data-ui-icon="plus-circle"></span> Новая</button></section>
+ <section id="newGameGallery" class="newGameGallery" hidden role="dialog" aria-label="Действия с игрой"><div class="galleryTitle"><strong>Новая игра</strong><button class="panelX" id="newGameClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбери действие. Текущая игра сохранена, пока ты не подтвердил замену.</p><div class="gameChoiceGrid"><button type="button" class="gameChoiceCard primary" id="createPuzzle"><span class="choiceIcon" data-ui-icon="sparkles"></span><span><strong>Создать новую</strong><small>Текущий вид и выбранная сложность. Заменит текущую задачу этого вида.</small></span><b>›</b></button><button type="button" class="gameChoiceCard" id="restartPuzzle"><span class="choiceIcon" data-ui-icon="refresh"></span><span><strong>Начать заново</strong><small>Вернуть исходное поле, очистить цифры и заметки.</small></span><b>›</b></button></div><div class="seedTools">
   <div class="seedHeading"><strong>Обмен seed-кодами</strong><small>SL1–SL5 — генераторные задачи; SLC1 — собственные задачи с цифрами и областями. Прогресс и заметки код не переносит.</small></div>
   <label class="seedLabel" for="currentSeed">Код текущей задачи</label>
   <div class="seedCurrent"><code id="currentSeed">Код появится после генерации</code></div>
@@ -712,20 +740,20 @@ body.sepia .customIntro{color:var(--muted)}
   <div class="seedActionGrid" aria-label="Импорт seed-кода"><button id="pasteSeed" type="button">⧉ Из буфера</button><button id="openSeedFile" type="button">↑ Открыть .txt</button></div>
   <button type="button" id="loadSeed" class="seedStartBtn">▶ Создать по введённому коду</button>
   <input id="seedFile" type="file" accept=".txt,.seed,text/plain" hidden>
-  <button type="button" class="gameChoiceCard" id="openCustom"><span class="choiceIcon">✎</span><span><strong>Своя головоломка</strong><small>Редактор заданных цифр, проверка решения и библиотека задач</small></span><b>›</b></button>
+  <button type="button" class="gameChoiceCard" id="openCustom"><span class="choiceIcon" data-ui-icon="pencil"></span><span><strong>Своя головоломка</strong><small>Редактор заданных цифр, проверка решения и библиотека задач</small></span><b>›</b></button>
  </div></section>
  <section id="difficultyGallery" class="difficultyGallery" hidden role="dialog" aria-label="Выбор сложности"><div class="galleryTitle"><strong>Уровень сложности</strong><button class="panelX" id="difficultyClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбирай уровень для следующей задачи. Текущая игра не изменится, пока не нажмёшь «Новая».</p><div id="difficultyGrid" class="difficultyGrid"></div></section>
  <section id="gallery" class="gallery" hidden><div class="galleryTitle"><strong>Выберите правила</strong><button class="panelX" id="galleryClose" type="button" aria-label="Закрыть">✕</button></div><div id="modeGrid" class="modeGrid"></div></section>
  <details id="modeRules" class="modeRules"><summary><span class="ruleIcon">ⓘ</span><strong>Правила: <span id="modeRulesName">Классическое</span></strong><span class="ruleChevron">Подробнее ▾</span></summary><div id="modeRulesBody" class="modeRulesBody"></div><button id="rulesClose" class="panelX ruleClose" type="button" aria-label="Закрыть правила">✕</button></details>
- <div class="gameInfo"><div><strong id="gameHeading">Классическое</strong> · <span id="givenCount">—</span></div><div class="gameMeta"><span>◷ <span id="timer" class="timer">00:00</span></span><span id="progress">0 / 81</span><button type="button" class="statsMiniBtn" id="statsQuick" title="Статистика и рекорды" aria-label="Открыть статистику">▥</button><span id="statsPill" class="statsPill" hidden><span id="hintStat" title="Использованные подсказки">✦ <b id="hintCount">0</b></span><span id="errorStat" title="Ошибочные вводы">× <b id="errorCount">0</b></span></span></div></div>
+ <div class="gameInfo"><div><strong id="gameHeading">Классическое</strong> · <span id="givenCount">—</span></div><div class="gameMeta"><span>◷ <span id="timer" class="timer">00:00</span></span><span id="progress">0 / 81</span><button type="button" class="statsMiniBtn" id="statsQuick" title="Статистика и рекорды" aria-label="Открыть статистику"><span data-ui-icon="chart"></span></button><span id="statsPill" class="statsPill" hidden><span id="hintStat" title="Использованные подсказки">✦ <b id="hintCount">0</b></span><span id="errorStat" title="Ошибочные вводы">× <b id="errorCount">0</b></span></span></div></div>
  <section class="board" id="board" role="group" aria-label="Игровое поле судоку"><div class="boardGrid" id="boardGrid"></div><svg id="overlay" class="gridOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="loading" id="loading" hidden><div class="loadingInner"><div class="spinner"></div><div class="loadingText">Генерация судоку</div><div class="loadingSmall" id="generationPct">Подбираем головоломку…</div></div></div></section>
  <div class="variantNote"><span class="hint" id="variantHint">Выберите клетку</span><span class="state" id="conflicts"></span></div><div class="hintCueBar"><div id="hintCue" class="hintCue" hidden></div></div>
  <div class="toolRow"><button class="tool" id="undoBtn" type="button"><b>↶</b>Отменить</button><button class="tool" id="redoBtn" type="button"><b>↷</b>Повторить</button><button class="tool" id="eraseBtn" type="button"><b>⌫</b>Стереть</button><button class="tool" id="noteBtn" type="button" aria-pressed="false"><b>✎</b>Заметки: <span id="noteText">Выкл</span></button></div>
  <div class="numberPad" id="numberPad" aria-label="Цифры для ввода"></div>
  <div class="mainActions"><div class="assistRow"><button id="hintBtn" class="hintBtn" type="button">✦ Разобрать следующий ход <span>Пошаговое объяснение прямо на поле</span></button></div></div>
- <div class="quickBar"><button id="rulesQuick" type="button">ⓘ Правила</button><button id="beaconQuick" type="button">⚑ Маяки</button><button id="optionsQuick" type="button">⚙ Ещё</button></div>
+ <div class="quickBar"><button id="rulesQuick" type="button"><span data-ui-icon="info"></span> Правила</button><button id="beaconQuick" type="button"><span data-ui-icon="flag"></span> Маяки</button><button id="optionsQuick" type="button"><span data-ui-icon="settings"></span> Ещё</button></div>
  <section class="hintPanel" id="hintPanel" hidden role="status" aria-live="polite"><div class="hintHead"><div class="hintTag" id="hintType">Логическая подсказка</div><span class="hintCounter" id="hintCounter">Шаг 1 из 3</span><button class="panelX" id="hintClose" type="button" aria-label="Закрыть подсказку">✕</button></div><strong id="hintTitle"></strong><div class="hintLegend"><span><b class="hintLegendFocus"></b> Цель</span><span><b class="hintLegendSupport"></b> Основание</span><span class="hintFlightLabel" id="hintFlightLabel">Выделенные клетки</span></div><p id="hintDescription"></p><div id="hintFacts" class="hintFacts" hidden aria-label="Причины исключения"></div><div class="hintNav"><button id="hintPrev" type="button" hidden>← Назад</button><button id="hintNext" type="button" class="hintNext">Дальше →</button><button id="hintApply" type="button" class="applyHint" hidden>✓ Применить ход</button></div></section>
- <section id="beaconPanel" class="beaconPanel" aria-label="Маяки сохранения"><div class="beaconTop"><strong>⚑ Маяки</strong><button id="beaconClose" class="panelX" type="button" aria-label="Закрыть маяки">✕</button></div><button id="beaconCreate" class="gameChoiceCard createBeacon" type="button"><span class="choiceIcon">＋</span><span><strong>Сохранить текущий ход</strong><small>Поставить новый маяк для возврата к этой позиции</small></span><b>›</b></button><p class="beaconNote">До 3 маяков на задачу. Каждый запоминает цифры, заметки и логические исключения. Можно пробовать гипотезы и вернуться к прежнему состоянию; таймер продолжит идти.</p><div id="beaconList" class="beaconList"></div></section>
+ <section id="beaconPanel" class="beaconPanel" aria-label="Маяки сохранения"><div class="beaconTop"><strong>⚑ Маяки</strong><button id="beaconClose" class="panelX" type="button" aria-label="Закрыть маяки">✕</button></div><button id="beaconCreate" class="gameChoiceCard createBeacon" type="button"><span class="choiceIcon" data-ui-icon="plus-circle"></span><span><strong>Сохранить текущий ход</strong><small>Поставить новый маяк для возврата к этой позиции</small></span><b>›</b></button><p class="beaconNote">До 3 маяков на задачу. Каждый запоминает цифры, заметки и логические исключения. Можно пробовать гипотезы и вернуться к прежнему состоянию; таймер продолжит идти.</p><div id="beaconList" class="beaconList"></div></section>
  <section id="optionsPanel" class="optionsPanel" aria-label="Дополнительные настройки"><div class="optionsTitle"><strong>Настройки и сохранения</strong><button id="optionsClose" class="panelX" type="button">✕</button></div>
  <details class="settingsGroup" open><summary><span>🧩 Решение и проверки</span><small>5 параметров</small></summary><div class="settingsGroupBody"> <label class="setting"><span><strong>Проверять по решению</strong><small>Показывать неверно введённые цифры сразу. Пустые клетки не раскрываются.</small></span><input id="checkSolution" type="checkbox" role="switch"><i></i></label>
  <label class="setting"><span><strong>Подсветка конфликтов</strong><small>Повторы и нарушение правил варианта.</small></span><input id="showConflicts" type="checkbox" role="switch" checked><i></i></label>
@@ -745,7 +773,7 @@ body.sepia .customIntro{color:var(--muted)}
  <label class="setting"><span><strong>Оставшиеся цифры</strong><small>Показывает, сколько цифр осталось для заполнения. В септодоку количество каждой цифры определяется конкретным решением.</small></span><input id="showRemaining" type="checkbox" role="switch"><i></i></label>
  <label class="setting"><span><strong>Счётчик подсказок</strong><small>Число открытых подсказок за текущую игру.</small></span><input id="showHintsCount" type="checkbox" role="switch" checked><i></i></label><label class="setting"><span><strong>Счётчик ошибок</strong><small>С проверкой по решению — неверные цифры; без неё — только новые видимые конфликты правил. При отключённой подсветке конфликтов ошибки скрытно не учитываются.</small></span><input id="showErrorsCount" type="checkbox" role="switch"><i></i></label>
  <div class="settingSelect"><span><strong>Координаты клеток</strong><small>Показывать буквы и цифры на поле: ярко, менее заметно или отключить.</small></span><span id="coordMode" class="coordChoices" role="group" aria-label="Видимость координат"><button type="button" data-coord="full">Видимые</button><button type="button" data-coord="soft">Мягкие</button><button type="button" data-coord="off">Выкл</button></span></div></div></details>
- <details class="settingsGroup"><summary><span>▥ Статистика и результаты</span></summary><div class="settingsGroupBody"><button id="openStats" type="button" class="gameChoiceCard statsEntry"><span class="choiceIcon">▥</span><span><strong>Статистика и рекорды</strong><small>Победы, время и история по режимам и сложности</small></span><b>›</b></button></div></details>
+ <details class="settingsGroup"><summary><span>▥ Статистика и результаты</span></summary><div class="settingsGroupBody"><button id="openStats" type="button" class="gameChoiceCard statsEntry"><span class="choiceIcon" data-ui-icon="chart"></span><span><strong>Статистика и рекорды</strong><small>Победы, время и история по режимам и сложности</small></span><b>›</b></button></div></details>
  <div class="settingFooter"><button class="smallBtn" id="resetBtn" type="button">↺ Начать текущую задачу заново</button></div>
  <div id="message" class="message" role="status" aria-live="polite">Прогресс сохраняется автоматически.</div>
  <details><summary>Управление и сохранения</summary><p><strong>Управление:</strong> выберите клетку и нажмите цифру. Режим ✎ включает заметки. Красным подсвечиваются нарушения правил. Переключатель «Проверять по решению» в настройках выделяет неправильные цифры при вводе, не показывая ответы. Кнопка «Разобрать следующий ход» объясняет логические ходы прямо на поле. Вычёркивание предлагается только тогда, когда соответствующая цифра уже есть в твоих заметках. Кнопками «Дальше» и «Назад» можно идти по рассуждению. Если доступные приёмы не дают хода, прямой ответ можно раскрыть отдельно. Цифра не ставится автоматически. Можно отменять ходы и включить удаление кандидатов из связанных клеток.</p><p><strong>Сохранение:</strong> отдельный прогресс для каждого вида, без сети. Можно поставить до трёх маяков, сделать несколько пробных ходов и вернуть поле к выбранному маяку (заметки и исключения также восстановятся). Маяки сохраняются вместе с игрой и входят в экспорт. Если браузер не разрешает локальное хранилище для HTML-файлов, используйте экспорт.</p><div class="supportActions"><button id="exportBtn" type="button">↓ Экспорт прогресса</button><button id="importBtn" type="button">↑ Импорт прогресса</button><input id="importFile" type="file" accept=".json,application/json" hidden></div></details>
@@ -760,12 +788,22 @@ body.sepia .customIntro{color:var(--muted)}
  <button id="statsReset" type="button" class="statsReset">Очистить только статистику</button>
  </div>
  </section>
+
+<section class="customStartBackdrop" id="customStartBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="customStartTitle">
+ <div class="customStartCard">
+  <span class="customStartLogo" data-ui-icon="pencil"></span>
+  <div class="customStartEyebrow">SudokuLab · своя головоломка</div>
+  <h2 id="customStartTitle"></h2>
+  <p id="customStartDescription"></p>
+  <button type="button" id="customStartPlay"><span data-ui-icon="play"></span> Начать игру</button>
+ </div>
+</section>
 <section class="customBackdrop" id="comboBackdrop" hidden role="dialog" aria-modal="true" aria-label="Конструктор комбо">
  <div class="customWindow"><header class="customHeader"><div><span class="statsOverline">SudokuLab · конструктор правил</span><h2>Комбо правил</h2></div><button id="comboClose" class="panelX" type="button">✕</button></header>
  
  <p class="customIntro">Сначала выбери форму поля, затем одно или два правила. Одного достаточно, чтобы создать задачу. Несовместимые пары останутся недоступными.</p><div class="comboGeometryGrid" id="comboGeometryGrid" role="group" aria-label="Форма поля"></div><div class="comboRuleGrid" id="comboRuleGrid"></div><p id="comboSummary" class="customStatus" role="status"></p><details class="comboRuleDetails"><summary>Правила выбранного сочетания</summary><div id="comboRulePreview" class="comboRulePreview"></div></details>
- <button id="comboGenerate" class="customSave" type="button">✧ Создать комбо</button><button id="comboResume" class="gameChoiceCard" type="button" hidden><span class="choiceIcon">↩</span><span><strong>Продолжить комбо</strong><small>Вернуться к текущей задаче без потери прогресса</small></span><b>›</b></button>
- <button id="comboEdit" class="gameChoiceCard" type="button"><span class="choiceIcon">✎</span><span><strong>Своя задача с комбо</strong><small>Ввести свои цифры и метки, проверить уникальность</small></span><b>›</b></button>
+ <button id="comboGenerate" class="customSave" type="button">✧ Создать комбо</button><button id="comboResume" class="gameChoiceCard" type="button" hidden><span class="choiceIcon" data-ui-icon="refresh"></span><span><strong>Продолжить комбо</strong><small>Вернуться к текущей задаче без потери прогресса</small></span><b>›</b></button>
+ <button id="comboEdit" class="gameChoiceCard" type="button"><span class="choiceIcon" data-ui-icon="pencil"></span><span><strong>Своя задача с комбо</strong><small>Ввести свои цифры и метки, проверить уникальность</small></span><b>›</b></button>
  </div>
 </section>
 <section class="customBackdrop" id="customBackdrop" hidden role="dialog" aria-modal="true" aria-label="Редактор своих судоку">
@@ -1563,9 +1601,53 @@ async function generatePuzzle(id,diff='medium',progress=()=>{},seedCode=null,com
 globalThis.SudokuEngine={MODES,COMBO_GEOMETRIES,COMBO_STRUCTURES,COMBO_RULES,COMBO_PAIR_SOLUTIONS,COMBO_SMALL_SOLUTIONS,comboAvailableRules,comboValidated,makeSpec,solveCount,generateSolution,makeCages,generatePuzzle,checkConflicts,noteRemovalTargets,targetFor,basicLogicStats,candidateMasks,getHint:guidedHint};
 })();
 </script>
+
 <script>(() => {
 'use strict';
 const E=globalThis.SudokuEngine;
+/* Offline SVG icons — original geometry adapted from the Lucide outline style.
+   No icon font, CDN, or network calls are required. */
+(()=>{'use strict';
+ const paths={
+ 'classic':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>',
+ 'diagonal':'<path d="M4 4l16 16M20 4 4 20"/><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="3 3"/>',
+ 'antiKnight':'<path d="M7 21h13v-3H8v-3l-3-3 3-5 5-4 5 5-2 4H9"/><circle cx="11" cy="8" r=".8" fill="currentColor" stroke="none"/>',
+ 'antiKing':'<path d="m2 8 4 3 6-7 6 7 4-3-2 12H4L2 8Z"/><path d="M4 17h16"/>',
+ 'hyper':'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1" stroke-dasharray="2 2"/>',
+ 'nonconsecutive':'<path d="m7 7-4 5 4 5M17 7l4 5-4 5M3 12h18"/>',
+ 'killer':'<path d="M18 5H6l6 7-6 7h12"/><path d="M19 3h2"/>',
+ 'mini6':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14M3 12h18"/>',
+ 'septoku':'<path d="m8 3 8 0 6 9-6 9H8l-6-9z"/><path d="m8 8 4-2 4 2v8l-4 2-4-2z"/>',
+ 'mini4':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M3 12h18"/>',
+ 'disjoint':'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ 'parity':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',
+ 'combo':'<rect x="2.5" y="7" width="10" height="10" rx="2"/><rect x="11.5" y="7" width="10" height="10" rx="2"/><path d="M9 12h6"/>',
+ 'plus-circle':'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+ 'refresh':'<path d="M3 11a9 9 0 0 1 15-6l3 3M21 13a9 9 0 0 1-15 6l-3-3"/><path d="M21 3v5h-5M3 21v-5h5"/>',
+ 'pencil':'<path d="m15 5 4 4M4 20l5-.8L20 8a2.1 2.1 0 0 0-3-3L6 16 4 20Z"/><path d="M3 21h18"/>',
+ 'flag':'<path d="M5 22V4m0 1c6-4 8 4 15 0v12c-7 4-9-4-15 0"/>',
+ 'chart':'<path d="M3 3v18h18"/><rect x="6" y="12" width="3" height="6" rx=".5"/><rect x="11" y="8" width="3" height="10" rx=".5"/><rect x="16" y="5" width="3" height="13" rx=".5"/>',
+ 'settings':'<circle cx="12" cy="12" r="3"/><path d="M10 2h4l.7 2.8 2.2 1.2L19.6 5l2 3.5-2 2.1v2.8l2 2.1-2 3.5-2.7-1-2.2 1.2L14 22h-4l-.7-2.8-2.2-1.2-2.7 1-2-3.5 2-2.1v-2.8l-2-2.1 2-3.5 2.7 1 2.2-1.2Z" transform="translate(0 0) scale(.91) translate(1.2 1.2)"/>',
+ 'info':'<circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7h.01"/>',
+ 'chevron-right':'<path d="m9 18 6-6-6-6"/>',
+ 'chevron-down':'<path d="m6 9 6 6 6-6"/>',
+ 'download':'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
+ 'upload':'<path d="M12 17V5m-5 5 5-5 5 5M4 17v4h16v-4"/>',
+ 'copy':'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+ 'close':'<path d="M18 6 6 18M6 6l12 12"/>',
+ 'play':'<path d="m8 5 12 7-12 7V5Z"/>',
+ 'sparkles':'<path d="m12 3 2 6 6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/><path d="m20 2 .7 2.3L23 5l-2.3.8L20 8l-.8-2.2L17 5l2.2-.7Z"/>',
+ 'check':'<path d="m5 12 5 5L20 7"/>'
+ };
+ window.SudokuIcon=function(name){
+  const path=paths[name]||paths.classic;
+  return `<svg class="uiIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">${path}</svg>`;
+ };
+ window.SudokuMountIcons=function(root=document){
+  root.querySelectorAll('[data-ui-icon]').forEach(el=>{el.innerHTML=window.SudokuIcon(el.dataset.uiIcon);});
+ };
+})();
+
 const hasRule=(sp,r)=>sp?.rules?sp.rules.includes(r):sp?.id===r;
 const cellName=(sp,i)=>sp.id==='septoku'?`H${i+1}`:`${String.fromCharCode(65+i%sp.n)}${Math.floor(i/sp.n)+1}`;
 const $=id=>document.getElementById(id);
@@ -1594,7 +1676,7 @@ function statsView(){
  const metrics=[['Победы',v.count],['Запущено',starts.length],['Лучшее время',v.best===null?'—':timeText(v.best)],['Среднее время',v.avg===null?'—':timeText(v.avg)],['Без ошибок и подсказок',v.clean],['Всего подсказок',v.hints],['Всего ошибок',v.errors],['Время побед',timeText(v.total)],['Завершено',starts.length?Math.round(100*v.count/starts.length)+'%':'—']];
  $('statsMetrics').innerHTML=metrics.map(([label,val])=>`<div class="statsMetric"><b>${val}</b><span>${label}</span></div>`).join('');
  const modes=E.MODES.filter(m=>mode==='all'||m.id===mode).map(m=>{const arr=wins.filter(r=>r.mode===m.id);return {m,rows:arr};}).filter(x=>x.rows.length);
- $('statsByMode').innerHTML=modes.length?modes.map(({m,rows})=>`<div class="statsModeRow"><span>${m.emoji} ${m.short}<small>Лучшее: ${timeText(Math.min(...rows.map(r=>r.seconds)))}</small></span><b>${rows.length} побед</b></div>`).join(''):'<div class="statsEmpty">Пока нет побед с выбранными фильтрами.</div>';
+ $('statsByMode').innerHTML=modes.length?modes.map(({m,rows})=>`<div class="statsModeRow"><span>${window.SudokuIcon(m.id)} ${m.short}<small>Лучшее: ${timeText(Math.min(...rows.map(r=>r.seconds)))}</small></span><b>${rows.length} побед</b></div>`).join(''):'<div class="statsEmpty">Пока нет побед с выбранными фильтрами.</div>';
  const recent=wins.slice().sort((a,b)=>b.when-a.when).slice(0,8);
  $('statsRecent').innerHTML=recent.length?recent.map(r=>{const m=E.MODES.find(x=>x.id===r.mode);return `<div class="statsRecentRow"><span>${m.short} · ${DIFF_NAMES[r.difficulty]}<small>${new Date(r.when).toLocaleDateString('ru-RU')} · подсказки: ${r.hints} · ошибки: ${r.errors}</small></span><b>${timeText(r.seconds)}</b></div>`;}).join(''):'<div class="statsEmpty">История побед будет появляться здесь.</div>';
 }
@@ -1631,7 +1713,7 @@ function renderBeacons(){
  const s=session(),list=$('beaconList');if(!s||!list)return;
  s.beacons=validBeacons(s);$('beaconCreate').disabled=s.beacons.length>=3||busy;
  if(!s.beacons.length){list.innerHTML='<div class="beaconEmpty">Маяков пока нет. Сохрани удобную точку перед проверкой гипотезы.</div>';return;}
- list.innerHTML=s.beacons.map((b,i)=>`<div class="beaconCard"><div class="beaconCardHead"><span class="beaconSymbol">⚑</span><span><strong>Маяк ${i+1}</strong><small>${beaconTime(b.savedAt)} · ${b.state.entries.filter(Boolean).length}/${s.puzzle.length} клеток</small></span></div><div class="beaconCardActions"><button type="button" class="beaconRestore" data-beacon-restore="${i}">↩ Вернуться</button><button type="button" class="beaconRemove" data-beacon-remove="${i}" aria-label="Удалить маяк ${i+1}">✕ Удалить</button></div></div>`).join('');
+ list.innerHTML=s.beacons.map((b,i)=>`<div class="beaconCard"><div class="beaconCardHead"><span class="beaconSymbol">${window.SudokuIcon('flag')}</span><span><strong>Маяк ${i+1}</strong><small>${beaconTime(b.savedAt)} · ${b.state.entries.filter(Boolean).length}/${s.puzzle.length} клеток</small></span></div><div class="beaconCardActions"><button type="button" class="beaconRestore" data-beacon-restore="${i}">↩ Вернуться</button><button type="button" class="beaconRemove" data-beacon-remove="${i}" aria-label="Удалить маяк ${i+1}">✕ Удалить</button></div></div>`).join('');
 }
 function createBeacon(){
  const s=session();if(!s||busy)return;
@@ -1671,12 +1753,12 @@ function renderGallery(){
  const grid=$('modeGrid');grid.innerHTML='';
  for(const m of E.MODES.filter(m=>m.id!=='combo')){
   const b=document.createElement('button');b.type='button';b.className='modeCard'+(m.id===currentMode?' active':'');
-  b.innerHTML=`<span class="symbol">${m.emoji}</span><span class="title">${m.short}</span><span class="smallDescription">${sessions[m.id]?'Продолжить':'Новая игра'}</span>`;
+  b.innerHTML=`<span class="symbol">${window.SudokuIcon(m.id)}</span><span class="title">${m.short}</span><span class="smallDescription">${sessions[m.id]?'Продолжить':'Новая игра'}</span>`;
   b.title=m.desc;b.addEventListener('click',()=>selectMode(m.id));grid.appendChild(b);
  }
  const combo=document.createElement('button');combo.type='button';combo.id='galleryCombo';
  combo.className='modeCard modeComboStrip'+(currentMode==='combo'?' active':'');
- combo.innerHTML='<span class="symbol">✧</span><span class="comboStripText"><strong>Комбо правил</strong><small>Выбери форму поля и до двух правил</small></span><span class="comboStripEnd">Настроить ›</span>';
+ combo.innerHTML=`<span class="symbol">${window.SudokuIcon('combo')}</span><span class="comboStripText"><strong>Комбо правил</strong><small>Выбери форму поля и до двух правил</small></span><span class="comboStripEnd">Настроить ›</span>`;
  combo.addEventListener('click',()=>{
   $('gallery').hidden=true;$('modeBtn').setAttribute('aria-expanded','false');
   // In compact layout close the gallery shade before opening the composer.
@@ -1751,11 +1833,11 @@ function modeRules(){
  const base=sp?.id==='septoku'?'Основа: 37 шестиугольников, цифры 1–7 в трёх направлениях и семи цветках.':`Основа: цифры 1–${n}. В строках, столбцах и блоках ${sp?.mode.br||3}×${sp?.mode.bc||3} цифры не повторяются.`;
  $('modeRulesBody').innerHTML=`<p><b>1. Базовые ограничения.</b> ${base}</p><p><b>2. Особое правило.</b> ${a.special}</p><p><b>3. Пример.</b> ${a.example}</p>${a.note?`<p class="ruleFoot">${a.note}</p>`:''}`;
 }
-function modeTitle(){const m=E.MODES.find(x=>x.id===currentMode);$('modeName').textContent=m.short;$('modeIcon').textContent=m.emoji;$('difficultyName').textContent=DIFF_NAMES[currentDifficulty];$('difficultyBtn').dataset.level=currentDifficulty;modeRules();renderGallery();renderDifficulty();}
+function modeTitle(){const m=E.MODES.find(x=>x.id===currentMode);$('modeName').textContent=m.short;$('modeIcon').innerHTML=window.SudokuIcon(m.id);$('difficultyName').textContent=DIFF_NAMES[currentDifficulty];$('difficultyBtn').dataset.level=currentDifficulty;modeRules();renderGallery();renderDifficulty();}
 const DIFF_META=[['beginner','01','Новичок','Много открытых цифр, первые шаги'],['easy','02','Лёгкая','Одиночные кандидаты'],['medium','03','Средняя','Больше связей и ограничений'],['hard','04','Сложная','Нужен анализ кандидатов'],['expert','05','Эксперт','Многоэтапные рассуждения'],['master','06','Мастер','Для опытных решателей']];
 function renderDifficulty(){const grid=$('difficultyGrid');grid.innerHTML=DIFF_META.map(([id,no,name,desc])=>`<button class="difficultyCard ${id===currentDifficulty?'active':''}" data-level="${id}" type="button" aria-pressed="${id===currentDifficulty}"><span class="difficultyNum">${no}</span><span class="difficultyDetails"><strong>${name}</strong><small>${desc}</small></span><span class="difficultyTick">${id===currentDifficulty?'✓':'›'}</span></button>`).join('');}
 function selectDifficulty(level){if(!DIFF_NAMES[level])return;currentDifficulty=level;modeTitle();save();toast('Для создания задачи уровня «'+DIFF_NAMES[level]+'» нажми «Новая».');}
-function updateGameInfo(){const s=session();if(!s)return;const m=E.MODES.find(x=>x.id===currentMode);$('gameHeading').textContent=s.mode==='combo'?'Комбо '+(s.comboGeometry==='septoku'?'⬡':s.comboGeometry==='mini6'?'6×6':s.comboGeometry==='mini4'?'4×4':'9×9')+' · '+(s.comboRules||[]).map(r=>E.MODES.find(m=>m.id===r)?.short||r).join(' + '):s.custom?m.name+' · своя':m.name;$('givenCount').textContent=s.clues+' начальных цифр';$('timer').textContent=timeText(s.elapsed||0);$('timer').parentElement.hidden=!prefs.showTimer;$('hintCount').textContent=String(Number(s.hintsUsed)||0);$('errorCount').textContent=String(Number(s.mistakes)||0);$('hintStat').hidden=!prefs.showHintsCount;$('errorStat').hidden=!prefs.showErrorsCount;$('statsPill').hidden=!prefs.showHintsCount&&!prefs.showErrorsCount;}
+function updateGameInfo(){const s=session();if(!s)return;const m=E.MODES.find(x=>x.id===currentMode);$('gameHeading').textContent=s.mode==='combo'?'Комбо '+(s.comboGeometry==='septoku'?'⬡':s.comboGeometry==='mini6'?'6×6':s.comboGeometry==='mini4'?'4×4':'9×9')+' · '+(s.comboRules||[]).map(r=>E.MODES.find(m=>m.id===r)?.short||r).join(' + '):s.custom?(s.customName||m.name+' · своя'):m.name;$('givenCount').textContent=s.clues+' начальных цифр';$('timer').textContent=timeText(s.elapsed||0);$('timer').parentElement.hidden=!prefs.showTimer;$('hintCount').textContent=String(Number(s.hintsUsed)||0);$('errorCount').textContent=String(Number(s.mistakes)||0);$('hintStat').hidden=!prefs.showHintsCount;$('errorStat').hidden=!prefs.showErrorsCount;$('statsPill').hidden=!prefs.showHintsCount&&!prefs.showErrorsCount;}
 function cellDiag(r,c,n){
  if(currentMode!=='diagonal'&&!(currentMode==='combo'&&session()?.comboRules?.includes('diagonal')))return '';
  let paths='';if(r===c)paths+=`<path class="band a" d="M0 0 L100 100"/><path class="line a" d="M0 0 L100 100"/>`;
@@ -2322,7 +2404,7 @@ function showCustomPicker(id){
  $('customPickerTitle').textContent=id==='customMode'?'Выбери разновидность':id==='customGeometry'?'Выбери форму поля':'Выбери дополнительное правило';
  let modeList=id==='customMode'?E.MODES:id==='customGeometry'?E.COMBO_GEOMETRIES.map(g=>({...g,id:g.id,emoji:g.symbol,short:g.short})):E.comboAvailableRules(customComboGeometry).map(v=>E.MODES.find(m=>m.id===v));
  if(id==='customComboRuleB')modeList=[{id:'',emoji:'—',short:'Без второго правила'},...modeList.filter(m=>m.id!==customComboRules[0])];
- $('customPickerGrid').innerHTML=modeList.map(m=>`<button type="button" data-pick-value="${m.id}" aria-pressed="${$(id).value===m.id}"><span class="symbol">${m.emoji}</span><span class="title">${m.short}</span></button>`).join('');
+ $('customPickerGrid').innerHTML=modeList.map(m=>`<button type="button" data-pick-value="${m.id}" aria-pressed="${$(id).value===m.id}"><span class="symbol">${window.SudokuIcon(m.id||'classic')}</span><span class="title">${m.short}</span></button>`).join('');
  $('customPickerBackdrop').hidden=false;
 }
 function closeCustomPicker(){$('customPickerBackdrop').hidden=true;customPickerSelect=null;}
@@ -2403,9 +2485,9 @@ async function customAutoBase(){
  finally{customAssisting=false;$('customAutoBase').disabled=false;$('customDiagnose').disabled=false;}
 }
 function renderComboRules(){
- $('comboGeometryGrid').innerHTML=E.COMBO_GEOMETRIES.map(g=>`<button type="button" data-combo-geometry="${g.id}" aria-pressed="${comboGeometry===g.id}"><span>${g.symbol}</span>${g.short}</button>`).join('');
+ $('comboGeometryGrid').innerHTML=E.COMBO_GEOMETRIES.map(g=>`<button type="button" data-combo-geometry="${g.id}" aria-pressed="${comboGeometry===g.id}"><span>${window.SudokuIcon(g.id)}</span>${g.short}</button>`).join('');
  const allowed=E.comboAvailableRules(comboGeometry);
- $('comboRuleGrid').innerHTML=E.COMBO_RULES.map(r=>{const m=E.MODES.find(x=>x.id===r),available=allowed.includes(r);return `<button type="button" data-combo-rule="${r}" aria-pressed="${comboSelected.includes(r)}" ${available?'':'disabled title="Это правило не определено для выбранного поля"'}><span class="comboSymbol">${m.emoji}</span><span>${m.short}</span></button>`;}).join('');
+ $('comboRuleGrid').innerHTML=E.COMBO_RULES.map(r=>{const m=E.MODES.find(x=>x.id===r),available=allowed.includes(r);return `<button type="button" data-combo-rule="${r}" aria-pressed="${comboSelected.includes(r)}" ${available?'':'disabled title="Это правило не определено для выбранного поля"'}><span class="comboSymbol">${window.SudokuIcon(m.id)}</span><span>${m.short}</span></button>`;}).join('');
  const chosen=E.COMBO_RULES.filter(r=>comboSelected.includes(r));
  const names=chosen.map(r=>E.MODES.find(m=>m.id===r).short).join(' + ');
  let message=`${E.COMBO_GEOMETRIES.find(g=>g.id===comboGeometry).short}: выбрано ${chosen.length} из 1–2 правил${names?': '+names:''}.`;
@@ -2463,7 +2545,7 @@ function renderCustomEditor(){
 }
 function renderCustomLibrary(){
  const box=$('customLibrary');$('customLibraryCount').textContent=`(${customLibrary.length})`;
- box.innerHTML=customLibrary.length?customLibrary.map((p,i)=>{const mode=E.MODES.find(m=>m.id===p.mode);return `<article class="customRecord"><div><strong>✎ ${escapeHtml(p.name||mode?.short||'Судоку')}</strong><small>${mode?.short||p.mode}${p.comboRules?.length?' · '+p.comboRules.map(r=>E.MODES.find(m=>m.id===r)?.short||r).join('+'):''} · ${p.puzzle.filter(Boolean).length} заданных · ${new Date(p.created).toLocaleDateString('ru-RU')}</small></div><nav><button type="button" data-custom-play="${i}">▶ Играть</button><button type="button" data-custom-edit="${i}">✎ Изменить</button><button type="button" data-custom-export="${i}" aria-expanded="${customExportExpanded===p.id}">↓ Экспорт ▾</button><button type="button" data-custom-delete="${i}">✕ Удалить</button></nav>${customExportExpanded===p.id?`<div class="customExportChoices" role="group" aria-label="Экспорт своей задачи"><button data-custom-json="${i}" type="button">↓ JSON</button><button data-custom-code="${i}" type="button">⧉ Код</button><button data-custom-txt="${i}" type="button">↓ Код .txt</button></div>`:''}</article>`;}).join(''):'<p class="customIntro">Здесь появятся созданные тобой головоломки.</p>';
+ box.innerHTML=customLibrary.length?customLibrary.map((p,i)=>{const mode=E.MODES.find(m=>m.id===p.mode);return `<article class="customRecord"><div><strong>${window.SudokuIcon('pencil')} ${escapeHtml(p.name||mode?.short||'Судоку')}</strong><small>${mode?.short||p.mode}${p.comboRules?.length?' · '+p.comboRules.map(r=>E.MODES.find(m=>m.id===r)?.short||r).join('+'):''} · ${p.puzzle.filter(Boolean).length} заданных · ${new Date(p.created).toLocaleDateString('ru-RU')}</small></div><nav><button type="button" data-custom-play="${i}">${window.SudokuIcon('play')} Играть</button><button type="button" data-custom-edit="${i}">${window.SudokuIcon('pencil')} Изменить</button><button type="button" data-custom-export="${i}" aria-expanded="${customExportExpanded===p.id}">${window.SudokuIcon('download')} Экспорт</button><button type="button" data-custom-delete="${i}">${window.SudokuIcon('close')} Удалить</button></nav>${customExportExpanded===p.id?`<div class="customExportChoices" role="group" aria-label="Экспорт своей задачи"><button data-custom-json="${i}" type="button">↓ JSON</button><button data-custom-code="${i}" type="button">⧉ Код</button><button data-custom-txt="${i}" type="button">↓ Код .txt</button></div>`:''}</article>`;}).join(''):'<p class="customIntro">Здесь появятся созданные тобой головоломки.</p>';
 }
 function openCustomEditor(mode=null,selectedRules=null){customExportExpanded=null;
  const current=mode||currentMode;
@@ -2517,12 +2599,27 @@ function createCustom(){
  if(ix>=0)customLibrary.splice(ix,1);
  customLibrary.unshift(record);customLibrary=customLibrary.slice(0,40);customEditId=id;save();renderCustomLibrary();editorStatus('Единственное решение подтверждено. Задача сохранена в библиотеку.','good');
 }
+
+function dismissCustomStart(){
+ $('customStartBackdrop').hidden=true;
+}
+function showCustomStart(p,sp){
+ const start=$('customStartBackdrop');
+ $('customStartTitle').textContent=p.name||'Моя головоломка';
+ const base=E.MODES.find(m=>m.id===p.mode);
+ const ruleText=p.comboRules?.length?' · '+p.comboRules.map(id=>E.MODES.find(m=>m.id===id)?.short||id).join(' + '):'';
+ $('customStartDescription').textContent=`${base?.short||'Судоку'}${ruleText} · ${sp.size} клеток · ${p.puzzle.filter(Boolean).length} исходных цифр`;
+ start.hidden=false;
+}
 async function playCustom(index){
  const p=customLibrary[index];if(!p||busy)return;
  if(sessions[p.mode]&&!await window.SudokuConfirm({heading:'Открыть свою задачу?',message:'Текущая игра этого режима будет заменена. Перед заменой экспортируй её, если хочешь сохранить.',action:'Открыть',icon:'✎'}))return;
  currentMode=p.mode;const sp=E.makeSpec(p.mode,p.cages,p.parities,p.comboRules,p.comboGeometry||'classic');
- const ss={mode:p.mode,difficulty:'custom',custom:true,customId:p.id,puzzle:p.puzzle.slice(),solution:p.solution.slice(),cages:p.cages.map(c=>({sum:c.sum,cells:c.cells.slice()})),comboRules:p.comboRules.slice(),comboGeometry:p.comboGeometry||'classic',parities:p.parities.slice(),entries:p.puzzle.slice(),notes:Array(sp.size).fill(0),bans:Array(sp.size).fill(0),selected:-1,elapsed:0,created:Date.now(),clues:p.puzzle.filter(Boolean).length,logic:E.basicLogicStats(p.puzzle,sp),hintsUsed:0,mistakes:0,won:false,seed:encodePortableCustom(p)};
- sessions[currentMode]=ss;logStart(ss);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeCustomEditor();closeVictory();clearCheck();save();refresh();toast('Своя головоломка загружена.');
+ const ss={mode:p.mode,difficulty:'custom',custom:true,customId:p.id,puzzle:p.puzzle.slice(),solution:p.solution.slice(),cages:p.cages.map(c=>({sum:c.sum,cells:c.cells.slice()})),comboRules:p.comboRules.slice(),comboGeometry:p.comboGeometry||'classic',parities:p.parities.slice(),entries:p.puzzle.slice(),notes:Array(sp.size).fill(0),bans:Array(sp.size).fill(0),selected:-1,elapsed:0,created:Date.now(),customName:p.name||'Моя головоломка',clues:p.puzzle.filter(Boolean).length,logic:E.basicLogicStats(p.puzzle,sp),hintsUsed:0,mistakes:0,won:false,seed:encodePortableCustom(p)};
+ sessions[currentMode]=ss;logStart(ss);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeCustomEditor();closeVictory();clearCheck();
+ // A bottom drawer may remain open behind the editor: dismiss it explicitly.
+ window.SudokuClosePanels?.();$('overlayShade').hidden=true;
+ save();refresh();showCustomStart(p,sp);
 }
 function downloadCustom(index){
  const p=customLibrary[index];if(!p)return;
@@ -2614,6 +2711,7 @@ function wire(){
  $('comboResume').addEventListener('click',()=>{if(!sessions.combo)return;closeCombo();currentMode='combo';currentDifficulty=DIFF_NAMES[sessions.combo.difficulty]&&sessions.combo.difficulty!=='custom'?sessions.combo.difficulty:currentDifficulty;selected=Number.isInteger(sessions.combo.selected)?sessions.combo.selected:-1;clearCheck();save();refresh();});
  $('comboEdit').addEventListener('click',()=>{try{customComboGeometry=comboGeometry;customComboRules=E.comboValidated(comboSelected,comboGeometry);}catch(err){toast(err.message,'error');return;}closeCombo();openCustomEditor('combo',customComboRules);});
  $('customClose').addEventListener('click',closeCustomEditor);
+ $('customStartPlay').addEventListener('click',dismissCustomStart);
  $('customBackdrop').addEventListener('click',e=>{
   const btn=e.target.closest('[data-custom-pick]');if(btn)showCustomPicker(btn.dataset.customPick);
  });
@@ -2694,10 +2792,10 @@ function wire(){
    let next=selected<0?0:selected+delta;const sp=spec();if(sp.id==='septoku'){const [q,r]=sp.coords[Math.max(0,selected)];const move={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];next=sp.coords.findIndex(([a,b])=>a===q+move[0]&&b===r+move[1]);}if(next>=0&&next<sp.size)selectCell(next);
   }
  });
- setInterval(()=>{if(!document.hidden&&!busy&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
+ setInterval(()=>{if(!document.hidden&&!busy&&$('customStartBackdrop').hidden&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
  window.addEventListener('pagehide',save);
 }
-async function init(){load();for(const el of ['customComboRuleA','customComboRuleB'])$(el).innerHTML=(el==='customComboRuleB'?'<option value="">Без второго правила</option>':'')+E.COMBO_RULES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
+async function init(){window.SudokuMountIcons();load();for(const el of ['customComboRuleA','customComboRuleB'])$(el).innerHTML=(el==='customComboRuleB'?'<option value="">Без второго правила</option>':'')+E.COMBO_RULES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}}
 init();
 })();
 </script>
@@ -2736,8 +2834,9 @@ init();
  for(const id of ['galleryClose','difficultyClose','newGameClose','rulesClose','beaconClose','optionsClose'])$(id).addEventListener('click',closePanels);
  $('hintClose').addEventListener('click',()=>{window.SudokuHintClose?.();});
  shade.addEventListener('click',closePanels);
- window.SudokuAndroidBack = function(){if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();return true;}if(!$('comboBackdrop').hidden){$('comboClose').click();return true;}if(!$('customBackdrop').hidden){$('customClose').click();return true;}if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}return false;};
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();e.preventDefault();}else if(!$('comboBackdrop').hidden){$('comboClose').click();e.preventDefault();}else if(!$('customBackdrop').hidden){$('customClose').click();e.preventDefault();}else if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
+ window.SudokuClosePanels=hidePanels;
+ window.SudokuAndroidBack = function(){if(!$('customStartBackdrop').hidden){$('customStartPlay').click();return true;}if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();return true;}if(!$('comboBackdrop').hidden){$('comboClose').click();return true;}if(!$('customBackdrop').hidden){$('customClose').click();return true;}if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}return false;};
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('customStartBackdrop').hidden){$('customStartPlay').click();e.preventDefault();}else if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();e.preventDefault();}else if(!$('comboBackdrop').hidden){$('comboClose').click();e.preventDefault();}else if(!$('customBackdrop').hidden){$('customClose').click();e.preventDefault();}else if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
  $('modeBtn').addEventListener('click',()=>{if(!small())return;queueMicrotask(()=>{if(!gallery.hidden)showPanel('gallery');else if(active==='gallery')closePanels();});});
  // The coach replaces the keypad without covering or dimming the game board.
  $('difficultyBtn').addEventListener('click',()=>{if(small())showPanel('difficulty');else{difficultyGallery.hidden=!difficultyGallery.hidden;$('difficultyBtn').setAttribute('aria-expanded',String(!difficultyGallery.hidden));}});

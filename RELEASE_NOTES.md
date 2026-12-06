@@ -1,7 +1,5 @@
-# SudokuLab v6.5.6
+# SudokuLab 6.5.7
 
-- Собственные задачи можно экспортировать как JSON или переносимым кодом SLC1 (буфер обмена, TXT).
-- SLC1 восстанавливает заданные цифры, сочетания правил, чётность, киллер-области; при импорте проверяется уникальность.
-- Сохранилась поддержка генераторных кодов SL1–SL5.
-- Тема «Сепия» приведена к единой тёплой палитре с тёмными игровыми цифрами и приглушёнными выделениями.
-- `versionCode 74`, `versionName 6.5.6`.
+- Named start screen for custom puzzles, with reliable dismissal of the old overlay shade.
+- Unified embedded SVG icons in mode selector, navigation, custom editor, and related menus.
+- Existing seed formats, saves and puzzle generation are unchanged.
