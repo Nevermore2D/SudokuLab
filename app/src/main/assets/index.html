@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.10 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.11 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -745,8 +745,6 @@ body.sepia .homePrimary{color:#fff7e6}
 .homeMenuGrid .uiIcon{color:var(--accent);width:27px;height:27px}
 .homeMenuGrid strong{font-size:14px}.homeMenuGrid small{font-size:11px;line-height:1.4;color:var(--muted)}
 .homeFootnote{text-align:center;font-size:10px;line-height:1.5;color:var(--muted);margin:3px 4px}
-.homeNavBtn{flex:none;display:flex;align-items:center;gap:5px;font-weight:730;font-size:12px;min-height:36px;padding:8px 10px;color:var(--accent)}
-.homeNavBtn .uiIcon{width:17px;height:17px}
 .settingSummaryTitle{display:inline-flex!important;align-items:center;gap:9px;min-width:0}
 .settingSummaryTitle .uiIcon{width:18px;height:18px;color:var(--accent);flex:none}
 .themeChoices button{display:inline-flex;align-items:center;justify-content:center;gap:4px}
@@ -831,12 +829,10 @@ body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) b
  .gameMeta{width:100%;align-self:auto;justify-content:flex-start;gap:9px;min-height:17px;font-size:10.5px;line-height:1.2}
  .gameSettingsTop{width:34px;height:32px;min-height:32px;padding:5px}
  .gameSettingsTop .uiIcon{width:17px;height:17px}
- .header .homeNavBtn{min-height:32px;padding:5px 8px}
 }
 @media (max-width:700px) and (orientation:portrait) and (max-height:490px){
  .header{display:flex!important;height:27px!important;min-height:27px!important}
  .gameSettingsTop{min-height:25px;height:25px;width:28px;padding:3px}
- .header .homeNavBtn{min-height:25px;height:25px;padding:3px 6px}
 }
 </style>
 </head>
@@ -873,7 +869,7 @@ body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) b
  </div>
 </section>
 <main>
- <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div><div class="gameHeaderActions"><button type="button" class="homeNavBtn" id="homeNavBtn" aria-label="Главное меню"><span data-ui-icon="home"></span><span>Меню</span></button><button type="button" id="gameSettingsTop" class="gameSettingsTop" title="Настройки" aria-label="Открыть настройки"><span data-ui-icon="settings"></span></button></div></header>
+ <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div><div class="gameHeaderActions"><button type="button" id="gameSettingsTop" class="gameSettingsTop" title="Настройки" aria-label="Открыть настройки"><span data-ui-icon="settings"></span></button></div></header>
  <section class="setup" aria-label="Генератор"><button class="modeBtn" id="modeBtn" type="button" aria-expanded="false" aria-controls="gallery"><span class="modeIcon" id="modeIcon"></span><span class="modeText"><span class="overLabel">Вид судоку</span><span id="modeName">Классика</span></span><span class="chevron">⌄</span></button><button id="difficultyBtn" class="difficultyBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="difficultyGallery"><span class="diffDot">●</span><span class="diffText"><small>Сложность</small><strong id="difficultyName">Средняя</strong></span><span class="chevron">⌄</span></button><button id="newBtn" class="newBtn" type="button"><span data-ui-icon="plus-circle"></span> Новая</button></section>
  <section id="newGameGallery" class="newGameGallery" hidden role="dialog" aria-label="Действия с игрой"><div class="galleryTitle"><strong>Новая игра</strong><button class="panelX" id="newGameClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбери действие. Текущая игра сохранена, пока ты не подтвердил замену.</p><div class="gameChoiceGrid"><button type="button" class="gameChoiceCard primary" id="createPuzzle"><span class="choiceIcon" data-ui-icon="sparkles"></span><span><strong>Создать новую</strong><small>Текущий вид и выбранная сложность. Заменит текущую задачу этого вида.</small></span><b>›</b></button><button type="button" class="gameChoiceCard" id="restartPuzzle"><span class="choiceIcon" data-ui-icon="refresh"></span><span><strong>Начать заново</strong><small>Вернуть исходное поле, очистить цифры и заметки.</small></span><b>›</b></button></div><div class="seedTools">
   <div class="seedHeading"><strong>Обмен seed-кодами</strong><small>SL1–SL5 — генераторные задачи; SLC1 — собственные задачи с цифрами и областями. Прогресс и заметки код не переносит.</small></div>
@@ -2979,7 +2975,6 @@ function wire(){
  $('openSeedFile').addEventListener('click',()=>$('seedFile').click());
  $('seedFile').addEventListener('change',async e=>{await importSeedFile(e.target.files?.[0]);e.target.value='';});
  $('loadSeed').addEventListener('click',async()=>{try{await applySeedCode($('seedInput').value);}catch(err){toast(err.message,'error');}});
- $('homeNavBtn').addEventListener('click',showHome);
  $('homeContinue').addEventListener('click',dismissHome);
  $('homeNew').addEventListener('click',showPuzzleHub);
  $('homeCustom').addEventListener('click',()=>openCustomEditor());

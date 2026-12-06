@@ -1,0 +1,11 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const html = fs.readFileSync(path.join(__dirname, '../app/src/main/assets/index.html'), 'utf8');
+assert.doesNotMatch(html, /id=\"homeNavBtn\"/, 'No duplicate top-menu shortcut');
+assert.match(html, /id=\"gameSettingsTop\"[^>]+aria-label=\"Открыть настройки\"/, 'Top-right Settings remains');
+assert.match(html, /id=\"gameHomeQuick\"/, 'Lower Menu button remains');
+assert.match(html, /\$\('gameHomeQuick'\)\.addEventListener\('click',showHome\)/);
+assert.match(html, /\$\('gameSettingsTop'\)\.addEventListener\('click'/);
+console.log('PASS: only settings at top right, home navigation via bottom menu');
