@@ -1,3 +1,9 @@
+## SudokuLab v6.5.1 maintenance release
+
+Fix Septoku remaining-number counters, consistent highlighting for player-entered matching digits, and mistake counters that no longer reveal hidden correctness when solution checking is disabled. Generation, rule combinations and save file structure are unchanged.
+
+---
+
 # SudokuLab v6.5.0
 
 **First stable release of the redesigned combination builder.**
