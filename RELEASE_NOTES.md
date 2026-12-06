@@ -42,3 +42,9 @@ Fix Septoku remaining-number counters, consistent highlighting for player-entere
 
 - Более заметные киллер-области в септодоку, не совпадающие с контуром шестиугольников.
 - Единая палитра акцента для большинства интерактивных элементов, включая подсказки и клавиатуру.
+
+
+## 6.5.4
+
+- Dual dashed Killer boundaries, thinner hex cage strokes.
+- Optional colorful Killer cages; neutral outlines follow the theme accent.

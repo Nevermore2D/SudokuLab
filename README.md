@@ -87,3 +87,12 @@ In **New → Seed codes**:
 
 - В септодоку границы киллер-областей перенесены внутрь шестиугольников, получили контрастную двойную линию; суммы в отдельных плашках.
 - Выбранный цветовой акцент применяется к основным кнопкам, настройкам, подсказкам, кандидатам и выделению поля. Красный цвет ошибок и различие меток чётности сохранены.
+
+
+## SudokuLab 6.5.4: Killer UI
+
+- Two inset dashed boundaries when two Killer cages touch on rectangular boards.
+- Hexagonal Killer cages use thin double boundaries.
+- Killer boundary colors follow the selected UI accent.
+- **Settings > Appearance > Colorful Killer regions** toggles per-cage colors.
+- This setting is saved with game progress and exported through JSON.
