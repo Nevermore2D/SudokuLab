@@ -1,0 +1,11 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const html = fs.readFileSync(path.resolve(__dirname, '../app/src/main/assets/index.html'), 'utf8');
+assert.match(html, /step\.facts\.length<=1\?1:2/, 'Candidate cards use at most two columns');
+assert.match(html, /grid-auto-rows:max-content!important/, 'Grid rows size to their content');
+assert.match(html, /\.hintFacts \.hintFact\{[\s\S]*?height:auto!important;[\s\S]*?overflow:visible!important/, 'Cards must not clip text');
+assert.match(html, /\.hintFacts \.hintFact span\{[\s\S]*?overflow-wrap:anywhere!important/, 'Explanation words wrap inside tiles');
+assert.match(html, /area\.scrollTop=prevScroll/, 'Tapping a candidate preserves list scroll');
+console.log('PASS: hint cards grow to fit text and scroll without clipping');
