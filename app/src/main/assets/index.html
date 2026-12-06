@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.3 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.3 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -494,6 +494,79 @@ body.light .cell.same .digit{color:#0069a6}
 .hexCell.same .hexDigit{fill:var(--accent);font-weight:950;
   paint-order:stroke;stroke:var(--bg);stroke-width:.055px}
 body.light .hexCell.same .hexDigit{fill:#0069a6;stroke:#e5f4fb}
+
+/* v6.5.3 — shared accent tokens for the entire interface. */
+body{
+ --accent-on:#0c1a29;
+ --hint-focus-color:color-mix(in srgb,var(--accent) 78%,var(--purple));
+ --hint-support-color:color-mix(in srgb,var(--accent) 65%,var(--fg));
+ --hyper-color:color-mix(in srgb,var(--accent) 57%,var(--purple));
+ --cage-line:color-mix(in srgb,var(--gold) 86%,var(--accent));
+ --cage-soft:color-mix(in srgb,var(--gold) 7%,var(--bg));
+ --accent-button-shadow:color-mix(in srgb,var(--accent) 30%,transparent);
+}
+body.light{--accent-on:#ffffff;--cage-soft:color-mix(in srgb,var(--gold) 10%,var(--surface))}
+/* Related cells should follow the selected accent as well, not remain blue. */
+body[data-accent="violet"]{--related:#2b2940}
+body.light[data-accent="violet"]{--related:#f0e9fb}
+body[data-accent="mint"]{--related:#1c3535}
+body.light[data-accent="mint"]{--related:#e2f5ee}
+body[data-accent="amber"]{--related:#362c23}
+body.light[data-accent="amber"]{--related:#f9f0e1}
+body.highlight-soft .cell.hintSupport{background:color-mix(in srgb,var(--accent) 10%,var(--bg))!important}
+body.highlight-strong .cell.hintSupport{background:color-mix(in srgb,var(--accent) 34%,var(--bg))!important}
+body.highlight-soft .cell.hintFocus{background:color-mix(in srgb,var(--accent) 15%,var(--bg))!important}
+body.highlight-strong .cell.hintFocus{background:color-mix(in srgb,var(--accent) 40%,var(--bg))!important}
+/* Primary actions and tools */
+.newBtn,.light .newBtn{background:var(--accent);border-color:var(--accent);color:var(--accent-on)}
+.assistRow .hintBtn,.hintBtn{
+ background:linear-gradient(110deg,var(--accent),color-mix(in srgb,var(--accent) 82%,var(--surface2)))!important;
+ border-color:var(--accent)!important;color:var(--accent-on)!important;
+ box-shadow:0 3px 14px var(--accent-button-shadow)!important;
+}
+.assistRow .hintBtn span{color:inherit}
+.setting input:checked+i{background:var(--accent)}
+.diffDot{color:var(--accent)}
+.difficultyBtn[data-level=expert] .diffDot,.difficultyBtn[data-level=master] .diffDot{color:var(--accent)}
+.difficultyCard[data-level=expert] .difficultyNum,.difficultyCard[data-level=master] .difficultyNum{color:var(--accent)}
+.hintPanel{border-color:var(--accent)}
+.hintTag{color:var(--accent)}
+.hintNav .hintNext{border-color:var(--accent);background:var(--accentBg)}
+body.hint-mode .hintPanel:not([hidden]){border-color:var(--accent)}
+.hintLegendFocus{background:var(--hint-focus-color)}
+.hintLegendSupport{background:var(--hint-support-color)}
+.hintCue{border-color:var(--accent);color:var(--fg);background:var(--surface2)}
+.cell.hintTarget:not(.answerWrong){box-shadow:inset 0 0 0 3px var(--hint-focus-color);background:var(--accentBg)}
+.cell.hintFocus:not(.answerWrong){box-shadow:inset 0 0 0 3px var(--hint-focus-color);background:var(--accentBg)}
+.cell.hintSupport:not(.answerWrong):not(.hintFocus):not(.selected){box-shadow:inset 0 0 0 2px var(--hint-support-color);background:var(--related)}
+body.hint-mode .cell.hintFocus:not(.answerWrong){box-shadow:inset 0 0 0 3px var(--hint-focus-color)}
+body.hint-mode .cell.hintSupport:not(.answerWrong):not(.hintFocus){box-shadow:inset 0 0 0 2px var(--hint-support-color)}
+body.hint-mode .hexCell.hintFocus .hexShape{stroke:var(--hint-focus-color)}
+.hexCell.hintFocus .hexShape{stroke:var(--hint-focus-color);fill:var(--accentBg)}
+.hexCell.hintSupport .hexShape{stroke:var(--hint-support-color);fill:var(--related)}
+.gridOverlay .hyperEdge{stroke:var(--hyper-color)}
+.cell .notes span.noteMatch,body.light .cell .notes span.noteMatch{
+ color:var(--accent-on);background:var(--accent);
+ box-shadow:0 0 0 1px var(--accent);font-weight:950;
+}
+.hexNote.noteMatch,body.light .hexNote.noteMatch{fill:var(--accent);stroke:var(--bg);stroke-width:.10px}
+body.light .cell.same .digit{color:var(--accent)}
+body.light .hexCell.same .hexDigit{fill:var(--accent);stroke:var(--bg)}
+/* Killer on square grids: a warm outline remains distinct from hyper areas. */
+.gridOverlay .cageEdge{stroke:var(--cage-line);stroke-width:.55;stroke-dasharray:1.04 .55;opacity:1}
+.cell .cageSum{color:var(--cage-line);text-shadow:0 1px 2px var(--bg)}
+/* Hex cage: inset bright two-layer strokes, not coincident with normal hex edges. */
+.hexCageEdgeBase{fill:none;stroke:var(--bg);stroke-width:.20;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.95}
+.hexCageOutline{fill:none;stroke:var(--cage-line);stroke-width:.105;stroke-dasharray:.21 .095;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:1}
+.hexCell.hexCageTone0:not(.related):not(.same):not(.selected):not(.bad):not(.answerWrong):not(.hintFocus):not(.hintSupport):not(.hexOdd):not(.hexEven) .hexShape{fill:var(--cage-soft)}
+.hexCell.hexCageTone1:not(.related):not(.same):not(.selected):not(.bad):not(.answerWrong):not(.hintFocus):not(.hintSupport):not(.hexOdd):not(.hexEven) .hexShape{fill:color-mix(in srgb,var(--gold) 12%,var(--bg))}
+body.light .hexCell.hexCageTone1:not(.related):not(.same):not(.selected):not(.bad):not(.answerWrong):not(.hintFocus):not(.hintSupport):not(.hexOdd):not(.hexEven) .hexShape{fill:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.hexCell.hexInCage .hexFlower{opacity:.30;stroke:var(--accent)}
+.hexSumPlate{fill:var(--surface);stroke:var(--cage-line);stroke-width:.055;pointer-events:none;opacity:.96}
+.hexCageSum{fill:var(--cage-line);font-weight:950;font-size:.40px;paint-order:stroke;stroke:var(--surface);stroke-width:.032px;pointer-events:none}
+/* Nonsemantic selected states are always driven by the chosen palette. */
+.num.selectedDigit{border-color:var(--accent);color:var(--accent);background:var(--accentBg);box-shadow:inset 0 0 0 1px var(--accent)}
+.hexCell.same .hexDigit{fill:var(--accent)}
 </style>
 </head>
 <body>
@@ -1577,26 +1650,41 @@ function hexBoard(s,sp,bad,related,sameDigit){
   if(hintStep){const visual=hintVisual();if(visual.focus.includes(i))classes.push('hintFocus');else if(visual.support.includes(i))classes.push('hintSupport');}
   if(sp.flowerCenters.includes(i))classes.push('flowerCenter');
   if(hasRule(sp,'parity')&&sp.parities[i])classes.push(sp.parities[i]===1?'hexOdd':'hexEven');
-  if(hasRule(sp,'killer')&&sp.cageAt[i]>=0)classes.push('hexInCage');
+  if(hasRule(sp,'killer')&&sp.cageAt[i]>=0){classes.push('hexInCage');classes.push('hexCageTone'+(sp.cageAt[i]%2));}
   let content=`<polygon class="hexShape" points="${pts}"/>`;
+  if(sp.flowerCenters.includes(i))content+='<circle class="hexFlower" cx="0" cy="0" r=".60"/><circle class="hexDot" cx="0" cy=".45" r=".06"/>';
   if(hasRule(sp,'killer')&&sp.cageAt[i]>=0){
-   const offsets=[[1,-1],[1,0],[0,1],[-1,1],[-1,0],[0,-1]],vertices=Array.from({length:6},(_,k)=>{const a=(-90+60*k)*Math.PI/180;return [Math.cos(a),Math.sin(a)]});
+   // An inset polygon makes the cage visible *inside* the hexagon, rather
+   // than overlapping its regular grid border. The ordered axial offsets
+   // correspond exactly to the six edges of the pointy-top hexagon.
+   const offsets=[[1,-1],[1,0],[0,1],[-1,1],[-1,0],[0,-1]];
+   const inset=.82;
+   const vertices=Array.from({length:6},(_,k)=>{
+    const a=(-90+60*k)*Math.PI/180;
+    return [Math.cos(a)*inset,Math.sin(a)*inset];
+   });
    const borders=offsets.map(([dq,dr],k)=>{
     const near=hexLookup.get([q+dq,r+dr].join(','));
     if(near!==undefined&&sp.cageAt[near]===sp.cageAt[i])return '';
-    const a=vertices[k],b=vertices[(k+1)%6];return `M${a[0].toFixed(3)},${a[1].toFixed(3)}L${b[0].toFixed(3)},${b[1].toFixed(3)}`;
+    const a=vertices[k],b=vertices[(k+1)%6];
+    return `M${a[0].toFixed(3)},${a[1].toFixed(3)}L${b[0].toFixed(3)},${b[1].toFixed(3)}`;
    }).filter(Boolean).join(' ');
-   content+=`<path class="hexCageOutline" d="${borders}"/>`;
+   // Dark underlay separates the gold dashes from cell boundaries and flowers.
+   content+=`<path class="hexCageEdgeBase" d="${borders}"/><path class="hexCageOutline" d="${borders}"/>`;
   }
-  if(sp.flowerCenters.includes(i))content+='<circle class="hexFlower" cx="0" cy="0" r=".78"/><circle class="hexDot" cx="0" cy=".59" r=".075"/>';
+
   if(entry)content+=`<text class="hexDigit" x="0" y=".23" text-anchor="middle">${entry}</text>`;
   else for(let j=0;j<sp.n;j++)if(s.notes[i]&(1<<j)){
     const angle=(j-1)*Math.PI*2/7-Math.PI/2,rx=j===0?0:Math.cos(angle)*.48,ry=j===0?0:Math.sin(angle)*.48;
     content+=`<text class="hexNote${sameDigit===j+1&&prefs.highlightSame?' noteMatch':''}" x="${rx.toFixed(3)}" y="${(ry+.075).toFixed(3)}" text-anchor="middle">${j+1}</text>`;
   }
   if(hasRule(sp,'parity')&&sp.parities[i])content+=`<text class="hexParityMark" x="-.62" y=".55">${sp.parities[i]===1?'○':'□'}</text>`;
-  if(hasRule(sp,'killer')&&sp.cageAt[i]>=0&&sp.cages[sp.cageAt[i]].cells[0]===i)content+=`<text class="hexCageSum" x=".4" y="-.50" text-anchor="middle">${sp.cages[sp.cageAt[i]].sum}</text>`;
-  content+=`<text class="hexCoord" x="0" y="-.73" text-anchor="middle">H${i+1}</text>`;
+  const isCageLabel=hasRule(sp,'killer')&&sp.cageAt[i]>=0&&sp.cages[sp.cageAt[i]].cells[0]===i;
+  if(isCageLabel){
+   const sum=sp.cages[sp.cageAt[i]].sum;
+   content+=`<rect class="hexSumPlate" x="-.59" y="-.72" width=".88" height=".47" rx=".11"/><text class="hexCageSum" x="-.15" y="-.36" text-anchor="middle">${sum}</text>`;
+  }
+  content+=`<text class="hexCoord" x="${isCageLabel?'.42':'0'}" y="-.73" text-anchor="middle">H${i+1}</text>`;
   if(wrongCells.has(i))content+='<text class="hexWrong" x=".48" y="-.38" text-anchor="middle">×</text>';
   pieces.push(`<g class="${classes.join(' ')}" data-cell="${i}" tabindex="0" role="button" aria-label="Шестиугольник ${i+1}, ${entry||'пусто'}${given?', задано':''}" transform="translate(${x.toFixed(3)},${y.toFixed(3)})">${content}</g>`);
  }

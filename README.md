@@ -1,6 +1,6 @@
 # SudokuLab — Android
 
-**Version:** 6.5.2 (seed sharing release)
+**Version:** 6.5.3 (seed sharing release)
 
 SudokuLab is an offline Sudoku app for Android. The Android shell is written in Kotlin and hosts a bundled HTML/CSS/JavaScript puzzle engine inside a local WebView. No account or network connection is required to generate and solve puzzles.
 
@@ -74,10 +74,16 @@ The tag pattern `v6.5.*` triggers `.github/workflows/release.yml`, which publish
 - Matching player-entered digits highlight consistently in special-rule cells, including hexagonal boards.
 - With solution checking off, the mistake counter no longer compares input with the hidden answer. It counts only newly introduced visible rule conflicts when conflict highlighting is on; with both checks off it stays unchanged. Old counts are not retroactively altered.
 
-## 6.5.2 seed exchange
+## 6.5.3 seed exchange
 
 In **New → Seed codes**:
 - **Copy string** writes the current `SL1`–`SL5` code to the Android clipboard. **Save .txt** opens the Android Save Document picker and stores one UTF-8 seed string.
 - **From clipboard** imports the code directly; **Open .txt** opens the Android Open Document picker. Alternatively paste/type a seed into the field and press **Create from code**. Invalid and multi-line files are rejected.
 - Any replacement of a game with player moves requires the existing confirmation. **A seed never carries progress, notes, beacons, or solution data**; for those use the separate JSON progress backup.
 - Native clipboard/file buttons require the updated `MainActivity.kt` (updating only `index.html` is not sufficient). Browser HTML uses standard clipboard APIs and file downloads.
+
+
+### v6.5.3 — оформление
+
+- В септодоку границы киллер-областей перенесены внутрь шестиугольников, получили контрастную двойную линию; суммы в отдельных плашках.
+- Выбранный цветовой акцент применяется к основным кнопкам, настройкам, подсказкам, кандидатам и выделению поля. Красный цвет ошибок и различие меток чётности сохранены.

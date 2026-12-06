@@ -32,6 +32,8 @@ jobs:
         run: node tests/ui-regressions.cjs
       - name: Verify seed clipboard and file exchange
         run: node tests/seed-exchange.cjs
+      - name: Verify hexagonal killer visualization and theme accents
+        run: node tests/visual-theme.cjs
       - name: Assemble debug APK
         run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4

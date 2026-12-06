@@ -36,3 +36,9 @@ Fix Septoku remaining-number counters, consistent highlighting for player-entere
 - Certain rules cannot be applied to 4×4 or 6×6 (some have no complete valid grid).
 - Difficulty estimation is approximate for many variants.
 - The GitHub Actions artifact is a **debug-signed APK**, suitable for testing; use a permanent release-signing keystore before distributing future updates to end users.
+
+
+## 6.5.3 — визуальные исправления
+
+- Более заметные киллер-области в септодоку, не совпадающие с контуром шестиугольников.
+- Единая палитра акцента для большинства интерактивных элементов, включая подсказки и клавиатуру.

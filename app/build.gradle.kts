@@ -11,8 +11,8 @@ android {
         applicationId = "org.sudokulab.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 70
-        versionName = "6.5.2"
+        versionCode = 71
+        versionName = "6.5.3"
     }
 
     buildTypes {
