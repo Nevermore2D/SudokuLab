@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.9 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.10 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -811,6 +811,33 @@ main>.setup,main>#difficultyGallery,main>#newGameGallery,main>#gallery,main #sta
 .homeBackdrop:not([hidden]) .homeScreen,.puzzleHubBackdrop:not([hidden]) .puzzleHubScreen,.settingsHubBackdrop:not([hidden]) .settingsHubScreen{animation:sudokuScreenEnter .24s cubic-bezier(.2,.8,.2,1) both}
 body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){.homeBackdrop .homeScreen,.puzzleHubBackdrop .puzzleHubScreen,.settingsHubBackdrop .settingsHubScreen,body.gameEntering main{animation:none!important;transition:none!important}}
+
+/* v6.5.10 — game details and in-game settings access. */
+.gameHeaderActions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:none}
+.gameSettingsTop{display:grid;place-items:center;flex:none;width:38px;height:36px;min-height:36px;padding:7px;border-radius:11px;background:var(--surface2);color:var(--accent);border:1px solid var(--stroke2)}
+.gameSettingsTop .uiIcon{width:19px;height:19px}
+.gameSettingsTop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gameInfo{height:auto;min-height:0;align-items:flex-start;gap:8px}
+.gameIdentity{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:3px;flex:1 1 auto}
+.gameIdentity>strong{display:block;max-width:100%;overflow-wrap:anywhere;line-height:1.25;font-size:12px}
+.gameIdentityMeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.4;font-size:10px}
+.gameDifficulty{color:var(--accent);background:var(--accentBg);padding:2px 6px;border-radius:6px;font-weight:800;white-space:nowrap}
+.gameMeta{align-self:center;gap:6px}
+@media (max-width:700px){
+ .gameInfo{height:auto!important;min-height:0!important;display:flex;flex-direction:column;align-items:stretch;gap:3px;margin:3px 1px 5px}
+ .gameIdentity{width:100%;gap:3px}
+ .gameIdentity>strong{font-size:11.5px;line-height:1.22}
+ .gameIdentityMeta{font-size:10px}
+ .gameMeta{width:100%;align-self:auto;justify-content:flex-start;gap:9px;min-height:17px;font-size:10.5px;line-height:1.2}
+ .gameSettingsTop{width:34px;height:32px;min-height:32px;padding:5px}
+ .gameSettingsTop .uiIcon{width:17px;height:17px}
+ .header .homeNavBtn{min-height:32px;padding:5px 8px}
+}
+@media (max-width:700px) and (orientation:portrait) and (max-height:490px){
+ .header{display:flex!important;height:27px!important;min-height:27px!important}
+ .gameSettingsTop{min-height:25px;height:25px;width:28px;padding:3px}
+ .header .homeNavBtn{min-height:25px;height:25px;padding:3px 6px}
+}
 </style>
 </head>
 <body>
@@ -846,7 +873,7 @@ body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) b
  </div>
 </section>
 <main>
- <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div><button type="button" class="homeNavBtn" id="homeNavBtn" aria-label="Главное меню"><span data-ui-icon="home"></span><span>Меню</span></button></header>
+ <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div><div class="gameHeaderActions"><button type="button" class="homeNavBtn" id="homeNavBtn" aria-label="Главное меню"><span data-ui-icon="home"></span><span>Меню</span></button><button type="button" id="gameSettingsTop" class="gameSettingsTop" title="Настройки" aria-label="Открыть настройки"><span data-ui-icon="settings"></span></button></div></header>
  <section class="setup" aria-label="Генератор"><button class="modeBtn" id="modeBtn" type="button" aria-expanded="false" aria-controls="gallery"><span class="modeIcon" id="modeIcon"></span><span class="modeText"><span class="overLabel">Вид судоку</span><span id="modeName">Классика</span></span><span class="chevron">⌄</span></button><button id="difficultyBtn" class="difficultyBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="difficultyGallery"><span class="diffDot">●</span><span class="diffText"><small>Сложность</small><strong id="difficultyName">Средняя</strong></span><span class="chevron">⌄</span></button><button id="newBtn" class="newBtn" type="button"><span data-ui-icon="plus-circle"></span> Новая</button></section>
  <section id="newGameGallery" class="newGameGallery" hidden role="dialog" aria-label="Действия с игрой"><div class="galleryTitle"><strong>Новая игра</strong><button class="panelX" id="newGameClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбери действие. Текущая игра сохранена, пока ты не подтвердил замену.</p><div class="gameChoiceGrid"><button type="button" class="gameChoiceCard primary" id="createPuzzle"><span class="choiceIcon" data-ui-icon="sparkles"></span><span><strong>Создать новую</strong><small>Текущий вид и выбранная сложность. Заменит текущую задачу этого вида.</small></span><b>›</b></button><button type="button" class="gameChoiceCard" id="restartPuzzle"><span class="choiceIcon" data-ui-icon="refresh"></span><span><strong>Начать заново</strong><small>Вернуть исходное поле, очистить цифры и заметки.</small></span><b>›</b></button></div><div class="seedTools">
   <div class="seedHeading"><strong>Обмен seed-кодами</strong><small>SL1–SL5 — генераторные задачи; SLC1 — собственные задачи с цифрами и областями. Прогресс и заметки код не переносит.</small></div>
@@ -863,7 +890,7 @@ body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) b
  <section id="difficultyGallery" class="difficultyGallery" hidden role="dialog" aria-label="Выбор сложности"><div class="galleryTitle"><strong>Уровень сложности</strong><button class="panelX" id="difficultyClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбирай уровень для следующей задачи. Текущая игра не изменится, пока не нажмёшь «Новая».</p><div id="difficultyGrid" class="difficultyGrid"></div></section>
  <section id="gallery" class="gallery" hidden><div class="galleryTitle"><strong>Выберите правила</strong><button class="panelX" id="galleryClose" type="button" aria-label="Закрыть">✕</button></div><div id="modeGrid" class="modeGrid"></div></section>
  <details id="modeRules" class="modeRules"><summary><span class="ruleIcon">ⓘ</span><strong>Правила: <span id="modeRulesName">Классическое</span></strong><span class="ruleChevron">Подробнее ▾</span></summary><div id="modeRulesBody" class="modeRulesBody"></div><button id="rulesClose" class="panelX ruleClose" type="button" aria-label="Закрыть правила">✕</button></details>
- <div class="gameInfo"><div><strong id="gameHeading">Классическое</strong> · <span id="givenCount">—</span></div><div class="gameMeta"><span>◷ <span id="timer" class="timer">00:00</span></span><span id="progress">0 / 81</span><button type="button" class="statsMiniBtn" id="statsQuick" title="Статистика и рекорды" aria-label="Открыть статистику"><span data-ui-icon="chart"></span></button><span id="statsPill" class="statsPill" hidden><span id="hintStat" title="Использованные подсказки">✦ <b id="hintCount">0</b></span><span id="errorStat" title="Ошибочные вводы">× <b id="errorCount">0</b></span></span></div></div>
+ <div class="gameInfo"><div class="gameIdentity"><strong id="gameHeading">Классическое</strong><div class="gameIdentityMeta"><span id="gameDifficulty" class="gameDifficulty">Средняя</span><span id="givenCount">—</span></div></div><div class="gameMeta"><span>◷ <span id="timer" class="timer">00:00</span></span><span id="progress">0 / 81</span><button type="button" class="statsMiniBtn" id="statsQuick" title="Статистика и рекорды" aria-label="Открыть статистику"><span data-ui-icon="chart"></span></button><span id="statsPill" class="statsPill" hidden><span id="hintStat" title="Использованные подсказки">✦ <b id="hintCount">0</b></span><span id="errorStat" title="Ошибочные вводы">× <b id="errorCount">0</b></span></span></div></div>
  <section class="board" id="board" role="group" aria-label="Игровое поле судоку"><div class="boardGrid" id="boardGrid"></div><svg id="overlay" class="gridOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><button id="boardZoomReset" class="boardZoomReset" type="button" hidden aria-label="Сбросить увеличение поля">100% ↺</button><div class="loading" id="loading" hidden><div class="loadingInner"><div class="spinner"></div><div class="loadingText">Генерация судоку</div><div class="loadingSmall" id="generationPct">Подбираем головоломку…</div></div></div></section>
  <div class="variantNote"><span class="hint" id="variantHint">Выберите клетку</span><span class="state" id="conflicts"></span></div><div class="hintCueBar"><div id="hintCue" class="hintCue" hidden></div></div>
  <div class="toolRow"><button class="tool" id="undoBtn" type="button"><b>↶</b>Отменить</button><button class="tool" id="redoBtn" type="button"><b>↷</b>Повторить</button><button class="tool" id="eraseBtn" type="button"><b>⌫</b>Стереть</button><button class="tool" id="noteBtn" type="button" aria-pressed="false"><b>✎</b>Заметки: <span id="noteText">Выкл</span></button></div>
@@ -2014,7 +2041,7 @@ function modeTitle(){const m=E.MODES.find(x=>x.id===currentMode);$('modeName').t
 const DIFF_META=[['beginner','01','Новичок','Много открытых цифр, первые шаги'],['easy','02','Лёгкая','Одиночные кандидаты'],['medium','03','Средняя','Больше связей и ограничений'],['hard','04','Сложная','Нужен анализ кандидатов'],['expert','05','Эксперт','Многоэтапные рассуждения'],['master','06','Мастер','Для опытных решателей']];
 function renderDifficulty(){const grid=$('difficultyGrid');grid.innerHTML=DIFF_META.map(([id,no,name,desc])=>`<button class="difficultyCard ${id===currentDifficulty?'active':''}" data-level="${id}" type="button" aria-pressed="${id===currentDifficulty}"><span class="difficultyNum">${no}</span><span class="difficultyDetails"><strong>${name}</strong><small>${desc}</small></span><span class="difficultyTick">${id===currentDifficulty?'✓':'›'}</span></button>`).join('');}
 function selectDifficulty(level){if(!DIFF_NAMES[level])return;currentDifficulty=level;modeTitle();save();toast('Для создания задачи уровня «'+DIFF_NAMES[level]+'» нажми «Новая».');}
-function updateGameInfo(){const s=session();if(!s)return;const m=E.MODES.find(x=>x.id===currentMode);$('gameHeading').textContent=s.mode==='combo'?'Комбо '+(s.comboGeometry==='septoku'?'⬡':s.comboGeometry==='mini6'?'6×6':s.comboGeometry==='mini4'?'4×4':'9×9')+' · '+(s.comboRules||[]).map(r=>E.MODES.find(m=>m.id===r)?.short||r).join(' + '):s.custom?(s.customName||m.name+' · своя'):m.name;$('givenCount').textContent=s.clues+' начальных цифр';$('timer').textContent=timeText(s.elapsed||0);$('timer').parentElement.hidden=!prefs.showTimer;$('hintCount').textContent=String(Number(s.hintsUsed)||0);$('errorCount').textContent=String(Number(s.mistakes)||0);$('hintStat').hidden=!prefs.showHintsCount;$('errorStat').hidden=!prefs.showErrorsCount;$('statsPill').hidden=!prefs.showHintsCount&&!prefs.showErrorsCount;}
+function updateGameInfo(){const s=session();if(!s)return;const m=E.MODES.find(x=>x.id===currentMode);$('gameHeading').textContent=s.mode==='combo'?'Комбо '+(s.comboGeometry==='septoku'?'⬡':s.comboGeometry==='mini6'?'6×6':s.comboGeometry==='mini4'?'4×4':'9×9')+' · '+(s.comboRules||[]).map(r=>E.MODES.find(m=>m.id===r)?.short||r).join(' + '):s.custom?(s.customName||m.name+' · своя'):m.name;$('givenCount').textContent=s.clues+' начальных цифр';$('gameDifficulty').textContent=DIFF_NAMES[s.difficulty]||DIFF_NAMES[currentDifficulty]||'—';$('timer').textContent=timeText(s.elapsed||0);$('timer').parentElement.hidden=!prefs.showTimer;$('hintCount').textContent=String(Number(s.hintsUsed)||0);$('errorCount').textContent=String(Number(s.mistakes)||0);$('hintStat').hidden=!prefs.showHintsCount;$('errorStat').hidden=!prefs.showErrorsCount;$('statsPill').hidden=!prefs.showHintsCount&&!prefs.showErrorsCount;}
 function cellDiag(r,c,n){
  if(currentMode!=='diagonal'&&!(currentMode==='combo'&&session()?.comboRules?.includes('diagonal')))return '';
  let paths='';if(r===c)paths+=`<path class="band a" d="M0 0 L100 100"/><path class="line a" d="M0 0 L100 100"/>`;
@@ -2958,6 +2985,7 @@ function wire(){
  $('homeCustom').addEventListener('click',()=>openCustomEditor());
  $('homeStats').addEventListener('click',openStats);
  $('homeSettings').addEventListener('click',()=>{$('settingsHubBackdrop').hidden=false;});
+ $('gameSettingsTop').addEventListener('click',()=>{window.SudokuClosePanels?.();$('homeBackdrop').hidden=true;$('settingsHubBackdrop').hidden=false;});
  $('hubBack').addEventListener('click',showHome);
  $('settingsHubBack').addEventListener('click',()=>{$('settingsHubBackdrop').hidden=true;});
  $('optionsClose').addEventListener('click',()=>{$('settingsHubBackdrop').hidden=true;});

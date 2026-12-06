@@ -1,6 +1,6 @@
 # SudokuLab — Android
 
-**Version:** 6.5.9
+**Version:** 6.5.10
 
 SudokuLab is an offline Sudoku app for Android. The Android shell is written in Kotlin and hosts a bundled HTML/CSS/JavaScript puzzle engine inside a local WebView. No account or network connection is required to generate and solve puzzles.
 
@@ -122,3 +122,10 @@ In **New → Seed codes**:
 ### 6.5.7 UI
 - Custom puzzles now have a named start card and explicit Start button; the previous drawer shade is dismissed.
 - Menu and game-mode icons use self-contained inline SVG assets, with no external font or network dependency.
+
+
+### v6.5.10 — информация в игре и быстрые настройки
+
+- В игровом экране снова видны название и правила текущей головоломки, сложность и количество исходных цифр. Информация не является переключателем режима.
+- В правом верхнем углу игры добавлена SVG-кнопка настроек; существующие кнопки «Меню» сохранены.
+- Открытие настроек приостанавливает таймер, возврат из настроек приводит в тот экран, откуда они были открыты.
