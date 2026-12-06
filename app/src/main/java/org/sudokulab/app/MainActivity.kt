@@ -2,6 +2,9 @@ package org.sudokulab.app
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.res.Configuration
@@ -26,9 +29,9 @@ import org.json.JSONObject
 import java.io.ByteArrayInputStream
 
 /**
- * Android host for the offline Sudoku Lab v5 engine.
+ * Android host for the offline SudokuLab engine.
  * Puzzle generation/logic/UI remains within bundled assets/index.html.
- * The host supplies safe asset loading and Android's document picker for JSON backups.
+ * The host supplies safe asset loading, document pickers and clipboard seed exchange.
  */
 class MainActivity : Activity() {
     companion object {
@@ -43,6 +46,7 @@ class MainActivity : Activity() {
     private lateinit var webView: WebView
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
     private var pendingExport: String? = null
+    private var pendingExportMessage: String = "Прогресс сохранён"
 
     private val assetLoader by lazy {
         WebViewAssetLoader.Builder()
@@ -127,7 +131,7 @@ class MainActivity : Activity() {
                 uploadCallback = filePathCallback
                 val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                     addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "application/json"
+                    type = "*/*"
                     putExtra(Intent.EXTRA_MIME_TYPES,
                         arrayOf("application/json", "text/plain", "application/octet-stream"))
                 }
@@ -145,33 +149,66 @@ class MainActivity : Activity() {
         webView.loadUrl(INDEX_URL)
     }
 
+    private fun openSaveDialog(content: String, filename: String, mime: String, successMessage: String) {
+        runOnUiThread {
+            pendingExport = content
+            pendingExportMessage = successMessage
+            val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = mime
+                putExtra(Intent.EXTRA_TITLE, filename)
+            }
+            try {
+                startActivityForResult(intent, REQUEST_EXPORT)
+            } catch (_: Exception) {
+                pendingExport = null
+                Toast.makeText(this@MainActivity, "Не удалось открыть окно сохранения", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     private inner class BackupBridge {
+        private val validSeed = Regex("^SL[1-5]:[A-Za-z0-9:+_-]{1,160}$")
+
         @JavascriptInterface
         fun saveExport(json: String) {
-            // Bridge accepts ONLY Sudoku Lab's own export format.
             if (json.length > MAX_BACKUP_SIZE) return
             try {
                 val data = JSONObject(json)
                 if (data.optString("type") != "sudoku-lab-export" || data.optInt("version") != 1) return
-            } catch (_: Exception) {
-                return
-            }
-            runOnUiThread {
-                pendingExport = json
-                val name = "sudoku-lab-" + java.text.SimpleDateFormat(
-                    "yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date()) + ".json"
-                val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "application/json"
-                    putExtra(Intent.EXTRA_TITLE, name)
-                }
-                try {
-                    startActivityForResult(intent, REQUEST_EXPORT)
-                } catch (_: Exception) {
-                    pendingExport = null
-                    Toast.makeText(this@MainActivity, "Не удалось открыть окно сохранения", Toast.LENGTH_LONG).show()
-                }
-            }
+            } catch (_: Exception) { return }
+            val name = "sudoku-lab-" + java.text.SimpleDateFormat(
+                "yyyy-MM-dd", java.util.Locale.ROOT).format(java.util.Date()) + ".json"
+            openSaveDialog(json, name, "application/json", "Прогресс сохранён")
+        }
+
+        @JavascriptInterface
+        fun saveSeedFile(code: String) {
+            val clean = code.trim()
+            if (!validSeed.matches(clean)) return
+            val stamp = java.text.SimpleDateFormat("yyyyMMdd-HHmmss", java.util.Locale.ROOT)
+                .format(java.util.Date())
+            openSaveDialog(clean + "\n", "SudokuLab-seed-$stamp.txt", "text/plain", "Seed сохранён")
+        }
+
+        @JavascriptInterface
+        fun copySeedToClipboard(code: String): Boolean {
+            if (!validSeed.matches(code.trim())) return false
+            return try {
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                clipboard.setPrimaryClip(ClipData.newPlainText("SudokuLab seed", code.trim()))
+                true
+            } catch (_: Exception) { false }
+        }
+
+        @JavascriptInterface
+        fun readSeedClipboard(): String {
+            return try {
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                val contents = clipboard.primaryClip ?: return ""
+                (contents.getItemAt(0).coerceToText(this@MainActivity)?.toString() ?: "")
+                    .trim().take(180)
+            } catch (_: Exception) { "" }
         }
     }
 
@@ -193,7 +230,7 @@ class MainActivity : Activity() {
                         val output = contentResolver.openOutputStream(data.data!!)
                             ?: error("File output stream unavailable")
                         output.bufferedWriter(Charsets.UTF_8).use { it.write(payload) }
-                        Toast.makeText(this, "Прогресс сохранён", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, pendingExportMessage, Toast.LENGTH_SHORT).show()
                     } catch (e: Exception) {
                         Toast.makeText(this, "Ошибка сохранения: " + e.message,
                             Toast.LENGTH_LONG).show()

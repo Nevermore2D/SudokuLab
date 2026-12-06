@@ -1,3 +1,14 @@
+# SudokuLab v6.5.2
+
+### Seed exchange
+
+- Copy a seed as an `SL1`–`SL5` string and paste/import it directly from the clipboard.
+- Export a standalone UTF-8 `.txt` seed file via Android's system document picker, and import that file via Open Document.
+- Validate seed codes before replacing a game, with a confirmation when replacing a game in progress.
+- Preserve the existing independent JSON progress backup. The seed contains no saved moves, notes, or solutions.
+
+---
+
 ## SudokuLab v6.5.1 maintenance release
 
 Fix Septoku remaining-number counters, consistent highlighting for player-entered matching digits, and mistake counters that no longer reveal hidden correctness when solution checking is disabled. Generation, rule combinations and save file structure are unchanged.

@@ -55,4 +55,4 @@ assert.match(html,/\.cell\.same:not\(\.selected\)[^\{]+\{\s*background:var\(--sa
 assert.match(html,/\.hexCell\.same:not\(\.selected\)[^\{]+\.hexShape\{\s*fill:var\(--same\)!important/);
 assert.match(html,/class="hexDigit"/);
 assert.match(html,/classes\.push\('same'\)/);
-console.log('SudokuLab 6.5.1: Septoku counts, error privacy, and highlight style regressions PASS.');
+console.log('SudokuLab: Septoku counts, error privacy, and highlight style regressions PASS.');

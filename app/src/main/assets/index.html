@@ -363,6 +363,10 @@ body.notes-small .hexNote{font-size:.28px}body.notes-large .hexNote{font-size:.3
 .seedCurrent code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;align-self:center;font-size:10px;padding-left:4px;color:var(--fg)}
 .seedCurrent button,.seedInputRow button{flex:none;font-size:11px;font-weight:750;min-height:38px;padding:5px 9px}
 .seedInputRow input{min-width:0;flex:1;border:1px solid var(--stroke2);border-radius:10px;background:var(--surface2);color:var(--fg);font-size:12px;padding:8px}
+.seedActionGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.seedActionGrid button{min-width:0;min-height:43px;padding:7px 5px;font-size:12px;font-weight:760;white-space:normal;line-height:1.2;background:var(--surface2);border:1px solid var(--stroke2)}
+.seedActionGrid button:disabled{opacity:.42}
+.seedStartBtn{width:100%;min-height:42px;font-size:12px;font-weight:810;background:var(--accentBg);border-color:var(--accent)}
 .seedTools .gameChoiceCard{width:100%;margin-top:3px}
 .victoryAward{font-size:14px;font-weight:850;color:var(--gold);background:var(--surface2);border:1px solid var(--stroke2);border-radius:12px;padding:10px;margin-top:6px}
 .victoryRecord{font-size:12px;color:var(--accent);font-weight:770;margin:10px 0 0}.victoryRecord:empty{display:none}
@@ -497,10 +501,15 @@ body.light .hexCell.same .hexDigit{fill:#0069a6;stroke:#e5f4fb}
  <header class="header"><div class="brand"><div class="overline">SudokuLab · офлайн</div><h1>SudokuLab</h1><div class="sub">12 видов · логические подсказки · офлайн</div></div><button id="themeBtn" class="themeBtn" type="button">☀ Светлая</button></header>
  <section class="setup" aria-label="Генератор"><button class="modeBtn" id="modeBtn" type="button" aria-expanded="false" aria-controls="gallery"><span class="modeIcon" id="modeIcon">▦</span><span class="modeText"><span class="overLabel">Вид судоку</span><span id="modeName">Классика</span></span><span class="chevron">⌄</span></button><button id="difficultyBtn" class="difficultyBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="difficultyGallery"><span class="diffDot">●</span><span class="diffText"><small>Сложность</small><strong id="difficultyName">Средняя</strong></span><span class="chevron">⌄</span></button><button id="newBtn" class="newBtn" type="button">↻ Новая</button></section>
  <section id="newGameGallery" class="newGameGallery" hidden role="dialog" aria-label="Действия с игрой"><div class="galleryTitle"><strong>Новая игра</strong><button class="panelX" id="newGameClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбери действие. Текущая игра сохранена, пока ты не подтвердил замену.</p><div class="gameChoiceGrid"><button type="button" class="gameChoiceCard primary" id="createPuzzle"><span class="choiceIcon">✧</span><span><strong>Создать новую</strong><small>Текущий вид и выбранная сложность. Заменит текущую задачу этого вида.</small></span><b>›</b></button><button type="button" class="gameChoiceCard" id="restartPuzzle"><span class="choiceIcon">↺</span><span><strong>Начать заново</strong><small>Вернуть исходное поле, очистить цифры и заметки.</small></span><b>›</b></button></div><div class="seedTools">
-  <div class="seedHeading"><strong>Коды головоломок</strong><small>SL1–SL3 — старые задачи; SL4 — комбинации с выбором поля и киллером</small></div>
-  <div class="seedCurrent"><code id="currentSeed">Код появится после генерации</code><button id="copySeed" type="button">Копировать</button></div>
-  <label class="seedLabel" for="seedInput">Ввести seed друга или свою предыдущую задачу</label>
-  <div class="seedInputRow"><input id="seedInput" type="text" placeholder="SL1:classic:hard:AB12CD34" autocapitalize="off" spellcheck="false" maxlength="90"><button type="button" id="loadSeed">Создать по коду</button></div>
+  <div class="seedHeading"><strong>Обмен seed-кодами</strong><small>SL1–SL5 · Seed задаёт ту же головоломку, но не переносит заполнение и заметки.</small></div>
+  <label class="seedLabel" for="currentSeed">Код текущей задачи</label>
+  <div class="seedCurrent"><code id="currentSeed">Код появится после генерации</code></div>
+  <div class="seedActionGrid" aria-label="Экспорт seed-кода"><button id="copySeed" type="button">⧉ Копировать строку</button><button id="saveSeedFile" type="button">↓ Сохранить .txt</button></div>
+  <label class="seedLabel" for="seedInput">Импортировать задачу по seed-коду</label>
+  <div class="seedInputRow"><input id="seedInput" type="text" placeholder="SL1:classic:hard:AB12CD34" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="180" aria-label="Seed-код"></div>
+  <div class="seedActionGrid" aria-label="Импорт seed-кода"><button id="pasteSeed" type="button">⧉ Из буфера</button><button id="openSeedFile" type="button">↑ Открыть .txt</button></div>
+  <button type="button" id="loadSeed" class="seedStartBtn">▶ Создать по введённому коду</button>
+  <input id="seedFile" type="file" accept=".txt,.seed,text/plain" hidden>
   <button type="button" class="gameChoiceCard" id="openCustom"><span class="choiceIcon">✎</span><span><strong>Своя головоломка</strong><small>Редактор заданных цифр, проверка решения и библиотека задач</small></span><b>›</b></button>
  </div></section>
  <section id="difficultyGallery" class="difficultyGallery" hidden role="dialog" aria-label="Выбор сложности"><div class="galleryTitle"><strong>Уровень сложности</strong><button class="panelX" id="difficultyClose" type="button" aria-label="Закрыть">✕</button></div><p class="difficultyExplainer">Выбирай уровень для следующей задачи. Текущая игра не изменится, пока не нажмёшь «Новая».</p><div id="difficultyGrid" class="difficultyGrid"></div></section>
@@ -1857,10 +1866,51 @@ function parseSeedCode(value){
  if(parts.length!==4||parts[0]!=='SL1'||!E.MODES.some(m=>m.id===parts[1]&&m.id!=='combo')||!['beginner','easy','medium','hard','expert','master'].includes(parts[2])||!/^[A-Za-z0-9]{4,16}$/.test(parts[3]))throw Error('Неверный код. Нужен SL1:вид:сложность:код или SL2:combo:сложность:правила:код');
  return {mode:parts[1],difficulty:parts[2],code:parts.join(':')};
 }
-function showSeed(){const field=$('currentSeed');if(!field)return;const s=session();field.textContent=s?.seed||'Нет кода — создай новую задачу';$('copySeed').disabled=!s?.seed;}
+function showSeed(){const field=$('currentSeed');if(!field)return;const s=session();field.textContent=s?.seed||'Нет кода — создай новую задачу';for(const id of ['copySeed','saveSeedFile'])$(id).disabled=!s?.seed;}
 async function copyText(text){
+ try{if(window.SudokuNative?.copySeedToClipboard && /^SL[1-5]:/.test(text))return !!window.SudokuNative.copySeedToClipboard(text);}catch(e){}
  try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);return true;}}catch(e){}
  try{const t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return !!ok;}catch(e){return false;}
+}
+// Seed files contain ONE reproducible SL1-SL5 code; unlike progress backups they
+// intentionally contain no board entries, notes, beacons, or personal statistics.
+function parseSeedText(content){
+ const value=String(content||'').replace(/^\uFEFF/,'').trim();
+ if(!value||value.length>180||/[\r\n]/.test(value))throw Error('Файл должен содержать один seed-код в одной строке.');
+ return parseSeedCode(value);
+}
+function saveSeedFile(){
+ const code=session()?.seed;
+ if(!code){toast('У этой задачи нет seed-кода.','error');return;}
+ try{parseSeedCode(code);}catch(err){toast('Seed-код текущей задачи повреждён.','error');return;}
+ try{
+  if(window.SudokuNative?.saveSeedFile){window.SudokuNative.saveSeedFile(code);return;}
+  const blob=new Blob([code+'\n'],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='SudokuLab-seed-'+code.split(':')[0]+'-'+new Date().toISOString().slice(0,10)+'.txt';
+  document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  toast('Seed-код сохранён в .txt.','good');
+ }catch(err){toast('Не удалось сохранить seed: '+err.message,'error');}
+}
+async function applySeedCode(input){
+ const seed=parseSeedText(input);
+ $('seedInput').value=seed.code;
+ await startNew(true,seed);
+ // Closing the menu is only appropriate if the new game was created.
+ if(session()?.seed===seed.code)$('newGameGallery').hidden=true;
+}
+async function pasteSeedCode(){
+ let value='';
+ try{if(window.SudokuNative?.readSeedClipboard)value=window.SudokuNative.readSeedClipboard();}catch(e){}
+ if(!value){try{if(navigator.clipboard?.readText)value=await navigator.clipboard.readText();}catch(e){}}
+ if(!value){toast('Не удалось прочитать буфер. Вставь код долгим нажатием в поле ввода.','error');$('seedInput').focus();return;}
+ try{await applySeedCode(value);}catch(err){toast('Seed из буфера: '+err.message,'error');}
+}
+async function importSeedFile(file){
+ if(!file)return;
+ try{
+  if(file.size>2048)throw Error('Файл слишком большой — нужен только короткий seed-код.');
+  await applySeedCode(await file.text());
+ }catch(err){toast('Не удалось импортировать seed: '+err.message,'error');}
 }
 // Import/export for custom designs is explicit; old saved puzzles are upgraded lazily.
 const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2193,8 +2243,12 @@ function wire(){
   if(exp){downloadCustom(Number(exp.dataset.customExport));return;}
   if(del){const i=Number(del.dataset.customDelete);if(!customLibrary[i])return;if(!await window.SudokuConfirm({heading:'Удалить свою задачу?',message:'Задача исчезнет из библиотеки. Текущая партия останется на месте.',action:'Удалить',danger:true,icon:'✕'}))return;customLibrary.splice(i,1);save();renderCustomLibrary();}
  });
- $('copySeed').addEventListener('click',async()=>{const code=session()?.seed;if(!code)return;toast(await copyText(code)?'Код задачи скопирован.':'Не удалось скопировать код.','good');});
- $('loadSeed').addEventListener('click',async()=>{try{const data=parseSeedCode($('seedInput').value);await startNew(true,data);}catch(err){toast(err.message,'error');}});
+ $('copySeed').addEventListener('click',async()=>{const code=session()?.seed;if(!code)return;const ok=await copyText(code);toast(ok?'Seed-код скопирован в буфер.':'Не удалось скопировать seed.',''+(ok?'good':'error'));});
+ $('saveSeedFile').addEventListener('click',saveSeedFile);
+ $('pasteSeed').addEventListener('click',pasteSeedCode);
+ $('openSeedFile').addEventListener('click',()=>$('seedFile').click());
+ $('seedFile').addEventListener('change',async e=>{await importSeedFile(e.target.files?.[0]);e.target.value='';});
+ $('loadSeed').addEventListener('click',async()=>{try{await applySeedCode($('seedInput').value);}catch(err){toast(err.message,'error');}});
  $('statsQuick').addEventListener('click',openStats);$('openStats').addEventListener('click',openStats);$('statsClose').addEventListener('click',closeStats);$('statsBackdrop').addEventListener('click',e=>{if(e.target===$('statsBackdrop'))closeStats();});
  for(const id of ['statsMode','statsDifficulty'])$(id).addEventListener('change',statsView);
  $('statsReset').addEventListener('click',async()=>{if(!await window.SudokuConfirm({heading:'Очистить статистику?',message:'История побед и запусков будет удалена. Текущие игры, маяки и настройки останутся.',action:'Очистить',danger:true,icon:'▥'}))return;stats={starts:[],wins:[]};save();statsView();});

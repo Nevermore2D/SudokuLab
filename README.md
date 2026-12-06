@@ -1,6 +1,6 @@
 # SudokuLab — Android
 
-**Version:** 6.5.1 (maintenance release)
+**Version:** 6.5.2 (seed sharing release)
 
 SudokuLab is an offline Sudoku app for Android. The Android shell is written in Kotlin and hosts a bundled HTML/CSS/JavaScript puzzle engine inside a local WebView. No account or network connection is required to generate and solve puzzles.
 
@@ -13,7 +13,7 @@ SudokuLab is an offline Sudoku app for Android. The Android shell is written in 
 - Step-by-step hints, pencil notes, candidate removal, highlighting and an optional solution-based error indicator.
 - Up to three **beacons** (snapshots) per game, undo/redo, timer, customization, statistics and a victory screen.
 - Custom puzzle editor with names, reopen/edit, local library and JSON export/import; custom rule combinations can include cages and parity marks on square and hexagonal boards.
-- Reproducible seed codes (`SL1`–`SL5`). Earlier codes remain backward compatible, `SL4` records the geometry for two-rule combos, and `SL5` stores single-rule combos.
+- Reproducible seed codes (`SL1`–`SL5`). Share them **as plain text via the Android clipboard** or **as a standalone `.txt` file** (system document picker), and import using either method. Seed files reproduce the puzzle only, not user progress. Earlier codes remain backward compatible; `SL4` records geometry for two-rule combos, and `SL5` stores single-rule combos.
 
 ## Build
 
@@ -45,6 +45,7 @@ SudokuLabAndroid/
 ├── .github/workflows/release.yml          # tagged pre-releases
 ├── tests/combo-matrix.cjs                 # Two-rule regression checks
 ├── tests/combo-single.cjs                 # One-rule regression checks
+├── tests/seed-exchange.cjs                # Seed format + clipboard/file hooks
 ├── docs/COMBO_VERIFICATION.md
 └── RELEASE_NOTES.md
 ```
@@ -54,6 +55,7 @@ SudokuLabAndroid/
 ```sh
 node tests/combo-matrix.cjs
 node tests/combo-single.cjs
+node tests/seed-exchange.cjs
 ```
 
 The tests check puzzle uniqueness for 42 supported pairs across six difficulties (252 cases) plus 20 single-rule scenarios; unsupported 4×4 constraints are rejected. The combo rules panel now describes the actual geometry and selected rules rather than generic combo text. The browser UI was additionally exercised manually at mobile viewports. The Android APK was **not compiled or tested on a physical device** in this environment; this release is a candidate, not yet a production-signed release.
@@ -71,3 +73,11 @@ The tag pattern `v6.5.*` triggers `.github/workflows/release.yml`, which publish
 - Septoku remaining-number indicators reflect the frequencies of digits in the 37-cell solution, rather than assuming seven occurrences of each digit.
 - Matching player-entered digits highlight consistently in special-rule cells, including hexagonal boards.
 - With solution checking off, the mistake counter no longer compares input with the hidden answer. It counts only newly introduced visible rule conflicts when conflict highlighting is on; with both checks off it stays unchanged. Old counts are not retroactively altered.
+
+## 6.5.2 seed exchange
+
+In **New → Seed codes**:
+- **Copy string** writes the current `SL1`–`SL5` code to the Android clipboard. **Save .txt** opens the Android Save Document picker and stores one UTF-8 seed string.
+- **From clipboard** imports the code directly; **Open .txt** opens the Android Open Document picker. Alternatively paste/type a seed into the field and press **Create from code**. Invalid and multi-line files are rejected.
+- Any replacement of a game with player moves requires the existing confirmation. **A seed never carries progress, notes, beacons, or solution data**; for those use the separate JSON progress backup.
+- Native clipboard/file buttons require the updated `MainActivity.kt` (updating only `index.html` is not sufficient). Browser HTML uses standard clipboard APIs and file downloads.
