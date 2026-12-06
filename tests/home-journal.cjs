@@ -36,5 +36,5 @@ assert.equal(ctx.stats.wins.length,3,'Same game should appear exactly once in th
 assert.equal(ctx.stats.wins[2].name,'Моя версия');
 assert.equal(ctx.stats.wins[2].seed,'SL1:example');
 assert.match(code,/statsJournalMatches\.slice\(0,statsJournalLimit\)/,'History pagination missing');
-assert.match(code,/\$\('homeBackdrop'\)\.hidden&&session\(\)/,'Clock should pause behind home menu');
-console.log('SudokuLab 6.5.8: main menu, vector settings icons, old wins migration, full journal and pagination PASS');
+assert.match(code,/\$\('homeBackdrop'\)\.hidden&&\$\('puzzleHubBackdrop'\)\.hidden&&\$\('settingsHubBackdrop'\)\.hidden/,'Clock should pause behind home, puzzle hub and settings');
+console.log('SudokuLab 6.5.9: main menu, vector settings icons, old wins migration, full journal and pagination PASS');

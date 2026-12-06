@@ -1,8 +1,11 @@
-# SudokuLab 6.5.8
+# SudokuLab v6.5.9 — Навигация и масштабирование
 
-- Added a dedicated launch/home screen with Resume, New Game, Custom Puzzles, Statistics, Settings, and a return-to-home control in the game header.
-- Replaced settings category and theme emoji with offline inline SVG icons.
-- Added a full, filterable completion journal with date/time, difficulty, result time, hint and mistake counters, custom names, rule combinations, and seed copy buttons when available.
-- Kept existing `stats.wins` data compatible; future records include title/seed/rule metadata. Older records display all information previously saved.
-- Timer pauses while the home screen is open; settings, editor, seed and generator features are unchanged.
-- `versionCode` 76; `versionName` 6.5.8.
+- Полноэкранный раздел «Новая головоломка» из главного меню: выбор режима, уровня, продолжение сохранённой партии и генерация.
+- Конструктор комбо и обмен seed-кодами доступны из этого раздела; настройки и статистика — из главного меню.
+- Игровой экран сосредоточен на решении: поле, цифры, заметки, подсказки, правила и маяки.
+- Убрано масштабирование всего интерфейса. Приближение двумя пальцами и перемещение действуют только на игровом поле, до 240%, с кнопкой сброса.
+- Плавные переходы между экранами с поддержкой настройки уменьшения анимации.
+- Время решения не идёт при открытых меню или других экранах приложения.
+- Сохранения, журнал побед, пользовательские задачи и seed-коды сохраняют совместимость.
+
+Сборка GitHub Actions выпускает отладочный APK. До установки поверх APK, подписанного другим ключом, сохраните JSON-копию прогресса.

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.8 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.9 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -766,9 +766,71 @@ body.sepia .homePrimary{color:#fff7e6}
 .statsLogRight .uiIcon{width:12px;height:12px}
 .statsShowMore{display:block;width:100%;margin-top:9px;border-color:var(--stroke2);color:var(--accent);font-size:12px;font-weight:750}
 @media (max-width:370px){.homeMenuGrid button{min-height:108px;padding:12px 10px}.homeHeader{padding:0}.homeMark{width:54px;height:54px}.homeScreen{gap:10px}}
+
+/* v6.5.9: app-level navigation; the puzzle view is for solving only. */
+html,body{touch-action:pan-y;overscroll-behavior-x:none}
+main>.setup,main>#difficultyGallery,main>#newGameGallery,main>#gallery,main #statsQuick{display:none!important}
+#optionsQuick{display:none!important}
+.puzzleHubBackdrop[hidden],.settingsHubBackdrop[hidden]{display:none!important}
+.puzzleHubBackdrop,.settingsHubBackdrop{position:fixed;inset:0;z-index:310;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:14px max(14px,env(safe-area-inset-left)) max(24px,env(safe-area-inset-bottom))}
+.puzzleHubScreen,.settingsHubScreen{width:min(100%,570px);margin:0 auto;display:grid;gap:12px}
+.hubHeader{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 0}
+.hubBack{display:flex;gap:6px;align-items:center;color:var(--accent);font-weight:780;min-width:76px}
+.hubBack .uiIcon{width:17px;height:17px}
+.hubEyebrow{font-size:10px;font-weight:720;letter-spacing:1px;color:var(--muted);text-align:right}
+.puzzleHubScreen h2,.settingsHubScreen h2{margin:0;font-size:26px;letter-spacing:-.4px}
+.hubDescription{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.hubSubheading{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:8px}
+.hubSubheading strong{font-size:14px}.hubSubheading small{font-size:10px;color:var(--muted);text-align:right}
+.hubModeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hubModeCard{min-height:77px;min-width:0;padding:9px 5px;display:grid;justify-items:center;align-content:center;gap:5px;text-align:center;border-radius:12px}
+.hubModeCard .uiIcon{width:24px;height:24px;color:var(--accent)}
+.hubModeCard[data-hub-mode="combo"]{grid-column:1/-1;min-height:59px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px}.hubModeCard[data-hub-mode="combo"] small{font-size:10px}
+.hubModeCard strong{font-size:11px;line-height:1.2}.hubModeCard small{font-size:9.5px;line-height:1.2;color:var(--muted)}
+.hubModeCard[aria-pressed=true],.hubDifficultyGrid button[aria-pressed=true]{border-color:var(--accent);background:var(--accentBg);box-shadow:inset 0 0 0 1px var(--accent)}
+.hubDifficultyGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.hubDifficultyGrid button{min-width:0;padding:8px 3px;min-height:43px;font-size:12px;font-weight:750}
+.hubCurrent{font-size:11px;line-height:1.5;color:var(--muted);min-height:17px}
+.hubActions{display:grid;grid-template-columns:1fr;gap:7px}.hubActions button{min-height:49px;display:flex;justify-content:center;align-items:center;gap:8px;font-size:13px;font-weight:800}.hubActions .uiIcon{width:19px;height:19px}
+.hubGenerate{color:var(--bg);background:var(--accent);border-color:var(--accent)}.hubContinue{border-color:var(--accent);color:var(--accent)}
+.hubSeedPanel{margin:0;border:1px solid var(--stroke);border-radius:13px;background:var(--surface);padding:10px 12px}
+.hubSeedPanel summary{display:flex;align-items:center;gap:8px;margin:0;font-size:12px}.hubSeedPanel summary .uiIcon{width:17px;height:17px;color:var(--accent)}
+.hubSeedPanel .seedTools{padding:9px 0 0;margin:0}.hubSeedPanel .seedHeading{margin-top:0}
+.hubCustom{display:flex;align-items:center;text-align:left;gap:10px;min-height:64px;width:100%;padding:12px;background:var(--surface2)}.hubCustom>.uiIcon{width:24px;height:24px;color:var(--accent);flex:none}.hubCustom span:not(.uiIcon){display:grid;gap:3px}.hubCustom strong{font-size:13px}.hubCustom small{font-size:10px;line-height:1.4;color:var(--muted)}
+.settingsHubBackdrop{z-index:330}.settingsHubScreen{gap:10px}.settingsHubScreen #optionsPanel{display:block!important;position:static!important;inset:auto!important;margin:0!important;transform:none!important;max-height:none!important;height:auto!important;overflow:visible!important;padding:0!important;box-shadow:none!important;border:0!important;background:transparent!important}
+.settingsHubScreen #optionsPanel .optionsTitle{display:none!important}.settingsHubScreen #message{display:none!important}
+.statsBackdrop{z-index:340}.customBackdrop{z-index:420}.customPickerBackdrop{z-index:440}.customStartBackdrop{z-index:450}.sudokuConfirmBackdrop{z-index:500}.sudokuVictoryBackdrop{z-index:480}
+#comboBackdrop{z-index:410}
+/* Browser zoom is disabled; only the board handles pinch-to-zoom. */
+#board{touch-action:none}
+.board:not(.hintTour) .boardGrid,.board:not(.hintTour) .gridOverlay{transform:translate(var(--player-x,0%),var(--player-y,0%)) scale(var(--player-zoom,1));transform-origin:50% 50%;transition:none}
+.boardZoomReset{position:absolute;z-index:16;right:6px;top:6px;min-height:27px;border-radius:8px;font-size:10px;font-weight:800;padding:3px 7px;background:var(--surface);border-color:var(--accent);color:var(--accent)}
+.boardZoomReset[hidden]{display:none!important}
+@keyframes sudokuViewEnter{from{opacity:.55;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sudokuScreenEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.homeBackdrop:not([hidden]) .homeScreen,.puzzleHubBackdrop:not([hidden]) .puzzleHubScreen,.settingsHubBackdrop:not([hidden]) .settingsHubScreen{animation:sudokuScreenEnter .24s cubic-bezier(.2,.8,.2,1) both}
+body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){.homeBackdrop .homeScreen,.puzzleHubBackdrop .puzzleHubScreen,.settingsHubBackdrop .settingsHubScreen,body.gameEntering main{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<section id="puzzleHubBackdrop" class="puzzleHubBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="puzzleHubTitle">
+ <div class="puzzleHubScreen">
+  <div class="hubHeader"><button type="button" id="hubBack" class="hubBack"><span data-ui-icon="arrow-left"></span> Меню</button><span class="hubEyebrow">SudokuLab · головоломки</span></div>
+  <h2 id="puzzleHubTitle">Новая головоломка</h2><p class="hubDescription">Выбери правила и сложность, затем создай новую игру. Уже начатые партии можно продолжить.</p>
+  <div class="hubSubheading"><strong>Вид судоку</strong><small>12 режимов и конструктор комбо</small></div>
+  <div id="hubModeGrid" class="hubModeGrid" role="group" aria-label="Разновидность головоломки"></div>
+  <div class="hubSubheading"><strong>Сложность</strong><small>Для следующей задачи</small></div>
+  <div id="hubDifficultyGrid" class="hubDifficultyGrid" role="group" aria-label="Сложность новой головоломки"></div>
+  <div class="hubCurrent" id="hubCurrent" aria-live="polite"></div>
+  <div class="hubActions"><button type="button" id="hubGenerate" class="hubGenerate"><span data-ui-icon="sparkles"></span> Создать головоломку</button><button type="button" id="hubContinue" class="hubContinue" hidden><span data-ui-icon="play"></span> Продолжить выбранную</button></div>
+  <details id="hubSeedPanel" class="hubSeedPanel"><summary><span data-ui-icon="share"></span> Импорт и экспорт seed-кодов</summary><div id="hubSeedContent"></div></details>
+  <button type="button" id="hubCustom" class="hubCustom"><span data-ui-icon="pencil"></span><span><strong>Свои головоломки</strong><small>Редактор, библиотека и импорт собственных задач</small></span></button>
+ </div>
+</section>
+<section id="settingsHubBackdrop" class="settingsHubBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settingsHubTitle">
+ <div class="settingsHubScreen"><div class="hubHeader"><button id="settingsHubBack" class="hubBack" type="button"><span data-ui-icon="arrow-left"></span> Меню</button><span class="hubEyebrow">SudokuLab · параметры</span></div><h2 id="settingsHubTitle">Настройки</h2><div id="settingsHubContent"></div></div>
+</section>
 <section id="homeBackdrop" class="homeBackdrop" role="dialog" aria-modal="true" aria-labelledby="homeTitle" hidden>
  <div class="homeScreen">
   <div class="homeHeader"><div class="homeMark"><span data-ui-icon="classic"></span></div><div class="homeBrand"><span>ГОЛОВОЛОМКИ И ЛОГИКА</span><h2 id="homeTitle">SudokuLab</h2><p>Выбери, чем заняться сегодня</p></div></div>
@@ -802,12 +864,12 @@ body.sepia .homePrimary{color:#fff7e6}
  <section id="gallery" class="gallery" hidden><div class="galleryTitle"><strong>Выберите правила</strong><button class="panelX" id="galleryClose" type="button" aria-label="Закрыть">✕</button></div><div id="modeGrid" class="modeGrid"></div></section>
  <details id="modeRules" class="modeRules"><summary><span class="ruleIcon">ⓘ</span><strong>Правила: <span id="modeRulesName">Классическое</span></strong><span class="ruleChevron">Подробнее ▾</span></summary><div id="modeRulesBody" class="modeRulesBody"></div><button id="rulesClose" class="panelX ruleClose" type="button" aria-label="Закрыть правила">✕</button></details>
  <div class="gameInfo"><div><strong id="gameHeading">Классическое</strong> · <span id="givenCount">—</span></div><div class="gameMeta"><span>◷ <span id="timer" class="timer">00:00</span></span><span id="progress">0 / 81</span><button type="button" class="statsMiniBtn" id="statsQuick" title="Статистика и рекорды" aria-label="Открыть статистику"><span data-ui-icon="chart"></span></button><span id="statsPill" class="statsPill" hidden><span id="hintStat" title="Использованные подсказки">✦ <b id="hintCount">0</b></span><span id="errorStat" title="Ошибочные вводы">× <b id="errorCount">0</b></span></span></div></div>
- <section class="board" id="board" role="group" aria-label="Игровое поле судоку"><div class="boardGrid" id="boardGrid"></div><svg id="overlay" class="gridOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><div class="loading" id="loading" hidden><div class="loadingInner"><div class="spinner"></div><div class="loadingText">Генерация судоку</div><div class="loadingSmall" id="generationPct">Подбираем головоломку…</div></div></div></section>
+ <section class="board" id="board" role="group" aria-label="Игровое поле судоку"><div class="boardGrid" id="boardGrid"></div><svg id="overlay" class="gridOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><button id="boardZoomReset" class="boardZoomReset" type="button" hidden aria-label="Сбросить увеличение поля">100% ↺</button><div class="loading" id="loading" hidden><div class="loadingInner"><div class="spinner"></div><div class="loadingText">Генерация судоку</div><div class="loadingSmall" id="generationPct">Подбираем головоломку…</div></div></div></section>
  <div class="variantNote"><span class="hint" id="variantHint">Выберите клетку</span><span class="state" id="conflicts"></span></div><div class="hintCueBar"><div id="hintCue" class="hintCue" hidden></div></div>
  <div class="toolRow"><button class="tool" id="undoBtn" type="button"><b>↶</b>Отменить</button><button class="tool" id="redoBtn" type="button"><b>↷</b>Повторить</button><button class="tool" id="eraseBtn" type="button"><b>⌫</b>Стереть</button><button class="tool" id="noteBtn" type="button" aria-pressed="false"><b>✎</b>Заметки: <span id="noteText">Выкл</span></button></div>
  <div class="numberPad" id="numberPad" aria-label="Цифры для ввода"></div>
  <div class="mainActions"><div class="assistRow"><button id="hintBtn" class="hintBtn" type="button">✦ Разобрать следующий ход <span>Пошаговое объяснение прямо на поле</span></button></div></div>
- <div class="quickBar"><button id="rulesQuick" type="button"><span data-ui-icon="info"></span> Правила</button><button id="beaconQuick" type="button"><span data-ui-icon="flag"></span> Маяки</button><button id="optionsQuick" type="button"><span data-ui-icon="settings"></span> Ещё</button></div>
+ <div class="quickBar"><button id="rulesQuick" type="button"><span data-ui-icon="info"></span> Правила</button><button id="beaconQuick" type="button"><span data-ui-icon="flag"></span> Маяки</button><button id="gameHomeQuick" type="button"><span data-ui-icon="home"></span> Меню</button><button id="optionsQuick" type="button" hidden><span data-ui-icon="settings"></span> Настройки</button></div>
  <section class="hintPanel" id="hintPanel" hidden role="status" aria-live="polite"><div class="hintHead"><div class="hintTag" id="hintType">Логическая подсказка</div><span class="hintCounter" id="hintCounter">Шаг 1 из 3</span><button class="panelX" id="hintClose" type="button" aria-label="Закрыть подсказку">✕</button></div><strong id="hintTitle"></strong><div class="hintLegend"><span><b class="hintLegendFocus"></b> Цель</span><span><b class="hintLegendSupport"></b> Основание</span><span class="hintFlightLabel" id="hintFlightLabel">Выделенные клетки</span></div><p id="hintDescription"></p><div id="hintFacts" class="hintFacts" hidden aria-label="Причины исключения"></div><div class="hintNav"><button id="hintPrev" type="button" hidden>← Назад</button><button id="hintNext" type="button" class="hintNext">Дальше →</button><button id="hintApply" type="button" class="applyHint" hidden>✓ Применить ход</button></div></section>
  <section id="beaconPanel" class="beaconPanel" aria-label="Маяки сохранения"><div class="beaconTop"><strong>⚑ Маяки</strong><button id="beaconClose" class="panelX" type="button" aria-label="Закрыть маяки">✕</button></div><button id="beaconCreate" class="gameChoiceCard createBeacon" type="button"><span class="choiceIcon" data-ui-icon="plus-circle"></span><span><strong>Сохранить текущий ход</strong><small>Поставить новый маяк для возврата к этой позиции</small></span><b>›</b></button><p class="beaconNote">До 3 маяков на задачу. Каждый запоминает цифры, заметки и логические исключения. Можно пробовать гипотезы и вернуться к прежнему состоянию; таймер продолжит идти.</p><div id="beaconList" class="beaconList"></div></section>
  <section id="optionsPanel" class="optionsPanel" aria-label="Дополнительные настройки"><div class="optionsTitle"><strong>Настройки и сохранения</strong><button id="optionsClose" class="panelX" type="button">✕</button></div>
@@ -1698,6 +1760,8 @@ const E=globalThis.SudokuEngine;
  'sparkles':'<path d="m12 3 2 6 6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/><path d="m20 2 .7 2.3L23 5l-2.3.8L20 8l-.8-2.2L17 5l2.2-.7Z"/>',
  'check':'<path d="m5 12 5 5L20 7"/>',
  'home':'<path d="m3 10 9-7 9 7v11H3V10Z"/><path d="M9 21v-8h6v8"/>',
+ 'arrow-left':'<path d="m12 19-7-7 7-7M5 12h14"/>',
+ 'share':'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.8 6.8-4.2m-6.8 8.6 6.8 3.8"/>',
  'moon':'<path d="M20.5 14.8A8.4 8.4 0 0 1 9.2 3.5 8.5 8.5 0 1 0 20.5 14.8Z"/>',
  'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
  'book-open':'<path d="M12 6c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v15"/>',
@@ -1750,8 +1814,24 @@ function updateHome(){
  }
  $('homeWins').textContent=stats.wins.length+' завершённых задач';
 }
-function showHome(){window.SudokuClosePanels?.();closeVictory();closeStats();updateHome();$('homeBackdrop').hidden=false;}
-function dismissHome(){$('homeBackdrop').hidden=true;}
+let hubMode='classic',hubDifficulty='medium';
+function dismissPuzzleHub(){$('puzzleHubBackdrop').hidden=true;$('hubSeedPanel').open=false;}
+window.SudokuDismissPuzzleHub=dismissPuzzleHub;
+function renderPuzzleHub(){
+ const modeGrid=$('hubModeGrid');
+ modeGrid.innerHTML=E.MODES.map(m=>`<button type="button" class="hubModeCard" data-hub-mode="${m.id}" aria-pressed="${hubMode===m.id}"><span>${window.SudokuIcon(m.id)}</span><strong>${escapeHtml(m.short)}</strong><small>${sessions[m.id]?'Есть сохранение':m.id==='combo'?'Настроить правила':'Новая задача'}</small></button>`).join('');
+ $('hubDifficultyGrid').innerHTML=Object.entries(DIFF_NAMES).filter(([id])=>id!=='custom').map(([id,name])=>`<button type="button" data-hub-level="${id}" aria-pressed="${hubDifficulty===id}">${escapeHtml(name)}</button>`).join('');
+ const saved=sessions[hubMode];$('hubContinue').hidden=!saved;
+ $('hubGenerate').disabled=hubMode==='combo';
+ $('hubGenerate').textContent=hubMode==='combo'?'Настрой параметры комбо':'Создать головоломку';
+ $('hubCurrent').textContent=hubMode==='combo'?'Нажми «Комбо», чтобы выбрать форму поля и правила.':saved?'Есть сохранённая задача: '+(saved.customName||E.MODES.find(m=>m.id===hubMode)?.short)+'. Для нового задания её потребуется заменить.':'Выбранный режим: '+(E.MODES.find(m=>m.id===hubMode)?.name||hubMode)+'.';
+}
+function showPuzzleHub(){window.SudokuClosePanels?.();hubMode=currentMode;hubDifficulty=currentDifficulty;$('homeBackdrop').hidden=true;renderPuzzleHub();$('puzzleHubBackdrop').hidden=false;}
+function showHome(){window.SudokuClosePanels?.();closeVictory();closeStats();dismissPuzzleHub();$('settingsHubBackdrop').hidden=true;updateHome();$('homeBackdrop').hidden=false;}
+function dismissHome(){
+ $('homeBackdrop').hidden=true;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.remove('gameEntering');void document.body.offsetWidth;document.body.classList.add('gameEntering');setTimeout(()=>document.body.classList.remove('gameEntering'),260);}
+}
 window.SudokuOpenHome=showHome;
 let statsJournalLimit=30, statsJournalMatches=[];
 function statsView(){
@@ -2248,7 +2328,7 @@ window.SudokuVictoryShare=async()=>{
  try{if(navigator.share){await navigator.share({text:summary});return;}}catch(e){if(e.name==='AbortError')return;}
  toast(await copyText(summary)?'Результат скопирован.':'Не удалось поделиться результатом.');
 };
-window.SudokuVictoryClose=closeVictory;window.SudokuVictoryNew=()=>{closeVictory();return startNew(false);};
+window.SudokuVictoryClose=closeVictory;window.SudokuVictoryNew=()=>{closeVictory();showPuzzleHub();};
 function finishIfSolved(){const s=session();if(!s)return;const solved=s.entries.every(Boolean)&&solvedNow(s);if(solved&&!s.won){s.won=true;logVictory(s);save();renderBottom();toast('Головоломка решена!','good');openVictory();}else if(!solved&&s.won){s.won=false;save();}}
 
 function erase(){const s=session();if(!s||selected<0||s.puzzle[selected])return;if(!s.entries[selected]&&!s.notes[selected])return;focusDigit=0;storeAction();s.entries[selected]=0;s.notes[selected]=0;s.bans=Array(s.entries.length).fill(0);s.won=false;clearCheck();save();renderBoard();renderBottom();}
@@ -2713,10 +2793,10 @@ async function playCustom(index){
  if(sessions[p.mode]&&!await window.SudokuConfirm({heading:'Открыть свою задачу?',message:'Текущая игра этого режима будет заменена. Перед заменой экспортируй её, если хочешь сохранить.',action:'Открыть',icon:'✎'}))return;
  currentMode=p.mode;const sp=E.makeSpec(p.mode,p.cages,p.parities,p.comboRules,p.comboGeometry||'classic');
  const ss={mode:p.mode,difficulty:'custom',custom:true,customId:p.id,puzzle:p.puzzle.slice(),solution:p.solution.slice(),cages:p.cages.map(c=>({sum:c.sum,cells:c.cells.slice()})),comboRules:p.comboRules.slice(),comboGeometry:p.comboGeometry||'classic',parities:p.parities.slice(),entries:p.puzzle.slice(),notes:Array(sp.size).fill(0),bans:Array(sp.size).fill(0),selected:-1,elapsed:0,created:Date.now(),customName:p.name||'Моя головоломка',clues:p.puzzle.filter(Boolean).length,logic:E.basicLogicStats(p.puzzle,sp),hintsUsed:0,mistakes:0,won:false,seed:encodePortableCustom(p)};
- sessions[currentMode]=ss;logStart(ss);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeCustomEditor();closeVictory();clearCheck();
+ sessions[currentMode]=ss;logStart(ss);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;dismissPuzzleHub();$('homeBackdrop').hidden=true;closeCustomEditor();closeVictory();clearCheck();
  // A bottom drawer may remain open behind the editor: dismiss it explicitly.
  window.SudokuClosePanels?.();$('overlayShade').hidden=true;
- save();refresh();showCustomStart(p,sp);
+ save();refresh();window.dispatchEvent(new Event('sudoku-board-reset-zoom'));showCustomStart(p,sp);
 }
 function downloadCustom(index){
  const p=customLibrary[index];if(!p)return;
@@ -2739,24 +2819,24 @@ async function importCustom(file){
 }
 async function startNew(confirmFirst=true,seedData=null){if(busy)return;
  const target=seedData?.mode||currentMode,level=seedData?.difficulty||currentDifficulty;const old=sessions[target];if(confirmFirst&&old&&old.entries.some((d,i)=>d&&!old.puzzle[i]))if(!await window.SudokuConfirm({heading:'Новая головоломка?',message:'Текущая задача этого режима будет заменена новой. Сохранённые для неё маяки также будут потеряны.',action:'Создать новую',danger:true,icon:'✧'}))return;
- busy=true;$('newBtn').disabled=true;$('loading').hidden=false;$('generationPct').textContent='Подбираем головоломку…';await new Promise(r=>setTimeout(r,25));
+ busy=true;$('newBtn').disabled=true;$('loading').hidden=false;$('generationPct').textContent='Подбираем головоломку…';if(!$('puzzleHubBackdrop').hidden)$('hubCurrent').textContent='Генерируем головоломку и проверяем единственность решения…';await new Promise(r=>setTimeout(r,25));
  try{
   const comboGeometry=target==='combo'?seedData?.comboGeometry||sessions.combo?.comboGeometry||'classic':'classic';
   const comboRules=target==='combo'?E.comboValidated(seedData?.comboRules||sessions.combo?.comboRules||['diagonal','parity'],comboGeometry):[];
   const code=seedData?.code||seedCode(target,level,newSeedKey(),comboRules,comboGeometry);
-  const s=await E.generatePuzzle(target,level,pct=>{$('generationPct').textContent='Проверяем единственность решения · '+pct+'%';},code,comboRules,comboGeometry);
+  const s=await E.generatePuzzle(target,level,pct=>{$('generationPct').textContent='Проверяем единственность решения · '+pct+'%';if(!$('puzzleHubBackdrop').hidden)$('hubCurrent').textContent='Проверяем единственность решения · '+pct+'%';},code,comboRules,comboGeometry);
   s.seed=code;s.custom=false;currentMode=target;currentDifficulty=level;
-  sessions[currentMode]=s;logStart(s);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeVictory();clearCheck();save();refresh();showSeed();toast('Новая задача создана. Решение единственно. '+(s.logic&&s.logic.remaining?'После базовых шагов остаётся '+s.logic.remaining+' клеток.':''),'good');
- }catch(err){console.error(err);toast('Не удалось создать задачу: '+err.message,'error');}
+  sessions[currentMode]=s;logStart(s);history[currentMode]={undo:[],redo:[]};selected=-1;noteMode=false;focusDigit=0;closeVictory();clearCheck();save();refresh();window.dispatchEvent(new Event('sudoku-board-reset-zoom'));showSeed();toast('Новая задача создана. Решение единственно. '+(s.logic&&s.logic.remaining?'После базовых шагов остаётся '+s.logic.remaining+' клеток.':''),'good');return true;
+ }catch(err){console.error(err);toast('Не удалось создать задачу: '+err.message,'error');if(!$('puzzleHubBackdrop').hidden)$('hubCurrent').textContent='Ошибка генерации: '+err.message;return false;}
  finally{busy=false;$('newBtn').disabled=false;$('loading').hidden=true;renderBeacons();}
 }
 window.SudokuCreatePuzzle=()=>startNew(false);window.SudokuRestartPuzzle=resetCurrent;window.SudokuCustomOpen=()=>openCustomEditor();
-async function generateCombo(){try{const rules=E.comboValidated(comboSelected,comboGeometry);closeCombo();await startNew(true,{mode:'combo',difficulty:currentDifficulty,comboRules:rules,comboGeometry});}catch(err){toast(err.message,'error');}}
+async function generateCombo(){try{const rules=E.comboValidated(comboSelected,comboGeometry);closeCombo();const ok=await startNew(true,{mode:'combo',difficulty:hubDifficulty,comboRules:rules,comboGeometry});if(ok)dismissPuzzleHub();}catch(err){toast(err.message,'error');}}
 async function selectMode(id){if(busy)return;currentMode=id;const s=session();selected=s?(Number.isInteger(s.selected)?s.selected:-1):-1;
  if(s&&s.difficulty!=='custom'&&DIFF_NAMES[s.difficulty])currentDifficulty=s.difficulty;
- focusDigit=selected>=0&&s?s.entries[selected]||0:0;clearCheck();$('gallery').hidden=true;$('modeRules').open=true;save();if(!s)await startNew(false);else refresh();}
+ focusDigit=selected>=0&&s?s.entries[selected]||0:0;clearCheck();$('gallery').hidden=true;$('modeRules').open=true;save();if(!s)await startNew(false);else {refresh();window.dispatchEvent(new Event('sudoku-board-reset-zoom'));}}
 async function resetCurrent(){const s=session();if(!s)return;if(s.entries.some((d,i)=>d&&!s.puzzle[i])&&!await window.SudokuConfirm({heading:'Начать задачу заново?',message:'Все введённые цифры, заметки и логические исключения будут очищены. Исходная задача останется той же.',action:'Начать заново',danger:true,icon:'↺'}))return;
- storeAction();s.entries=s.puzzle.slice();s.notes=Array(s.entries.length).fill(0);s.bans=Array(s.entries.length).fill(0);s.hintsUsed=0;s.mistakes=0;s.elapsed=0;s.won=false;closeVictory();clearCheck();save();renderBoard();renderBottom();toast('Введённые цифры и заметки очищены.');}
+ storeAction();s.entries=s.puzzle.slice();s.notes=Array(s.entries.length).fill(0);s.bans=Array(s.entries.length).fill(0);s.hintsUsed=0;s.mistakes=0;s.elapsed=0;s.won=false;closeVictory();clearCheck();save();renderBoard();renderBottom();window.dispatchEvent(new Event('sudoku-board-reset-zoom'));toast('Введённые цифры и заметки очищены.');}
 function exportProgress(){try{
  const payload={type:'sudoku-lab-export',version:1,sessions,currentMode,currentDifficulty,prefs,autoClean,light,stats,customLibrary};if(window.SudokuNative?.saveExport){window.SudokuNative.saveExport(JSON.stringify(payload));toast('Открылось системное сохранение файла.','good');return;}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),link=document.createElement('a'),url=URL.createObjectURL(blob);
  link.href=url;link.download='sudoku-progress-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);toast('Файл с прогрессом создан.','good');
@@ -2805,7 +2885,7 @@ function wire(){
  $('comboGeometryGrid').addEventListener('click',e=>{const b=e.target.closest('[data-combo-geometry]');if(!b)return;comboGeometry=b.dataset.comboGeometry;const allowed=E.comboAvailableRules(comboGeometry);comboSelected=comboSelected.filter(r=>allowed.includes(r));if(!comboSelected.length)comboSelected=['parity'];renderComboRules();});
  $('comboRuleGrid').addEventListener('click',e=>{const b=e.target.closest('[data-combo-rule]');if(!b)return;const r=b.dataset.comboRule;if(comboSelected.includes(r))comboSelected=comboSelected.filter(v=>v!==r);else if(comboSelected.length<2)comboSelected.push(r);else comboSelected=[comboSelected[1],r];renderComboRules();});
  $('comboGenerate').addEventListener('click',generateCombo);
- $('comboResume').addEventListener('click',()=>{if(!sessions.combo)return;closeCombo();currentMode='combo';currentDifficulty=DIFF_NAMES[sessions.combo.difficulty]&&sessions.combo.difficulty!=='custom'?sessions.combo.difficulty:currentDifficulty;selected=Number.isInteger(sessions.combo.selected)?sessions.combo.selected:-1;clearCheck();save();refresh();});
+ $('comboResume').addEventListener('click',()=>{if(!sessions.combo)return;closeCombo();currentMode='combo';currentDifficulty=DIFF_NAMES[sessions.combo.difficulty]&&sessions.combo.difficulty!=='custom'?sessions.combo.difficulty:currentDifficulty;selected=Number.isInteger(sessions.combo.selected)?sessions.combo.selected:-1;clearCheck();save();refresh();dismissPuzzleHub();});
  $('comboEdit').addEventListener('click',()=>{try{customComboGeometry=comboGeometry;customComboRules=E.comboValidated(comboSelected,comboGeometry);}catch(err){toast(err.message,'error');return;}closeCombo();openCustomEditor('combo',customComboRules);});
  $('customClose').addEventListener('click',closeCustomEditor);
  $('customStartPlay').addEventListener('click',dismissCustomStart);
@@ -2874,10 +2954,21 @@ function wire(){
  $('loadSeed').addEventListener('click',async()=>{try{await applySeedCode($('seedInput').value);}catch(err){toast(err.message,'error');}});
  $('homeNavBtn').addEventListener('click',showHome);
  $('homeContinue').addEventListener('click',dismissHome);
- $('homeNew').addEventListener('click',()=>{dismissHome();$('newBtn').click();});
- $('homeCustom').addEventListener('click',()=>{dismissHome();openCustomEditor();});
- $('homeStats').addEventListener('click',()=>{dismissHome();openStats();});
- $('homeSettings').addEventListener('click',()=>{dismissHome();$('optionsQuick').click();});
+ $('homeNew').addEventListener('click',showPuzzleHub);
+ $('homeCustom').addEventListener('click',()=>openCustomEditor());
+ $('homeStats').addEventListener('click',openStats);
+ $('homeSettings').addEventListener('click',()=>{$('settingsHubBackdrop').hidden=false;});
+ $('hubBack').addEventListener('click',showHome);
+ $('settingsHubBack').addEventListener('click',()=>{$('settingsHubBackdrop').hidden=true;});
+ $('optionsClose').addEventListener('click',()=>{$('settingsHubBackdrop').hidden=true;});
+ $('hubModeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-hub-mode]');if(!b)return;hubMode=b.dataset.hubMode;renderPuzzleHub();if(hubMode==='combo')openCombo();});
+ $('hubDifficultyGrid').addEventListener('click',e=>{const b=e.target.closest('[data-hub-level]');if(!b)return;hubDifficulty=b.dataset.hubLevel;renderPuzzleHub();});
+ $('hubGenerate').addEventListener('click',async()=>{if(busy)return;if(hubMode==='combo'){openCombo();return;}
+  const ok=await startNew(true,{mode:hubMode,difficulty:hubDifficulty});if(ok)dismissPuzzleHub();});
+ $('hubContinue').addEventListener('click',async()=>{if(!sessions[hubMode]||busy)return;await selectMode(hubMode);dismissPuzzleHub();});
+ $('hubCustom').addEventListener('click',()=>openCustomEditor());
+ $('gameHomeQuick').addEventListener('click',showHome);
+
  $('statsJournal').addEventListener('click',async e=>{const b=e.target.closest('[data-log-copy]');if(!b)return;const r=statsJournalMatches[Number(b.dataset.logCopy)];if(!r?.seed)return;const okay=await copyText(r.seed);b.textContent=okay?'Скопировано':'Не удалось';});
  $('statsShowMore').addEventListener('click',()=>{statsJournalLimit+=30;statsView();});
  $('statsQuick').addEventListener('click',openStats);$('openStats').addEventListener('click',openStats);$('statsClose').addEventListener('click',closeStats);$('statsBackdrop').addEventListener('click',e=>{if(e.target===$('statsBackdrop'))closeStats();});
@@ -2885,7 +2976,7 @@ function wire(){
  $('statsReset').addEventListener('click',async()=>{if(!await window.SudokuConfirm({heading:'Очистить статистику?',message:'История побед и запусков будет удалена. Текущие игры, маяки и настройки останутся.',action:'Очистить',danger:true,icon:'▥'}))return;stats={starts:[],wins:[]};save();statsView();});
  $('exportBtn').addEventListener('click',exportProgress);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{await importProgress(e.target.files[0]);e.target.value='';});
  document.addEventListener('keydown',e=>{
-  if(!$('comboBackdrop').hidden)return;if(!$('customBackdrop').hidden)return;if(!$('statsBackdrop').hidden){if(e.key==='Escape'){e.preventDefault();closeStats();}return;}if(!$('sudokuVictoryBackdrop').hidden||e.target.closest('input,textarea,select'))return;
+  if(!$('puzzleHubBackdrop').hidden||!$('settingsHubBackdrop').hidden||!$('homeBackdrop').hidden)return;if(!$('comboBackdrop').hidden)return;if(!$('customBackdrop').hidden)return;if(!$('statsBackdrop').hidden){if(e.key==='Escape'){e.preventDefault();closeStats();}return;}if(!$('sudokuVictoryBackdrop').hidden||e.target.closest('input,textarea,select'))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo(e.shiftKey);return;}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();undo(true);return;}
   const s=session();if(!s||busy)return;
@@ -2897,10 +2988,10 @@ function wire(){
    let next=selected<0?0:selected+delta;const sp=spec();if(sp.id==='septoku'){const [q,r]=sp.coords[Math.max(0,selected)];const move={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];next=sp.coords.findIndex(([a,b])=>a===q+move[0]&&b===r+move[1]);}if(next>=0&&next<sp.size)selectCell(next);
   }
  });
- setInterval(()=>{if(!document.hidden&&!busy&&$('customStartBackdrop').hidden&&$('homeBackdrop').hidden&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
+ setInterval(()=>{if(!document.hidden&&!busy&&$('customStartBackdrop').hidden&&$('homeBackdrop').hidden&&$('puzzleHubBackdrop').hidden&&$('settingsHubBackdrop').hidden&&$('customBackdrop').hidden&&$('statsBackdrop').hidden&&$('comboBackdrop').hidden&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
  window.addEventListener('pagehide',save);
 }
-async function init(){window.SudokuMountIcons();load();for(const el of ['customComboRuleA','customComboRuleB'])$(el).innerHTML=(el==='customComboRuleB'?'<option value="">Без второго правила</option>':'')+E.COMBO_RULES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}showHome();}
+async function init(){window.SudokuMountIcons();load();for(const el of ['customComboRuleA','customComboRuleB'])$(el).innerHTML=(el==='customComboRuleB'?'<option value="">Без второго правила</option>':'')+E.COMBO_RULES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('hubSeedContent').appendChild(document.querySelector('#newGameGallery .seedTools'));$('settingsHubContent').appendChild($('optionsPanel'));$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();await startNew(false);}showHome();}
 init();
 })();
 </script>
@@ -2940,8 +3031,35 @@ init();
  $('hintClose').addEventListener('click',()=>{window.SudokuHintClose?.();});
  shade.addEventListener('click',closePanels);
  window.SudokuClosePanels=hidePanels;
- window.SudokuAndroidBack = function(){if(!$('homeBackdrop').hidden){$('homeContinue').click();return true;}if(!$('customStartBackdrop').hidden){$('customStartPlay').click();return true;}if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();return true;}if(!$('comboBackdrop').hidden){$('comboClose').click();return true;}if(!$('customBackdrop').hidden){$('customClose').click();return true;}if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}if(!hint.hidden){window.SudokuHintClose?.();return true;}if(active){closePanels();return true;}if(!gallery.hidden){gallery.hidden=true;return true;}if(!difficultyGallery.hidden){difficultyGallery.hidden=true;return true;}if(!newGameGallery.hidden){newGameGallery.hidden=true;return true;}if(!small()&&rules.open){rules.open=false;return true;}window.SudokuOpenHome?.();return true;};
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('homeBackdrop').hidden){$('homeContinue').click();e.preventDefault();}else if(!$('customStartBackdrop').hidden){$('customStartPlay').click();e.preventDefault();}else if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();e.preventDefault();}else if(!$('comboBackdrop').hidden){$('comboClose').click();e.preventDefault();}else if(!$('customBackdrop').hidden){$('customClose').click();e.preventDefault();}else if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();e.preventDefault();}else if(!hint.hidden){window.SudokuHintClose?.();e.preventDefault();}else if(active){closePanels();e.preventDefault();}}});
+ window.SudokuAndroidBack = function(){
+  if(!document.getElementById('sudokuConfirmBackdrop').hidden){window.SudokuConfirmDismiss();return true;}
+  if(!$('customPickerBackdrop').hidden){window.SudokuCustomPickerClose?.();return true;}
+  if(!$('customStartBackdrop').hidden){$('customStartPlay').click();return true;}
+  if(!$('customBackdrop').hidden){$('customClose').click();return true;}
+  if(!$('comboBackdrop').hidden){$('comboClose').click();return true;}
+  if(!$('statsBackdrop').hidden){$('statsClose').click();return true;}
+  if(!$('settingsHubBackdrop').hidden){$('settingsHubBack').click();return true;}
+  if(!$('puzzleHubBackdrop').hidden){$('hubBack').click();return true;}
+  if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}
+  if(!hint.hidden){window.SudokuHintClose?.();return true;}
+  if(active){closePanels();return true;}
+  if(!$('homeBackdrop').hidden){$('homeContinue').click();return true;}
+  window.SudokuOpenHome?.();return true;
+ };
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+  if(!$('customPickerBackdrop').hidden)$('customPickerClose').click();
+  else if(!$('customStartBackdrop').hidden)$('customStartPlay').click();
+  else if(!$('customBackdrop').hidden)$('customClose').click();
+  else if(!$('comboBackdrop').hidden)$('comboClose').click();
+  else if(!$('statsBackdrop').hidden)$('statsClose').click();
+  else if(!$('settingsHubBackdrop').hidden)$('settingsHubBack').click();
+  else if(!$('puzzleHubBackdrop').hidden)$('hubBack').click();
+  else if(!$('sudokuVictoryBackdrop').hidden)window.SudokuVictoryClose();
+  else if(!hint.hidden)window.SudokuHintClose?.();
+  else if(active)closePanels();
+  else if(!$('homeBackdrop').hidden)$('homeContinue').click();
+  else window.SudokuOpenHome?.();e.preventDefault();
+ });
  $('modeBtn').addEventListener('click',()=>{if(!small())return;queueMicrotask(()=>{if(!gallery.hidden)showPanel('gallery');else if(active==='gallery')closePanels();});});
  // The coach replaces the keypad without covering or dimming the game board.
  $('difficultyBtn').addEventListener('click',()=>{if(small())showPanel('difficulty');else{difficultyGallery.hidden=!difficultyGallery.hidden;$('difficultyBtn').setAttribute('aria-expanded',String(!difficultyGallery.hidden));}});
@@ -2983,6 +3101,48 @@ init();
  if(window.visualViewport)window.visualViewport.addEventListener('resize',scheduleFit);
  if(window.ResizeObserver){const ro=new ResizeObserver(scheduleFit);for(const id of ['numberPad','toolRow','gameInfo','variantHint','hintPanel']){const el=$(id);if(el)ro.observe(el);}}
  window.addEventListener('orientationchange',()=>setTimeout(scheduleFit,100));
+ // The embedded browser should not zoom menus. Zoom and pan are handled only inside the puzzle board.
+ let boardZoom=1,boardPanX=0,boardPanY=0,pinch=null,panTouch=null;
+ const zoomReset=$('boardZoomReset');
+ const keep=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ function drawBoardZoom(){
+  const limit=(boardZoom-1)*50;
+  boardPanX=keep(boardPanX,-limit,limit);boardPanY=keep(boardPanY,-limit,limit);
+  board.style.setProperty('--player-zoom',boardZoom.toFixed(3));
+  board.style.setProperty('--player-x',boardPanX.toFixed(3)+'%');
+  board.style.setProperty('--player-y',boardPanY.toFixed(3)+'%');
+  zoomReset.hidden=boardZoom<1.015;
+  zoomReset.textContent=Math.round(boardZoom*100)+'% ↺';
+ }
+ function resetBoardZoom(){boardZoom=1;boardPanX=boardPanY=0;pinch=panTouch=null;drawBoardZoom();}
+ const middle=touches=>({x:(touches[0].clientX+touches[1].clientX)/2,y:(touches[0].clientY+touches[1].clientY)/2});
+ const distance=touches=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
+ board.addEventListener('touchstart',e=>{
+  if(!board.classList.contains('hintTour')&&e.touches.length===2){
+   pinch={distance:distance(e.touches),zoom:boardZoom,mid:middle(e.touches),panX:boardPanX,panY:boardPanY};panTouch=null;e.preventDefault();
+  }else if(e.touches.length===1){panTouch={x:e.touches[0].clientX,y:e.touches[0].clientY};pinch=null;}
+ },{passive:false});
+ board.addEventListener('touchmove',e=>{
+  if(board.classList.contains('hintTour'))return;
+  const rect=board.getBoundingClientRect();
+  if(e.touches.length===2&&pinch){
+   const mid=middle(e.touches),next=keep(pinch.zoom*distance(e.touches)/Math.max(1,pinch.distance),1,2.4);
+   const delta=pinch.zoom-next;
+   const anchorX=(pinch.mid.x-rect.left)/rect.width-.5,anchorY=(pinch.mid.y-rect.top)/rect.height-.5;
+   boardPanX=pinch.panX+delta*anchorX*100+(mid.x-pinch.mid.x)/rect.width*100;
+   boardPanY=pinch.panY+delta*anchorY*100+(mid.y-pinch.mid.y)/rect.height*100;
+   boardZoom=next;drawBoardZoom();e.preventDefault();
+  }else if(e.touches.length===1&&boardZoom>1.015&&panTouch){
+   const t=e.touches[0];boardPanX+=(t.clientX-panTouch.x)/rect.width*100;
+   boardPanY+=(t.clientY-panTouch.y)/rect.height*100;
+   panTouch={x:t.clientX,y:t.clientY};drawBoardZoom();e.preventDefault();
+  }
+ },{passive:false});
+ board.addEventListener('touchend',e=>{pinch=null;panTouch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;});
+ board.addEventListener('touchcancel',()=>{pinch=panTouch=null;});
+ zoomReset.addEventListener('click',e=>{e.stopPropagation();resetBoardZoom();});
+ window.addEventListener('sudoku-board-reset-zoom',resetBoardZoom);
+ drawBoardZoom();
  scheduleFit();setTimeout(scheduleFit,300);
 })();
 </script>

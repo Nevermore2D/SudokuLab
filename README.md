@@ -1,12 +1,13 @@
 # SudokuLab — Android
 
-**Version:** 6.5.8
+**Version:** 6.5.9
 
 SudokuLab is an offline Sudoku app for Android. The Android shell is written in Kotlin and hosts a bundled HTML/CSS/JavaScript puzzle engine inside a local WebView. No account or network connection is required to generate and solve puzzles.
 
 ## Features
 
-- Home screen with Continue, New Puzzle, Custom Puzzles, Statistics, and Settings; hardware Back from the game opens Home. The in-game timer pauses while the Home screen is open.
+- Home screen with Continue, New Puzzle, Custom Puzzles, Statistics, and Settings. The full-screen New Puzzle hub holds 12 modes, combo construction, difficulty, saved-game resume, and seed code import/export. The game screen keeps only solving tools. Android Back closes the topmost screen or returns to Home.
+- Page-wide WebView zoom is disabled; two-finger pinch and one-finger pan act only on the Sudoku board (1× to 2.4×, with a reset button). The game timer pauses in Home and other non-game screens. Short screen-enter animations respect reduced-motion preferences.
 - Complete, filterable history of finished puzzles (up to 5,000 saved wins), including timestamps, mode, difficulty, time, hints, mistakes, custom titles and shareable seed where available. Prior statistics remain readable.
 - SVG settings icons, including dark/light/sepia themes, without emoji glyphs or an external icon font.
 - 12 basic variants: classic, diagonal X, anti-knight, anti-king, hyper, non-consecutive, killer, 6×6, 4×4, septoku, disjoint groups, even/odd.

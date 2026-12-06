@@ -85,6 +85,10 @@ class MainActivity : Activity() {
         webView.isVerticalScrollBarEnabled = false
         webView.settings.apply {
             javaScriptEnabled = true
+            // Prevent Android WebView from zooming the entire app; the HTML board owns gestures.
+            setSupportZoom(false)
+            builtInZoomControls = false
+            displayZoomControls = false
             domStorageEnabled = true
             allowFileAccess = false
             allowContentAccess = true // Android's scoped document picker grants the selected URI
