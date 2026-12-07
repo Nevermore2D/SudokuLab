@@ -38,3 +38,29 @@ function testMonster(E,M){
  return {globalCells:spec.size,removed:result.removed,unique:unique.count,nodes:unique.nodes};
 }
 console.log('PASS: mixed monster constraints',testMonster(ctx.SudokuEngine,M));
+
+function testGeneration(E,M){
+ const check=(v,m)=>{if(!v)throw Error(m)};
+ const defs=[{id:'C',geometry:'classic',rules:['diagonal','hyper']},{id:'N',geometry:'mini6',rules:['antiKnight']},{id:'W',geometry:'mini4',rules:['diagonal']},{id:'E',geometry:'septoku',rules:['killer','parity']},{id:'S',geometry:'classic',rules:['nonconsecutive']}];
+ const layout=M.layoutDiamond(E,defs);
+ check(layout.connection==='linked'&&layout.links.length===4,'mixed geometry links fixed before generation');
+ const r=M.generate(E,defs,layout,{remove:24,budget:50000,attempts:8});
+ check(r.status==='ok'&&r.spec.size===247&&r.removed===24,'mixed diamond generation');
+ check(r.fields[3].cages.length>0&&r.fields[3].parities.length===37,'generated killer and parity');
+ const mixed=M.solveCount(r.puzzle,r.spec);
+ check(mixed.count===1&&!mixed.limited,'unique mixed solution');
+ const results=[{geometry:'mixed',size:r.spec.size,removed:r.removed,unique:mixed.count}];
+ for(const geo of ['classic','mini6','mini4']){
+  const fields=defs.map(f=>({id:f.id,geometry:geo,rules:[]}));
+  const diamond=M.layoutDiamond(E,fields);
+  const expected={classic:297,mini6:120,mini4:48}[geo];
+  const result=M.generate(E,fields,diamond,{remove:geo==='classic'?50:12,budget:30000});
+  check(result.status==='ok'&&result.spec.size===expected,'overlap size '+geo);
+  check(result.spec.cells.some(c=>c.refs.length>=3),'triple overlap '+geo);
+  const unique=M.solveCount(result.puzzle,result.spec);
+  check(unique.count===1&&!unique.limited,'unique overlap '+geo);
+  results.push({geometry:geo,size:result.spec.size,removed:result.removed,unique:unique.count});
+ }
+ return results;
+}
+console.log('PASS: generated diamonds',testGeneration(ctx.SudokuEngine,M));

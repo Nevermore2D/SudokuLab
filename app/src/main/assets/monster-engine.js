@@ -69,7 +69,7 @@
   }
   return mask&FULL;
  }
- function solveCount(grid,spec,maximum=2,budget=100000){
+ function solveCount(grid,spec,maximum=2,budget=100000,options={}){
   check(Array.isArray(grid)&&grid.length===spec.size,'Invalid grid length');
   check(Number.isInteger(maximum)&&maximum>0&&Number.isInteger(budget)&&budget>0,'Invalid solver limits');
   const board=grid.slice();let count=0,nodes=0,limited=false,solution=null,alternative=null;
@@ -78,6 +78,7 @@
    const d=board[i];if(!Number.isInteger(d)||d<0||d>9)return result();
    if(d&&!(candidates(board,spec,i)&bit(d)))return result();
   }
+  const preferred=options.preferred||[];
   function dfs(){
    if(limited||count>=maximum)return;
    if(++nodes>budget){limited=true;return;}
@@ -87,6 +88,7 @@
     if(!options||ds.length<options.length){best=i;options=ds;if(ds.length===1)break;}
    }
    if(best<0){count++;if(!solution)solution=board.slice();else if(!alternative)alternative=board.slice();return;}
+   const p=preferred[best];if(p&&options.includes(p))options=[p,...options.filter(d=>d!==p)];
    for(const d of options){board[best]=d;dfs();board[best]=0;if(limited||count>=maximum)return;}
   }
   dfs();return result();
@@ -109,6 +111,132 @@
   for(const i of order){if(removed>=remove)break;puzzle[i]=0;const r=solveCount(puzzle,spec,2,budget);if(r.count===1&&!r.limited)removed++;else puzzle[i]=solution[i];}
   return {puzzle,solution:solution.slice(),removed};
  }
- const api={compile,candidates,solveCount,mergeGivens,carve};
+
+function layoutDiamond(engine,fields,connection='auto'){
+ check(Array.isArray(fields)&&fields.length===5,'Diamond requires center, north, west, east, south');
+ const geos=fields.map(f=>engine.MODES.find(m=>m.id===f.geometry));
+ check(geos.every(Boolean),'Unknown geometry');
+ check(['auto','overlap','linked'].includes(connection),'Unknown connection type');
+ const square=fields.every(f=>f.geometry===fields[0].geometry)&&fields[0].geometry!=='septoku';
+ const physical=connection==='overlap'||connection==='auto'&&square;
+ check(!physical||square,'Physical diamond requires identical square geometry');
+ const links=[],positions=[];
+ if(physical){
+  const {n,br,bc}=geos[0],dx=n-bc,dy=n-br;
+  const origins=[[dx,dy],[dx,0],[0,dy],[dx*2,dy],[dx,dy*2]];
+  const at=new Map();
+  fields.forEach((f,i)=>{
+   const [x,y]=origins[i];positions.push({id:f.id,x,y,geometry:f.geometry});
+   for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+    const key=(x+c)+','+(y+r);if(!at.has(key))at.set(key,[]);
+    at.get(key).push({field:f.id,cell:r*n+c});
+   }
+  });
+  for(const refs of at.values())if(refs.length>1)links.push(refs);
+ }else{
+  const slots=[[1,1],[1,0],[0,1],[2,1],[1,2]];
+  fields.forEach((f,i)=>positions.push({id:f.id,x:slots[i][0],y:slots[i][1],geometry:f.geometry}));
+  const edge=(f,direction)=>{
+   const m=engine.MODES.find(g=>g.id===f.geometry);
+   if(f.geometry==='septoku'){
+    const s=engine.makeSpec('septoku'),xy=s.coords.map(([q,r],i)=>({x:q+r/2,y:r,i}));
+    const vector={N:[0,-1],W:[-1,0],E:[1,0],S:[0,1]}[direction];
+    xy.sort((a,b)=>(b.x*vector[0]+b.y*vector[1])-(a.x*vector[0]+a.y*vector[1])||Math.abs(a.x*vector[1]-a.y*vector[0])-Math.abs(b.x*vector[1]-b.y*vector[0]));
+    return xy[0].i;
+   }
+   const k=Math.floor((m.n-1)/2);
+   return {N:k,W:k*m.n,E:k*m.n+m.n-1,S:(m.n-1)*m.n+k}[direction];
+  };
+  [['N','S'],['W','E'],['E','W'],['S','N']].forEach(([a,b],i)=>links.push([{field:fields[0].id,cell:edge(fields[0],a)},{field:fields[i+1].id,cell:edge(fields[i+1],b)}]));
+ }
+ return {shape:'diamond',connection:physical?'overlap':'linked',positions,links};
+}
+function shuffledWith(items,random){
+ const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
+}
+function templateGuide(engine,spec,layout,random){
+ const guide=Array(spec.size).fill(0);
+ if(layout?.connection==='overlap'){
+  const pos=new Map(layout.positions.map(p=>[p.id,p]));
+  const {n,br,bc}=engine.MODES.find(m=>m.id===spec.fields[0].geometry);
+  const perm=shuffledWith(Array.from({length:n},(_,i)=>i+1),random);
+  for(const f of spec.fields){
+   const {x,y}=pos.get(f.id);
+   for(let i=0;i<f.map.length;i++){
+    const r=(y+Math.floor(i/n))%n,c=(x+i%n)%n;
+    guide[f.map[i]]=perm[(bc*(r%br)+Math.floor(r/br)+c)%n];
+   }
+  }
+  return guide;
+ }
+ for(const f of spec.fields){
+  // Templates only guide search; fixed links and all constraints are validated globally.
+  const template=f.rules.length?engine.generateComboSolution(f.rules,f.geometry):engine.generateSolution(f.geometry);
+  const n=f.spec.n,allowed=Array(n+1).fill((1<<n)-1);
+  template.forEach((d,i)=>{const k=f.map[i];allowed[d]&=spec.cells[k].mask;if(guide[k])allowed[d]&=bit(guide[k]);});
+  let map=null;
+  if(f.rules.includes('nonconsecutive')){
+   const maps=[Array.from({length:n+1},(_,i)=>i),Array.from({length:n+1},(_,i)=>i?n+1-i:0)];
+   map=shuffledWith(maps,random).find(m=>m.slice(1).every((d,i)=>allowed[i+1]&bit(d)))||null;
+  }else{
+   const candidate=Array(n+1).fill(0);
+   const order=Array.from({length:n},(_,i)=>i+1).sort((a,b)=>digits(allowed[a]).length-digits(allowed[b]).length);
+   function assign(i,used){
+    if(i===n)return true;const d=order[i];
+    for(const v of shuffledWith(digits(allowed[d]&~used),random)){candidate[d]=v;if(assign(i+1,used|bit(v)))return true;}
+    return false;
+   }
+   if(assign(0,0))map=candidate;
+  }
+  template.forEach((d,i)=>{const k=f.map[i];if(!guide[k])guide[k]=map?map[d]:d;});
+ }
+ return guide;
+}
+function generatedCages(solution,spec,random){
+ const unused=new Set(solution.map((_,i)=>i)),cages=[];
+ const near=i=>{
+  if(spec.id!=='septoku')return spec.orth[i];
+  const [q,r]=spec.coords[i];return spec.coords.map(([a,b],j)=>[a-q,b-r,j]).filter(([a,b])=>Math.max(Math.abs(a),Math.abs(b),Math.abs(a+b))===1).map(x=>x[2]);
+ };
+ while(unused.size){
+  const seed=shuffledWith([...unused],random)[0],cells=[seed],seen=new Set([solution[seed]]);unused.delete(seed);
+  const target=2+Math.floor(random()*3);
+  while(cells.length<target){
+   const frontier=[...new Set(cells.flatMap(near))].filter(i=>unused.has(i)&&!seen.has(solution[i]));
+   if(!frontier.length)break;
+   const i=frontier[Math.floor(random()*frontier.length)];cells.push(i);seen.add(solution[i]);unused.delete(i);
+  }
+  cages.push({cells:cells.sort((a,b)=>a-b),sum:cells.reduce((s,i)=>s+solution[i],0)});
+ }
+ return cages;
+}
+function generate(engine,fields,layout,{difficulty='medium',remove=null,budget=50000,attempts=4,random=Math.random}={}){
+ check(layout&&Array.isArray(layout.links),'Layout with fixed links required');
+ check(Number.isInteger(attempts)&&attempts>=1&&attempts<=20,'Invalid attempt count');
+ const fractions={beginner:.25,easy:.35,medium:.45,hard:.55,expert:.65,master:.75};
+ check(Object.hasOwn(fractions,difficulty),'Unknown difficulty');
+ const initial=compile(engine,fields,layout.links);let solution=null,searchNodes=0;
+ for(let a=0;a<attempts;a++){
+  const preferred=templateGuide(engine,initial,layout,random);
+  const full=solveCount(preferred,initial,1,budget);
+  if(full.count===1){solution=full.solution;break;}
+  const search=solveCount(Array(initial.size).fill(0),initial,1,budget,{preferred});
+  searchNodes+=search.nodes;
+  if(search.count===1){solution=search.solution;break;}
+  if(!search.limited)return {status:'unsatisfiable',searchNodes};
+ }
+ if(!solution)return {status:'limited',searchNodes};
+ const decorated=fields.map((f,i)=>{
+  const local=initial.fields[i],values=local.map.map(k=>solution[k]),out={...f,rules:(f.rules||[]).slice()};
+  if(out.rules.includes('killer')&&!f.cages)out.cages=generatedCages(values,local.spec,random);
+  if(out.rules.includes('parity')&&!f.parities)out.parities=values.map(d=>d%2?1:2);
+  return out;
+ });
+ const spec=compile(engine,decorated,layout.links);
+ const requested=remove===null?Math.floor(spec.size*fractions[difficulty]):remove;
+ const result=carve(solution,spec,{remove:requested,budget,random});
+ return {status:'ok',fields:decorated,layout,spec,difficulty,requested,searchNodes,...result};
+}
+ const api={compile,candidates,solveCount,mergeGivens,carve,layoutDiamond,generate};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;else globalThis.MonsterEngine=api;
 })();

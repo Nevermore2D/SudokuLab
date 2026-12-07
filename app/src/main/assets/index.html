@@ -2068,7 +2068,7 @@ async function generatePuzzle(id,diff='medium',progress=()=>{},seedCode=null,com
  const previous=randomSource;randomSource=seedGenerator(seedCode);
  try{return await generatePuzzleCore(id,diff,progress,comboRules,comboGeometry);}finally{randomSource=previous;}
 }
-globalThis.SudokuEngine={MODES,COMBO_GEOMETRIES,COMBO_STRUCTURES,COMBO_RULES,COMBO_PAIR_SOLUTIONS,COMBO_SMALL_SOLUTIONS,comboAvailableRules,comboValidated,makeSpec,solveCount,generateSolution,makeCages,generatePuzzle,checkConflicts,noteRemovalTargets,targetFor,basicLogicStats,candidateMasks,getHint:guidedHint};
+globalThis.SudokuEngine={MODES,COMBO_GEOMETRIES,COMBO_STRUCTURES,COMBO_RULES,COMBO_PAIR_SOLUTIONS,COMBO_SMALL_SOLUTIONS,comboAvailableRules,comboValidated,makeSpec,solveCount,generateSolution,generateComboSolution,makeCages,generatePuzzle,checkConflicts,noteRemovalTargets,targetFor,basicLogicStats,candidateMasks,getHint:guidedHint};
 })();
 </script>
 

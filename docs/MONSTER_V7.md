@@ -1,7 +1,15 @@
 # SudokuLab 7.0 — Monster Sudoku (development)
 
-The first milestone is an isolated composite constraint engine. A field uses an existing geometry (9×9, 6×6, 4×4, Septoku) with zero, one or two currently supported rules. A link identifies local cells as a single global variable; their digit domains intersect. All local constraints survive, including multiple cage memberships. The bounded solver distinguishes an exhausted search budget from a uniqueness proof. `carve` removes givens only after proving the whole puzzle remains unique.
+## Engine and generation
 
-This is not yet a playable mode. The next milestones are joint solution generation and difficulty, physical overlaps for square boards and explicit links for mixed geometry, diamond/Samurai/chain editor, rendering and board navigation, global notes/undo/saves, proof-aware hints and a seed format. Do not merge or publish as v7.0 until those are implemented and tested. Existing v6.5.20 UI and engine stay unchanged.
+- Four geometries; zero, one or two currently supported rules per field.
+- Shared global variables with intersected digit domains and all local constraints, including multiple cage memberships.
+- Diamond: identical square geometries physically overlap at whole block boundaries; mixed geometries use fixed edge-cell links. The center and four arms are specified before generating a solution.
+- Joint generation uses local templates as optional digit-ordering guides, never as independent accepted solutions. Bounded global search validates the whole construction. Generated killer cages and parity marks derive from the joint solution.
+- Clue removal retains a removal only if the global solution is proved unique. The six difficulty settings currently target approximate removal fractions; they are not yet logic-based difficulty ratings. Generation may return `limited` or `unsatisfiable`; arbitrary cross-field rule/layout combinations are not guaranteed feasible.
+
+## Remaining work
+
+Playable constructor and rendering, Samurai and chain presets, navigation and camera, global notes/undo/saves, source-aware hints, deterministic seed format, performance and difficulty calibration, Android integration. No release or merge until playable and tested. Existing v6.5.20 behavior remains unchanged apart from exporting an existing generator function for the new module.
 
 Run `node tests/monster-engine.cjs`.
