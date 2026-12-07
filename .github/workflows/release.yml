@@ -52,6 +52,10 @@ jobs:
         run: node tests/hint-layout.cjs
       - name: Verify multiple saved games and Android screen wake
         run: node tests/save-slots.cjs
+      - name: Verify dedicated saves navigation
+        run: node tests/save-disclosure.cjs
+      - name: Verify digit-first and mixed brush input
+        run: node tests/brush-input.cjs
       - name: Assemble debug APK
         run: gradle --no-daemon :app:assembleDebug
       - uses: actions/upload-artifact@v4

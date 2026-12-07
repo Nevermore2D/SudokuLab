@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../app/src/main/assets/index.html'),'utf8');
+assert.match(html,/<section id="savedHubBackdrop"[^>]*hidden/);
+assert.match(html,/<button id="homeContinue"[^>]*aria-controls="savedHubBackdrop"/);
+const screen=html.split('<section id="savedHubBackdrop"')[1].split('<section id="homeBackdrop"')[0];
+for(const id of ['savedHubBack','homeSavedGrid','homeSavedCount','homeImportSave'])assert.ok(screen.includes(`id="${id}"`));
+assert.doesNotMatch(html,/homeSavedDisclosure/);
+assert.match(html,/homeContinue'\)\.addEventListener\('click',showSavedHub\)/);
+assert.match(html,/savedHubBack'\)\.addEventListener\('click',showHome\)/);
+assert.match(html,/if\(!\$\('savedHubBackdrop'\)\.hidden\)\{\$\('savedHubBack'\)\.click\(\);return true;\}/);
+assert.match(html,/\$\('savedHubBackdrop'\)\.hidden&&\$\('customStartBackdrop'\)\.hidden/);
+assert.match(html,/wakeScreens=\['savedHubBackdrop'/);
+assert.match(html,/\.homeSavedTileMenu button\[data-save-rename\].*grid-column:1\/-1/);
+console.log('PASS: dedicated saved games screen, Android back, timer and screen wake');

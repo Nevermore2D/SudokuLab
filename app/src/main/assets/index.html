@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.13 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.14 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -810,6 +810,28 @@ main>.setup,main>#difficultyGallery,main>#newGameGallery,main>#gallery,main #sta
 body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){.homeBackdrop .homeScreen,.puzzleHubBackdrop .puzzleHubScreen,.settingsHubBackdrop .settingsHubScreen,body.gameEntering main{animation:none!important;transition:none!important}}
 
+/* v6.5.14 — collapsed saved games, shown on demand from the home screen. */
+
+.homeSavedTrigger{width:100%;text-align:left;display:flex;align-items:center;gap:12px;min-height:64px;list-style:none;padding:12px 14px;border:1px solid var(--accent);border-radius:16px;background:var(--accentBg);color:var(--fg);cursor:pointer;user-select:none}
+
+.homeSavedTrigger:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.homeSavedTriggerIcon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:11px;background:var(--accent);color:var(--bg)}
+.homeSavedTriggerIcon .uiIcon{width:21px;height:21px}
+.homeSavedTriggerText{display:grid;gap:3px;flex:1;min-width:0}
+.homeSavedTriggerText strong{font-size:15px;line-height:1.2}
+.homeSavedTriggerText small{font-size:11px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.homeSavedTriggerArrow{flex:none;color:var(--accent);transition:transform .18s ease}
+.homeSavedTriggerArrow .uiIcon{width:20px;height:20px}
+
+
+
+/* The long rename label needs the full tile width on small phones. */
+.homeSavedTileMenu{min-width:0}
+.homeSavedTileMenu button{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+.homeSavedTileMenu button[data-save-rename],.homeSavedTileMenu button[data-save-cancel]{grid-column:1/-1}
+.homeRenameForm button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.homeSavedTriggerArrow{transition:none}}
+
 /* v6.5.13 — saved puzzle tiles: accessible, responsive and theme-aware. */
 .homeGames{display:grid;gap:10px}
 .homeGamesHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -950,6 +972,18 @@ body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) b
  .hintFacts{grid-template-columns:1fr!important}
 }
 
+/* Saved games screen and digit-first input. */
+.savedHubBackdrop{z-index:320}
+.savedHubScreen .homeGames{margin:0;min-width:0}
+.savedHubBackdrop:not([hidden]) .savedHubScreen{animation:sudokuScreenEnter .24s cubic-bezier(.2,.8,.2,1) both}
+.homeSavedTriggerArrow{font-size:28px;line-height:1}
+#numberPad,#numberPad .num{touch-action:none;user-select:none;-webkit-user-select:none}
+#numberPad .num.brushDigit{outline:2px solid var(--accent);outline-offset:-3px;background:var(--accentBg);color:var(--accent);opacity:1}
+#board.brushActive .cell:not(.given),#board.brushActive .hexCell:not(.given){cursor:crosshair}
+#inputModeChoices{display:grid;grid-template-columns:1fr;gap:6px}
+#inputModeChoices button{text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0;padding:10px 12px}
+#inputModeChoices button[aria-pressed=true]{border-color:var(--accent);background:var(--accentBg);color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.savedHubBackdrop .savedHubScreen{animation:none!important}}
 </style>
 </head>
 <body>
@@ -970,14 +1004,24 @@ body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) b
 <section id="settingsHubBackdrop" class="settingsHubBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="settingsHubTitle">
  <div class="settingsHubScreen"><div class="hubHeader"><button id="settingsHubBack" class="hubBack" type="button"><span data-ui-icon="arrow-left"></span> Меню</button><span class="hubEyebrow">SudokuLab · параметры</span></div><h2 id="settingsHubTitle">Настройки</h2><div id="settingsHubContent"></div></div>
 </section>
+<section id="savedHubBackdrop" class="puzzleHubBackdrop savedHubBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="savedHubTitle">
+ <div class="puzzleHubScreen savedHubScreen">
+  <div class="hubHeader"><button type="button" id="savedHubBack" class="hubBack"><span data-ui-icon="arrow-left"></span> Меню</button><span class="hubEyebrow">SudokuLab · сохранения</span></div>
+  <h2 id="savedHubTitle">Сохранения</h2><p class="hubDescription">Выбери начатую партию или открой меню плитки для управления сохранением.</p>
+   <section id="homeSavedContent" class="homeGames" aria-label="Начатые головоломки">
+    <div class="homeGamesHead"><div><span class="homeEyebrow">СОХРАНЕНИЯ</span><h3>Начатые игры <span id="homeSavedCount">0</span></h3></div><button id="homeImportSave" type="button" class="homeImportSave"><span data-ui-icon="upload"></span> Импорт</button></div>
+    <div class="homeSavedGrid" id="homeSavedGrid"></div>
+   </section>
+ </div>
+</section>
 <section id="homeBackdrop" class="homeBackdrop" role="dialog" aria-modal="true" aria-labelledby="homeTitle" hidden>
  <div class="homeScreen">
   <div class="homeHeader"><div class="homeMark"><span data-ui-icon="classic"></span></div><div class="homeBrand"><span>ГОЛОВОЛОМКИ И ЛОГИКА</span><h2 id="homeTitle">SudokuLab</h2><p>Выбери, чем заняться сегодня</p></div></div>
-  <section class="homeGames" aria-label="Начатые головоломки">
-   <div class="homeGamesHead"><div><span class="homeEyebrow">СОХРАНЕНИЯ</span><h3>Начатые игры <span id="homeSavedCount">0</span></h3></div><button id="homeImportSave" type="button" class="homeImportSave"><span data-ui-icon="upload"></span> Импорт</button></div>
-   <div class="homeSavedGrid" id="homeSavedGrid"></div>
-  </section>
-  <button id="homeContinue" type="button" hidden style="display:none" aria-hidden="true">Продолжить</button>
+  <button id="homeContinue" type="button" class="homeSavedTrigger" aria-haspopup="dialog" aria-controls="savedHubBackdrop">
+    <span class="homeSavedTriggerIcon" data-ui-icon="play"></span>
+    <span class="homeSavedTriggerText"><strong>Продолжить</strong><small id="homeSavedSummary">Сохранённых партий пока нет</small></span>
+    <span class="homeSavedTriggerArrow" aria-hidden="true">›</span>
+  </button>
   <div class="homeMenuGrid">
    <button id="homeNew" type="button"><span data-ui-icon="plus-circle"></span><strong>Новая игра</strong><small>Создать или открыть задачу</small></button>
    <button id="homeCustom" type="button"><span data-ui-icon="pencil"></span><strong>Свои задачи</strong><small>Редактор и библиотека</small></button>
@@ -1015,9 +1059,10 @@ body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) b
  <section class="hintPanel" id="hintPanel" hidden role="status" aria-live="polite"><div class="hintHead"><div class="hintTag" id="hintType">Логическая подсказка</div><span class="hintCounter" id="hintCounter">Шаг 1 из 3</span><button class="panelX" id="hintClose" type="button" aria-label="Закрыть подсказку">✕</button></div><strong id="hintTitle"></strong><div class="hintLegend"><span><b class="hintLegendFocus"></b> Цель</span><span><b class="hintLegendSupport"></b> Основание</span><span class="hintFlightLabel" id="hintFlightLabel">Выделенные клетки</span></div><p id="hintDescription"></p><div id="hintFacts" class="hintFacts" hidden aria-label="Причины исключения"></div><div class="hintNav"><button id="hintPrev" type="button" hidden>← Назад</button><button id="hintNext" type="button" class="hintNext">Дальше →</button><button id="hintApply" type="button" class="applyHint" hidden>✓ Применить ход</button></div></section>
  <section id="beaconPanel" class="beaconPanel" aria-label="Маяки сохранения"><div class="beaconTop"><strong>⚑ Маяки</strong><button id="beaconClose" class="panelX" type="button" aria-label="Закрыть маяки">✕</button></div><button id="beaconCreate" class="gameChoiceCard createBeacon" type="button"><span class="choiceIcon" data-ui-icon="plus-circle"></span><span><strong>Сохранить текущий ход</strong><small>Поставить новый маяк для возврата к этой позиции</small></span><b>›</b></button><p class="beaconNote">До 3 маяков на задачу. Каждый запоминает цифры, заметки и логические исключения. Можно пробовать гипотезы и вернуться к прежнему состоянию; таймер продолжит идти.</p><div id="beaconList" class="beaconList"></div></section>
  <section id="optionsPanel" class="optionsPanel" aria-label="Дополнительные настройки"><div class="optionsTitle"><strong>Настройки и сохранения</strong><button id="optionsClose" class="panelX" type="button">✕</button></div>
+ <details class="settingsGroup" open><summary><span class="settingSummaryTitle"><span data-ui-icon="pencil"></span> Управление вводом</span><small>3 режима</small></summary><div class="settingsGroupBody"><div class="settingSelect"><span><strong>Порядок ввода</strong><small>Работает для обычных цифр и заметок. В быстром режиме заполненные клетки защищены; для их изменения используй ластик или обычный ввод.</small></span><div id="inputModeChoices" class="coordChoices" role="group" aria-label="Режим ввода"><button type="button" data-input-mode="cell">Сначала клетка</button><button type="button" data-input-mode="digit">Сначала цифра</button><button type="button" data-input-mode="mixed">Смешанный</button></div><small id="inputModeHelp" aria-live="polite"></small></div></div></details>
  <details class="settingsGroup" open><summary><span class="settingSummaryTitle"><span data-ui-icon="shield-check"></span> Решение и проверки</span><small>5 параметров</small></summary><div class="settingsGroupBody"> <label class="setting"><span><strong>Проверять по решению</strong><small>Показывать неверно введённые цифры сразу. Пустые клетки не раскрываются.</small></span><input id="checkSolution" type="checkbox" role="switch"><i></i></label>
  <label class="setting"><span><strong>Подсветка конфликтов</strong><small>Повторы и нарушение правил варианта.</small></span><input id="showConflicts" type="checkbox" role="switch" checked><i></i></label>
- <label class="setting"><span><strong>Одинаковые цифры</strong><small>Выделять совпадения в клетках и карандашных заметках. Долгое нажатие цифры включает её подсветку.</small></span><input id="highlightSame" type="checkbox" role="switch" checked><i></i></label>
+ <label class="setting"><span><strong>Одинаковые цифры</strong><small>Выделять совпадения в клетках и карандашных заметках. В режиме «Сначала клетка» долгое нажатие цифры включает её подсветку.</small></span><input id="highlightSame" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Связанные клетки</strong><small>Подсвечивать строку, столбец, блок и особые области.</small></span><input id="highlightRelated" type="checkbox" role="switch" checked><i></i></label>
  <label class="setting"><span><strong>Автоудаление заметок</strong><small>Убирать кандидатов после установки числа.</small></span><input id="autoClean" type="checkbox" role="switch" checked><i></i></label></div></details>
  <details class="settingsGroup"><summary><span class="settingSummaryTitle"><span data-ui-icon="palette"></span> Тема и оформление</span><small>Тёмная · светлая · сепия</small></summary><div class="settingsGroupBody">
@@ -1929,9 +1974,13 @@ const STORAGE='sudoku_variants_lab_v1';
 const DIFF_NAMES={custom:'Своя задача',beginner:'Новичок',easy:'Лёгкая',medium:'Средняя',hard:'Сложная',expert:'Эксперт',master:'Мастер'};
 let sessions={},parkedSessions=[],homeTileMenu=null,homeRenameId=null, history={},stats={starts:[],wins:[]},customLibrary=[],hintFactFocus=-1,currentMode='classic', currentDifficulty='medium',selected=-1,noteMode=false,autoClean=true,light=false,checked=false,wrongCells=new Set(),busy=false,feedback='', feedbackType='',clock=0,hintStep=null,focusDigit=0,hintCycleSeen=new Set();
 const PREF_DEFAULTS={checkSolution:false,showConflicts:true,highlightSame:true,highlightRelated:true,animateHints:true,showTimer:true,showRemaining:false,showHintsCount:true,showErrorsCount:false,killerColored:false,keepAwake:false};
+const INPUT_MODES=['cell','digit','mixed'];
+let brushDigit=0,brushSession=null;
+function resetBrush(){brushDigit=0;brushSession=null;}
+function brushActive(){return !!brushDigit&&brushSession===session()&&prefs.inputMode!=='cell';}
 const COORD_MODES=['full','soft','off'];
 const ACCENTS=['blue','violet','mint','amber'], NOTE_SIZES=['small','normal','large'], HIGHLIGHT_STRENGTHS=['soft','normal','strong'];
-let prefs={...PREF_DEFAULTS,coordMode:'soft',accent:'blue',noteSize:'normal',highlightStrength:'normal',theme:'dark'};
+let prefs={...PREF_DEFAULTS,coordMode:'soft',accent:'blue',noteSize:'normal',highlightStrength:'normal',theme:'dark',inputMode:'cell'};
 function session(){return sessions[currentMode]}
 function spec(){const s=session();return s ? E.makeSpec(s.mode,s.cages,s.parities||[],s.comboRules,s.comboGeometry||'classic') : null}
 function makeSlotId(){return 'game-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)}
@@ -1986,7 +2035,9 @@ function logVictory(s){const id=statId(s);if(stats.wins.some(r=>r.id===id))retur
 function statsSummary(rows){const count=rows.length,total=rows.reduce((a,r)=>a+r.seconds,0);return {count,best:count?Math.min(...rows.map(r=>r.seconds)):null,avg:count?Math.round(total/count):null,total,hints:rows.reduce((a,r)=>a+r.hints,0),errors:rows.reduce((a,r)=>a+r.errors,0),clean:rows.filter(r=>r.hints===0&&r.errors===0).length};}
 function updateHome(){
  const games=allUnfinishedGames();$('homeSavedCount').textContent=games.length;
- const grid=$('homeSavedGrid');$('homeContinue').disabled=!session();
+ const n=games.length;const ending=n%10===1&&n%100!==11?'начатая игра':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'начатые игры':'начатых игр';
+ $('homeSavedSummary').textContent=n?`${n} ${ending}`:'Нет начатых партий — можно импортировать';
+ const grid=$('homeSavedGrid');
  grid.innerHTML=games.length?games.map(s=>{
   const mode=E.MODES.find(m=>m.id===s.mode),total=s.entries.length,filled=s.entries.filter(Boolean).length;
   const title=escapeHtml(s.saveTitle||s.customName||mode?.name||'Головоломка');
@@ -2013,9 +2064,10 @@ function renderPuzzleHub(){
  $('hubCurrent').textContent=hubMode==='combo'?'Нажми «Комбо», чтобы выбрать форму поля и правила.':saved?'Есть сохранённая задача: '+(saved.customName||E.MODES.find(m=>m.id===hubMode)?.short)+'. Для нового задания её потребуется заменить.':'Выбранный режим: '+(E.MODES.find(m=>m.id===hubMode)?.name||hubMode)+'.';
 }
 function showPuzzleHub(){window.SudokuClosePanels?.();hubMode=currentMode;hubDifficulty=currentDifficulty;$('homeBackdrop').hidden=true;renderPuzzleHub();$('puzzleHubBackdrop').hidden=false;}
-function showHome(){window.SudokuClosePanels?.();closeVictory();closeStats();dismissPuzzleHub();$('settingsHubBackdrop').hidden=true;updateHome();$('homeBackdrop').hidden=false;}
+function showHome(){resetBrush();window.SudokuClosePanels?.();closeVictory();closeStats();dismissPuzzleHub();$('settingsHubBackdrop').hidden=true;$('savedHubBackdrop').hidden=true;homeTileMenu=null;homeRenameId=null;updateHome();$('homeBackdrop').hidden=false;}
+function showSavedHub(){resetBrush();homeTileMenu=null;homeRenameId=null;updateHome();$('homeBackdrop').hidden=true;$('savedHubBackdrop').hidden=false;$('savedHubBackdrop').scrollTop=0;}
 function dismissHome(){
- $('homeBackdrop').hidden=true;
+ $('savedHubBackdrop').hidden=true;$('homeBackdrop').hidden=true;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.remove('gameEntering');void document.body.offsetWidth;document.body.classList.add('gameEntering');setTimeout(()=>document.body.classList.remove('gameEntering'),260);}
 }
 window.SudokuOpenHome=showHome;
@@ -2051,7 +2103,7 @@ function load(){try{const data=JSON.parse(localStorage.getItem(STORAGE));if(!dat
  }
  if(Array.isArray(data.parkedSessions))parkedSessions=data.parkedSessions.slice(0,70).map(s=>normalizeSession(s,s?.mode)).filter(Boolean);
  const seen=new Set();for(const game of [...Object.values(sessions),...parkedSessions]){if(seen.has(game.slotId))game.slotId=makeSlotId();seen.add(game.slotId);}
- if(data.prefs&&typeof data.prefs==='object'){for(const [k,v] of Object.entries(PREF_DEFAULTS))if(typeof data.prefs[k]==='boolean')prefs[k]=data.prefs[k];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;if(['dark','light','sepia'].includes(data.prefs.theme))prefs.theme=data.prefs.theme;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];if(['dark','light','sepia'].includes(data.prefs.theme))prefs.theme=data.prefs.theme;}
+ if(data.prefs&&typeof data.prefs==='object'){for(const [k,v] of Object.entries(PREF_DEFAULTS))if(typeof data.prefs[k]==='boolean')prefs[k]=data.prefs[k];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;if(['dark','light','sepia'].includes(data.prefs.theme))prefs.theme=data.prefs.theme;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS],['inputMode',INPUT_MODES]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];if(['dark','light','sepia'].includes(data.prefs.theme))prefs.theme=data.prefs.theme;}
  stats=cleanStats(data.stats);
  customLibrary=normalizeCustomLibrary(data.customLibrary);
  if(E.MODES.some(m=>m.id===data.currentMode))currentMode=data.currentMode;
@@ -2317,7 +2369,9 @@ function hexBoard(s,sp,bad,related,sameDigit,tones=Array(sp.cages.length).fill(0
 }
 function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,size=sp.size;const board=$('board'),grid=$('boardGrid');
  board.style.setProperty('--n',n);board.style.setProperty('--noteCols',n===9?3:n===6?3:2);board.style.setProperty('--noteRows',n===9?3:2);board.style.setProperty('--noteSize',`calc(${n===9?17:n===6?22:28}cqw * var(--note-scale))`);
- const bad=prefs.showConflicts?E.checkConflicts(s.entries,sp):new Set(),sameDigit=prefs.highlightSame?focusDigit:0;
+ if(brushSession!==s)resetBrush();
+ board.classList.toggle('brushActive',brushActive());
+ const bad=prefs.showConflicts?E.checkConflicts(s.entries,sp):new Set(),sameDigit=prefs.highlightSame?(brushDigit||focusDigit):0;
  wrongCells=new Set();if(prefs.checkSolution)for(let i=0;i<size;i++)if(s.entries[i]&&!s.puzzle[i]&&s.entries[i]!==s.solution[i])wrongCells.add(i);
  const related=new Set(prefs.highlightRelated&&selected>=0?sp.same[selected]:[]);
  if(prefs.highlightRelated&&hasRule(sp,'nonconsecutive')&&selected>=0)sp.orth[selected].forEach(i=>related.add(i));
@@ -2346,10 +2400,11 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
  grid.innerHTML=html;renderOverlay(sp,cageTones);
  const pad=$('numberPad');pad.style.setProperty('--n',n);pad.innerHTML=Array.from({length:n},(_,i)=>{
   const digit=i+1, left=remaining[digit];
-  return `<button type="button" class="num ${left===0?'complete':''} ${sameDigit===digit?'selectedDigit':''}" data-digit="${digit}">${digit}<small>${left}</small></button>`;
+  return `<button type="button" class="num ${left===0?'complete':''} ${sameDigit===digit?'selectedDigit':''} ${brushActive()&&brushDigit===digit?'brushDigit':''}" aria-pressed="${brushActive()&&brushDigit===digit}" data-digit="${digit}">${digit}<small>${left}</small></button>`;
  }).join('');
  $('progress').textContent=s.entries.filter(Boolean).length+' / '+size;
  $('variantHint').textContent=selected<0?sp.mode.desc:sp.id==='septoku'?`Шестиугольник №${selected+1} · 1–7 в рядах и областях`:`Клетка ${cellName(sp,selected)}${hasRule(sp,'killer')&&sp.cageAt[selected]>=0?' · область ∑'+sp.cages[sp.cageAt[selected]].sum:''}`;
+ if(brushActive())$('variantHint').textContent=`${noteMode?'Заметки':'Числа'}: ${brushDigit} · нажимай или проводи по клеткам`;
  $('conflicts').textContent=wrongCells.size?'Ошибок: '+wrongCells.size:bad.size?'Конфликтов: '+bad.size:'';
  $('conflicts').classList.remove('ok');$('numberPad').classList.toggle('showCounts',prefs.showRemaining);updateHintCamera();
  $('noteBtn').classList.toggle('active',noteMode);$('noteBtn').setAttribute('aria-pressed',String(noteMode));$('noteText').textContent=noteMode?'Вкл':'Выкл';
@@ -2361,6 +2416,8 @@ function applyPreferences(){
  updateTheme();
  for(const k of Object.keys(PREF_DEFAULTS)){const el=$(k);if(el)el.checked=prefs[k];}
  $('autoClean').checked=autoClean;
+ $('inputModeChoices').querySelectorAll('[data-input-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inputMode===prefs.inputMode)));
+ $('inputModeHelp').textContent={cell:'Выбери клетку, затем число. Удержание числа — подсветка.',digit:'Выбери число, затем касайся клеток или проводи по ним. Повторный выбор числа выключает быстрый ввод.',mixed:'Короткое нажатие — обычный ввод. Удерживай число, чтобы включить быстрый ввод; повторное короткое нажатие выбранной цифры возвращает обычный режим.'}[prefs.inputMode];
  $('coordMode').querySelectorAll('[data-coord]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.coord===prefs.coordMode)));
  $('timer').parentElement.hidden=!prefs.showTimer;
  $('numberPad').classList.toggle('showCounts',prefs.showRemaining);
@@ -2481,21 +2538,24 @@ function shouldCountMistake(entries,solution,sp,cell,value,settings){
  const next=entries.slice();next[cell]=value;
  return E.checkConflicts(next,sp).has(cell);
 }
-function inputDigit(d){const s=session();if(!s)return;focusDigit=d;if(selected<0||s.puzzle[selected]){renderBoard();return;}
+function inputDigit(d,brush=null){const s=session();if(!s)return false;focusDigit=d;if(selected<0||s.puzzle[selected]){renderBoard();return;}
  const bit=1<<(d-1);
- if(noteMode){if(s.entries[selected])return;
-  storeAction();s.notes[selected]^=bit;
+ if(noteMode){if(s.entries[selected])return false;
+  const next=brush?(brush.remove?s.notes[selected]&~bit:s.notes[selected]|bit):s.notes[selected]^bit;
+  if(next===s.notes[selected])return false;
+  if(!brush||!brush.changed)storeAction();s.notes[selected]=next;
  }else{
-  const value=s.entries[selected]===d?0:d;if(s.entries[selected]===value&&s.notes[selected]===0)return;
+  const value=brush?d:s.entries[selected]===d?0:d;if(s.entries[selected]===value&&s.notes[selected]===0)return;
   const sp=spec();
   const mistake=shouldCountMistake(s.entries,s.solution,sp,selected,value,prefs);
-  storeAction();
+  if(!brush||!brush.changed)storeAction();
   if(s.entries[selected]&&s.entries[selected]!==value)s.bans=Array(s.entries.length).fill(0);
   s.entries[selected]=value;s.notes[selected]=0;s.won=false;
   if(mistake)s.mistakes=(Number(s.mistakes)||0)+1;
   if(value&&autoClean){for(const [i,num] of E.noteRemovalTargets(selected,value,sp))s.notes[i]&=~(1<<(num-1));}
  }
- clearCheck();save();renderBoard();renderBottom();finishIfSolved();
+ if(brush)brush.changed=true;
+ clearCheck();save();renderBoard();renderBottom();finishIfSolved();return true;
 }
 
 function solvedNow(s){return s.entries.every(Boolean)&&!E.checkConflicts(s.entries,spec()).size&&s.entries.every((v,i)=>v===s.solution[i]);}
@@ -2527,7 +2587,7 @@ function undo(redo=false){const s=session(),h=history[currentMode];if(!s||!h)ret
  const stack=redo?h.redo:h.undo,other=redo?h.undo:h.redo;if(!stack.length)return;other.push(snap());fromSnap(stack.pop());}
 function checkAnswer(auto=false){const s=session();if(!s)return;wrongCells=new Set();for(let i=0;i<s.entries.length;i++)if(s.entries[i]&&s.entries[i]!==s.solution[i]&&!s.puzzle[i])wrongCells.add(i);
  checked=true;renderBoard();renderBottom();if(!auto){if(wrongCells.size)toast('Неверные цифры подсвечены красным. Пустые клетки не раскрываются.','error');else toast(s.entries.every(Boolean)?'Поздравляем! Головоломка решена.':'Все введённые цифры совпадают с решением.','good');}if(!wrongCells.size)finishIfSolved();}
-function requestHint(){const s=session();if(!s||busy||s.won)return;
+function requestHint(){resetBrush();const s=session();if(!s||busy||s.won)return;
  let next=E.getHint(s.entries,spec(),s.solution,selected,s.bans||[],s.notes||[],[...hintCycleSeen]);
  if(!next){
   toast('Других доступных подсказок пока нет. Примени найденный ход или измени цифры/заметки, чтобы продолжить.','good');
@@ -3027,7 +3087,7 @@ async function generateCombo(){try{const rules=E.comboValidated(comboSelected,co
 async function selectMode(id){if(busy)return;currentMode=id;const s=session();selected=s?(Number.isInteger(s.selected)?s.selected:-1):-1;
  if(s&&s.difficulty!=='custom'&&DIFF_NAMES[s.difficulty])currentDifficulty=s.difficulty;
  focusDigit=selected>=0&&s?s.entries[selected]||0:0;clearCheck();$('gallery').hidden=true;$('modeRules').open=true;save();if(!s)await startNew(false);else {refresh();window.dispatchEvent(new Event('sudoku-board-reset-zoom'));}}
-async function resetCurrent(){const s=session();if(!s)return;if(s.entries.some((d,i)=>d&&!s.puzzle[i])&&!await window.SudokuConfirm({heading:'Начать задачу заново?',message:'Все введённые цифры, заметки и логические исключения будут очищены. Исходная задача останется той же.',action:'Начать заново',danger:true,icon:'↺'}))return;
+async function resetCurrent(){resetBrush();const s=session();if(!s)return;if(s.entries.some((d,i)=>d&&!s.puzzle[i])&&!await window.SudokuConfirm({heading:'Начать задачу заново?',message:'Все введённые цифры, заметки и логические исключения будут очищены. Исходная задача останется той же.',action:'Начать заново',danger:true,icon:'↺'}))return;
  storeAction();s.entries=s.puzzle.slice();s.notes=Array(s.entries.length).fill(0);s.bans=Array(s.entries.length).fill(0);s.hintsUsed=0;s.mistakes=0;s.elapsed=0;s.won=false;closeVictory();clearCheck();save();renderBoard();renderBottom();window.dispatchEvent(new Event('sudoku-board-reset-zoom'));toast('Введённые цифры и заметки очищены.');}
 function exportProgress(){try{
  const payload={type:'sudoku-lab-export',version:1,sessions,parkedSessions,currentMode,currentDifficulty,prefs,autoClean,light,stats,customLibrary};if(window.SudokuNative?.saveExport){window.SudokuNative.saveExport(JSON.stringify(payload));toast('Открылось системное сохранение файла.','good');return;}const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),link=document.createElement('a'),url=URL.createObjectURL(blob);
@@ -3040,7 +3100,7 @@ async function importProgress(file){if(!file)return;
    if(parkedSessions.length>=70)throw Error('Архив заполнен');
    s.slotId=makeSlotId();s.updatedAt=Date.now();parkedSessions.push(s);save();updateHome();toast('Сохранение импортировано. Его можно открыть с главного экрана.','good');return;
   }
-  if(data.type!=='sudoku-lab-export'||data.version!==1||!data.sessions||!Object.keys(data.sessions).length)throw Error('Неверный формат');
+  if(data.type!=='sudoku-lab-export'||data.version!==1||!data.sessions||(!Object.keys(data.sessions).length&&!data.parkedSessions?.length))throw Error('Неверный формат');
   if(!await window.SudokuConfirm({heading:'Импортировать сохранения?',message:'Текущие игры будут заменены играми из файла. Перед продолжением можно экспортировать свой прогресс.',action:'Импортировать',danger:true,icon:'⇩'}))return;
   const valid={};for(const [id,s] of Object.entries(data.sessions)){
    const m=E.MODES.find(x=>x.id===id),shape=id==='combo'?E.MODES.find(x=>x.id===(s.comboGeometry||'classic')):m;if(!shape||!s||!Array.isArray(s.puzzle)||s.puzzle.length!==(shape.size||shape.n*shape.n)||!Array.isArray(s.solution)||s.solution.length!==s.puzzle.length||!Array.isArray(s.notes)||s.notes.length!==s.puzzle.length||!Array.isArray(s.entries)||s.entries.length!==s.puzzle.length)continue;
@@ -3048,23 +3108,83 @@ async function importProgress(file){if(!file)return;
    if(id==='combo'){try{E.comboValidated(s.comboRules,s.comboGeometry||'classic');}catch(err){continue;}}
    valid[id]={...s,bans:Array.isArray(s.bans)&&s.bans.length===s.puzzle.length?s.bans:Array(s.puzzle.length).fill(0),parities:Array.isArray(s.parities)&&s.parities.length===s.puzzle.length?s.parities:[],beacons:validBeacons(s),hintsUsed:Number(s.hintsUsed)||0,mistakes:Number(s.mistakes)||0,won:s.entries.every((v,i)=>v&&v===s.solution[i])};
   }
-  if(!Object.keys(valid).length)throw Error('Нет подходящих задач');sessions=valid;parkedSessions=Array.isArray(data.parkedSessions)?data.parkedSessions.slice(0,70).map(s=>normalizeSession(s,s?.mode)).filter(Boolean):[];if(data.stats)stats=cleanStats(data.stats);if(Array.isArray(data.customLibrary))customLibrary=normalizeCustomLibrary(data.customLibrary);history={};if(E.MODES.some(x=>x.id===data.currentMode))currentMode=data.currentMode;currentDifficulty=DIFF_NAMES[data.currentDifficulty]?data.currentDifficulty:'medium';if(data.prefs&&typeof data.prefs==='object'){for(const key of Object.keys(PREF_DEFAULTS))if(typeof data.prefs[key]==='boolean')prefs[key]=data.prefs[key];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];}selected=-1;focusDigit=0;closeVictory();clearCheck();save();refresh();applyPreferences();updateHome();toast('Прогресс восстановлен.','good');
+  const importedParked=Array.isArray(data.parkedSessions)?data.parkedSessions.slice(0,70).map(s=>normalizeSession(s,s?.mode)).filter(Boolean):[];if(!Object.keys(valid).length&&!importedParked.length)throw Error('Нет подходящих задач');sessions=Object.fromEntries(Object.entries(valid).map(([id,s])=>[id,normalizeSession(s,id)]).filter(([,s])=>s));parkedSessions=importedParked;resetBrush();const seenSlots=new Set();for(const game of [...Object.values(sessions),...parkedSessions]){if(seenSlots.has(game.slotId))game.slotId=makeSlotId();seenSlots.add(game.slotId);}if(data.stats)stats=cleanStats(data.stats);if(Array.isArray(data.customLibrary))customLibrary=normalizeCustomLibrary(data.customLibrary);history={};if(E.MODES.some(x=>x.id===data.currentMode))currentMode=data.currentMode;if(!sessions[currentMode]&&Object.keys(sessions).length)currentMode=Object.keys(sessions)[0];currentDifficulty=DIFF_NAMES[data.currentDifficulty]?data.currentDifficulty:'medium';if(data.prefs&&typeof data.prefs==='object'){for(const key of Object.keys(PREF_DEFAULTS))if(typeof data.prefs[key]==='boolean')prefs[key]=data.prefs[key];if(COORD_MODES.includes(data.prefs.coordMode))prefs.coordMode=data.prefs.coordMode;for(const [key,allowed] of [['accent',ACCENTS],['noteSize',NOTE_SIZES],['highlightStrength',HIGHLIGHT_STRENGTHS],['inputMode',INPUT_MODES]])if(allowed.includes(data.prefs[key]))prefs[key]=data.prefs[key];}selected=-1;focusDigit=0;closeVictory();clearCheck();save();refresh();applyPreferences();updateHome();toast('Прогресс восстановлен.','good');
  }catch(err){toast('Ошибка импорта: '+err.message,'error');}}
+// A stroke has a single undo snapshot and visits each cell at most once.
+function chooseDigit(d,hold=false){
+ if(!session()||busy||d<1||d>spec().n)return;
+ if(hold&&prefs.inputMode==='cell'){focusDigit=focusDigit===d?0:d;renderBoard();return;}
+ if(prefs.inputMode==='digit'||(prefs.inputMode==='mixed'&&(hold||brushActive()))){
+  if(!hold&&brushActive()&&brushDigit===d){resetBrush();focusDigit=0;renderBoard();return;}
+  brushDigit=d;brushSession=session();focusDigit=d;renderBoard();return;
+ }
+ inputDigit(d);
+}
+function newBrushStroke(){return {seen:new Set(),changed:false,remove:null};}
+function paintCell(i,stroke){
+ const s=session();if(!brushActive()||!s||busy||s.won||!Number.isInteger(i)||i<0||i>=s.entries.length||stroke.seen.has(i))return;
+ stroke.seen.add(i);if(s.puzzle[i]||s.entries[i])return;
+ if(stroke.remove===null)stroke.remove=!!(s.notes[i]&(1<<(brushDigit-1)));
+ selected=i;s.selected=i;inputDigit(brushDigit,stroke);
+}
+function activateCell(i){if(brushActive())paintCell(i,newBrushStroke());else selectCell(i);}
+window.SudokuBrushActive=brushActive;
+function wireBrush(){
+ const pad=$('numberPad'),board=$('board'),grid=$('boardGrid');
+ let gesture=null,holdTimer=0;const boardPointers=new Set();let multi=false;
+ const hit=(x,y)=>{const el=document.elementFromPoint(x,y)?.closest('[data-cell]');return el&&grid.contains(el)?Number(el.dataset.cell):-1;};
+ function paintPoint(g,x,y){const i=hit(x,y);if(i>=0)paintCell(i,g.stroke);}
+ function paintLine(g,x,y){
+  const from=g.last||{x,y};const rect=board.getBoundingClientRect();const step=Math.max(2,Math.min(rect.width,rect.height)/48);
+  const n=Math.max(1,Math.ceil(Math.hypot(x-from.x,y-from.y)/step));
+  for(let k=0;k<=n;k++)paintPoint(g,from.x+(x-from.x)*k/n,from.y+(y-from.y)*k/n);
+  g.last={x,y};
+ }
+ function stop(){clearTimeout(holdTimer);gesture=null;}
+ function down(e,source){
+  if(e.button!==0||busy)return;
+  if(source==='board'){
+   boardPointers.add(e.pointerId);
+   if(boardPointers.size>1||gesture&&gesture.id!==e.pointerId){multi=true;stop();return;}
+   if(!brushActive()||multi||hit(e.clientX,e.clientY)<0)return;
+  }else if(!e.target.closest('[data-digit]'))return;
+  if(gesture)return;
+  const g={id:e.pointerId,source,x:e.clientX,y:e.clientY,last:{x:e.clientX,y:e.clientY},stroke:newBrushStroke(),held:false,moved:false,digit:source==='pad'?Number(e.target.closest('[data-digit]').dataset.digit):brushDigit};
+  gesture=g;
+  // Capture on the stable container: rendering replaces cell/button nodes.
+  try{(source==='pad'?pad:board).setPointerCapture(e.pointerId);}catch(err){}
+  if(source==='pad')holdTimer=setTimeout(()=>{if(gesture!==g)return;g.held=true;chooseDigit(g.digit,true);},480);
+ }
+ pad.addEventListener('pointerdown',e=>down(e,'pad'));
+ board.addEventListener('pointerdown',e=>down(e,'board'));
+ document.addEventListener('pointermove',e=>{
+  const g=gesture;if(!g||g.id!==e.pointerId||multi)return;
+  if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>8){g.moved=true;if(g.source==='pad'&&!g.held)clearTimeout(holdTimer);}
+  if((g.source==='board'&&g.moved||g.source==='pad'&&g.held)&&brushActive()&&g.digit===brushDigit)paintLine(g,e.clientX,e.clientY);
+ });
+ function end(e,cancel=false){
+  const g=gesture;if(g&&g.id===e.pointerId){
+   stop();if(!cancel&&!multi){
+    if(g.source==='pad'&&!g.held&&!g.moved)chooseDigit(g.digit);
+    else if(brushActive()&&g.digit===brushDigit&&(g.source==='board'||g.held))paintLine(g,e.clientX,e.clientY);
+   }
+  }
+  boardPointers.delete(e.pointerId);if(!boardPointers.size)multi=false;
+ }
+ document.addEventListener('pointerup',e=>end(e));document.addEventListener('pointercancel',e=>end(e,true));
+ pad.addEventListener('contextmenu',e=>e.preventDefault());
+ pad.addEventListener('click',e=>{const el=e.target.closest('[data-digit]');if(el&&e.detail===0)chooseDigit(Number(el.dataset.digit));});
+ grid.addEventListener('click',e=>{const el=e.target.closest('[data-cell]');if(el&&(!brushActive()||e.detail===0))activateCell(Number(el.dataset.cell));});
+ grid.addEventListener('keydown',e=>{const el=e.target.closest('[data-cell]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activateCell(Number(el.dataset.cell));}});
+ window.addEventListener('blur',()=>{stop();boardPointers.clear();multi=false;});
+}
 function wire(){
  $('themeChoices').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;prefs.theme=b.dataset.theme;updateTheme();applyPreferences();save();});
  $('modeBtn').addEventListener('click',()=>{$('gallery').hidden=!$('gallery').hidden;renderGallery();$('modeBtn').setAttribute('aria-expanded',String(!$('gallery').hidden));});
  $('difficultyGrid').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(b)selectDifficulty(b.dataset.level);});
  /* New game button is handled by the matching styled menu. */
- $('boardGrid').addEventListener('click',e=>{const el=e.target.closest('[data-cell]');if(el)selectCell(Number(el.dataset.cell));});$('boardGrid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-cell]')){e.preventDefault();selectCell(Number(e.target.closest('[data-cell]').dataset.cell));}});
- let focusHoldTimer=0,heldDigit=0;
- $('numberPad').addEventListener('pointerdown',e=>{
-  const el=e.target.closest('[data-digit]');if(!el)return;
-  const d=Number(el.dataset.digit);clearTimeout(focusHoldTimer);
-  focusHoldTimer=setTimeout(()=>{heldDigit=d;focusDigit=focusDigit===d?0:d;renderBoard();toast(focusDigit?`Подсветка цифры ${d} в поле и заметках. Нажми другую цифру или клетку для смены.`:'Подсветка цифры выключена.','good');},480);
- });
- for(const event of ['pointerup','pointercancel','pointerleave'])$('numberPad').addEventListener(event,()=>clearTimeout(focusHoldTimer));
- $('numberPad').addEventListener('contextmenu',e=>{if(e.target.closest('[data-digit]'))e.preventDefault();});
- $('numberPad').addEventListener('click',e=>{const el=e.target.closest('[data-digit]');if(!el)return;const d=Number(el.dataset.digit);if(heldDigit===d){heldDigit=0;return;}heldDigit=0;inputDigit(d);});
+ wireBrush();
+ $('inputModeChoices').addEventListener('click',e=>{const b=e.target.closest('[data-input-mode]');if(!b||!INPUT_MODES.includes(b.dataset.inputMode))return;resetBrush();focusDigit=0;prefs.inputMode=b.dataset.inputMode;save();applyPreferences();});
  $('noteBtn').addEventListener('click',()=>{noteMode=!noteMode;renderBoard();});
  $('undoBtn').addEventListener('click',()=>undo());$('redoBtn').addEventListener('click',()=>undo(true));$('eraseBtn').addEventListener('click',erase);
  $('hintFacts').addEventListener('click',e=>{const b=e.target.closest('[data-fact]');if(!b||!hintStep)return;hintFactFocus=Number(b.dataset.fact);renderBoard();renderBottom();});
@@ -3150,7 +3270,8 @@ function wire(){
  $('openSeedFile').addEventListener('click',()=>$('seedFile').click());
  $('seedFile').addEventListener('change',async e=>{await importSeedFile(e.target.files?.[0]);e.target.value='';});
  $('loadSeed').addEventListener('click',async()=>{try{await applySeedCode($('seedInput').value);}catch(err){toast(err.message,'error');}});
- $('homeContinue').addEventListener('click',dismissHome); // Legacy hidden control
+ $('homeContinue').addEventListener('click',showSavedHub);
+ $('savedHubBack').addEventListener('click',showHome);
  $('homeImportSave').addEventListener('click',()=>$('importFile').click());
  $('homeSavedGrid').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -3179,7 +3300,7 @@ function wire(){
  $('homeCustom').addEventListener('click',()=>openCustomEditor());
  $('homeStats').addEventListener('click',openStats);
  $('homeSettings').addEventListener('click',()=>{$('settingsHubBackdrop').hidden=false;});
- $('gameSettingsTop').addEventListener('click',()=>{window.SudokuClosePanels?.();$('homeBackdrop').hidden=true;$('settingsHubBackdrop').hidden=false;});
+ $('gameSettingsTop').addEventListener('click',()=>{resetBrush();renderBoard();window.SudokuClosePanels?.();$('homeBackdrop').hidden=true;$('settingsHubBackdrop').hidden=false;});
  $('hubBack').addEventListener('click',showHome);
  $('settingsHubBack').addEventListener('click',()=>{$('settingsHubBackdrop').hidden=true;});
  $('optionsClose').addEventListener('click',()=>{$('settingsHubBackdrop').hidden=true;});
@@ -3198,19 +3319,19 @@ function wire(){
  $('statsReset').addEventListener('click',async()=>{if(!await window.SudokuConfirm({heading:'Очистить статистику?',message:'История побед и запусков будет удалена. Текущие игры, маяки и настройки останутся.',action:'Очистить',danger:true,icon:'▥'}))return;stats={starts:[],wins:[]};save();statsView();});
  $('exportBtn').addEventListener('click',exportProgress);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{await importProgress(e.target.files[0]);e.target.value='';});
  document.addEventListener('keydown',e=>{
-  if(!$('puzzleHubBackdrop').hidden||!$('settingsHubBackdrop').hidden||!$('homeBackdrop').hidden)return;if(!$('comboBackdrop').hidden)return;if(!$('customBackdrop').hidden)return;if(!$('statsBackdrop').hidden){if(e.key==='Escape'){e.preventDefault();closeStats();}return;}if(!$('sudokuVictoryBackdrop').hidden||e.target.closest('input,textarea,select'))return;
+  if(!$('savedHubBackdrop').hidden||!$('puzzleHubBackdrop').hidden||!$('settingsHubBackdrop').hidden||!$('homeBackdrop').hidden)return;if(!$('comboBackdrop').hidden)return;if(!$('customBackdrop').hidden)return;if(!$('statsBackdrop').hidden){if(e.key==='Escape'){e.preventDefault();closeStats();}return;}if(!$('sudokuVictoryBackdrop').hidden||e.target.closest('input,textarea,select'))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo(e.shiftKey);return;}
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();undo(true);return;}
   const s=session();if(!s||busy)return;
   if(e.key==='n'||e.key==='N'){noteMode=!noteMode;renderBoard();}
   else if(e.key==='Backspace'||e.key==='Delete'||e.key==='0'){e.preventDefault();erase();}
-  else if(/^[1-9]$/.test(e.key)&&Number(e.key)<=spec().n){inputDigit(Number(e.key));}
+  else if(/^[1-9]$/.test(e.key)&&Number(e.key)<=spec().n){chooseDigit(Number(e.key));}
   else if(['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key)){
    e.preventDefault();const n=spec().n,delta={ArrowRight:1,ArrowLeft:-1,ArrowUp:-n,ArrowDown:n}[e.key];
    let next=selected<0?0:selected+delta;const sp=spec();if(sp.id==='septoku'){const [q,r]=sp.coords[Math.max(0,selected)];const move={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];next=sp.coords.findIndex(([a,b])=>a===q+move[0]&&b===r+move[1]);}if(next>=0&&next<sp.size)selectCell(next);
   }
  });
- const wakeScreens=['homeBackdrop','puzzleHubBackdrop','settingsHubBackdrop','customBackdrop','customStartBackdrop','statsBackdrop','comboBackdrop','customPickerBackdrop','sudokuVictoryBackdrop'];
+ const wakeScreens=['savedHubBackdrop','homeBackdrop','puzzleHubBackdrop','settingsHubBackdrop','customBackdrop','customStartBackdrop','statsBackdrop','comboBackdrop','customPickerBackdrop','sudokuVictoryBackdrop'];
  const syncScreenWake=()=>{
   const solving=!!session()&&!session().won&&wakeScreens.every(id=>$(id)?.hidden!==false);
   try{window.SudokuNative?.setKeepScreenOn?.(!!prefs.keepAwake&&solving&&!document.hidden);}catch(e){}
@@ -3221,7 +3342,7 @@ function wire(){
  document.addEventListener('visibilitychange',syncScreenWake);
  $('keepAwake').addEventListener('change',()=>queueMicrotask(syncScreenWake));
  syncScreenWake();
- setInterval(()=>{if(!document.hidden&&!busy&&$('customStartBackdrop').hidden&&$('homeBackdrop').hidden&&$('puzzleHubBackdrop').hidden&&$('settingsHubBackdrop').hidden&&$('customBackdrop').hidden&&$('statsBackdrop').hidden&&$('comboBackdrop').hidden&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
+ setInterval(()=>{if(!document.hidden&&!busy&&$('savedHubBackdrop').hidden&&$('customStartBackdrop').hidden&&$('homeBackdrop').hidden&&$('puzzleHubBackdrop').hidden&&$('settingsHubBackdrop').hidden&&$('customBackdrop').hidden&&$('statsBackdrop').hidden&&$('comboBackdrop').hidden&&session()&&!session().won){const s=session();s.elapsed=(s.elapsed||0)+1;$('timer').textContent=timeText(s.elapsed);if(s.elapsed%15===0)save();}},1000);
  window.addEventListener('pagehide',save);
 }
 async function init(){window.SudokuMountIcons();const hadStored=!!localStorage.getItem(STORAGE);load();for(const el of ['customComboRuleA','customComboRuleB'])$(el).innerHTML=(el==='customComboRuleB'?'<option value="">Без второго правила</option>':'')+E.COMBO_RULES.map(id=>`<option value="${id}">${E.MODES.find(m=>m.id===id).short}</option>`).join('');renderComboRules();$('hubSeedContent').appendChild(document.querySelector('#newGameGallery .seedTools'));$('settingsHubContent').appendChild($('optionsPanel'));$('customMode').innerHTML=E.MODES.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');$('statsMode').innerHTML='<option value="all">Все 12 режимов</option>'+E.MODES.map(m=>`<option value="${m.id}">${m.short}</option>`).join('');$('statsDifficulty').innerHTML='<option value="all">Все уровни</option>'+Object.entries(DIFF_NAMES).map(([id,name])=>`<option value="${id}">${name}</option>`).join('');wire();updateTheme();if(session()){selected=Number.isInteger(session().selected)?session().selected:-1;focusDigit=selected>=0?session().entries[selected]||0:0;refresh();}else{modeTitle();if(!hadStored)await startNew(false);}showHome();}
@@ -3276,6 +3397,7 @@ init();
   if(!$('sudokuVictoryBackdrop').hidden){window.SudokuVictoryClose();return true;}
   if(!hint.hidden){window.SudokuHintClose?.();return true;}
   if(active){closePanels();return true;}
+  if(!$('savedHubBackdrop').hidden){$('savedHubBack').click();return true;}
   if(!$('homeBackdrop').hidden)return false;
   window.SudokuOpenHome?.();return true;
  };
@@ -3290,6 +3412,7 @@ init();
   else if(!$('sudokuVictoryBackdrop').hidden)window.SudokuVictoryClose();
   else if(!hint.hidden)window.SudokuHintClose?.();
   else if(active)closePanels();
+  else if(!$('savedHubBackdrop').hidden)$('savedHubBack').click();
   else if(!$('homeBackdrop').hidden)return;
   else window.SudokuOpenHome?.();e.preventDefault();
  });
@@ -3365,7 +3488,7 @@ init();
    boardPanX=pinch.panX+delta*anchorX*100+(mid.x-pinch.mid.x)/rect.width*100;
    boardPanY=pinch.panY+delta*anchorY*100+(mid.y-pinch.mid.y)/rect.height*100;
    boardZoom=next;drawBoardZoom();e.preventDefault();
-  }else if(e.touches.length===1&&boardZoom>1.015&&panTouch){
+  }else if(e.touches.length===1&&boardZoom>1.015&&panTouch&&!window.SudokuBrushActive?.()){
    const t=e.touches[0];boardPanX+=(t.clientX-panTouch.x)/rect.width*100;
    boardPanY+=(t.clientY-panTouch.y)/rect.height*100;
    panTouch={x:t.clientX,y:t.clientY};drawBoardZoom();e.preventDefault();
