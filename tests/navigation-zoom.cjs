@@ -24,8 +24,8 @@ assert.match(html,/sudoku-board-reset-zoom/,'Board zoom must be reset when openi
 assert.match(android,/setSupportZoom\(false\)/,'Android WebView should not zoom the entire app');
 assert.match(android,/builtInZoomControls = false/);
 assert.match(android,/displayZoomControls = false/);
-assert.match(gradle,/versionCode = 87/);
-assert.match(gradle,/versionName = "6\.5\.19"/);
+assert.match(gradle,/versionCode = 88/);
+assert.match(gradle,/versionName = "6\.5\.20"/);
 console.log('Navigation + board-only pinch zoom + pause semantics PASS');
 
  // Android 8+ uses adaptive launcher resources for every launcher mask.
@@ -48,3 +48,6 @@ console.log('Navigation + board-only pinch zoom + pause semantics PASS');
  assert.match(fs.readFileSync(path.join(res,'drawable/ic_launcher_background.xml'),'utf8'),/#0E1420/);
  assert.match(fs.readFileSync(path.join(res,'drawable/ic_launcher_monochrome.xml'),'utf8'),/<vector\b/);
  console.log('Launcher adaptive icons and theme resources PASS');
+
+assert.ok(foreground.includes('M36.5,35.8 L39,34.8 V42.7 M36.4,42.7 H41.6 M55.8,49.8 V58.2 M55.8,49.8 L50.5,55.3 H57.5 M65.8,65 H72.3 L67.8,73.4'),'Launcher contains three given digits');
+assert.ok(fs.readFileSync(path.join(res,'drawable/ic_launcher_monochrome.xml'),'utf8').includes('M36.5,35.8 L39,34.8 V42.7 M36.4,42.7 H41.6 M55.8,49.8 V58.2 M55.8,49.8 L50.5,55.3 H57.5 M65.8,65 H72.3 L67.8,73.4'),'Themed launcher retains digits');
