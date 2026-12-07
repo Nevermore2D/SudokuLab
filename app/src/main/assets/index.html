@@ -194,8 +194,8 @@ body.light .beaconTop button{color:#754512;background:#fff1d5;border-color:#cf99
 .hintPanel{position:relative;margin:8px 0;z-index:10}.hintLegend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:5px 0}.hintLegend span{display:inline-flex;align-items:center;gap:4px}.hintLegend b{display:inline-block;width:10px;height:10px;border-radius:3px}.hintLegendFocus{background:#e2a2ff}.hintLegendSupport{background:#77d6ff}.hintFlightLabel{margin-left:auto}
 .hintCueBar{min-height:0;display:flex;justify-content:flex-start;align-items:center;margin:1px 0 3px}.hintCue{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 8px;background:rgba(8,19,37,.9);border:1px solid #bca3ff;color:#f4e7ff;border-radius:999px;z-index:1;font-size:10px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hintCue[hidden]{display:none!important}
-.board.hintTour .boardWorld{transform:translate(var(--cam-x,0%),var(--cam-y,0%)) scale(var(--cam-zoom,1));transform-origin:50% 50%;transition:transform .63s cubic-bezier(.22,.74,.27,1)}
-.board:not(.hintTour) .boardWorld{transform:translate(0%,0%) scale(1);transform-origin:50% 50%;transition:transform .35s ease-out}
+.board.hintTour .boardWorld{transform:translate(var(--cam-x,0%),var(--cam-y,0%)) scale(var(--cam-zoom,1));transform-origin:50% 50%;transition:none}
+.board:not(.hintTour) .boardWorld{transform:translate(0%,0%) scale(1);transform-origin:50% 50%;transition:none}
 body.hint-motion-off .board .boardWorld{transition:none!important}
 body.hint-mode .cell.hintFocus:not(.answerWrong){box-shadow:inset 0 0 0 3px #f4b7ff,0 0 0 1px #e6a3ff;z-index:5}
 body.hint-mode .cell.hintSupport:not(.answerWrong):not(.hintFocus){box-shadow:inset 0 0 0 2px #76d8ff}
@@ -1052,7 +1052,8 @@ body.hint-mode .hintPanel .hintTag{min-width:0;overflow-wrap:anywhere;}
 }
 /* Hint coach hotfix: the viewport cannot scroll, and only the explanation can. */
 #board{overflow:hidden;overflow:clip;contain:paint;overflow-anchor:none;}
-#boardWorld{overflow:visible;}
+#boardWorld{overflow:visible;transition:none!important;transform-origin:50% 50%;}
+#board{overscroll-behavior:none;}
 body.hint-mode .hintPanel:not([hidden]){overflow:hidden;overflow:clip;overflow-anchor:none;}
 body.hint-mode .hintPanel .hintScroll{
   flex:0 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
@@ -2565,7 +2566,7 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
  $('variantHint').textContent=selected<0?sp.mode.desc:sp.id==='septoku'?`Шестиугольник №${selected+1} · 1–7 в рядах и областях`:`Клетка ${cellName(sp,selected)}${hasRule(sp,'killer')&&sp.cageAt[selected]>=0?' · область ∑'+sp.cages[sp.cageAt[selected]].sum:''}`;
  if(brushActive())$('variantHint').textContent=`${noteMode?'Заметки':'Числа'}: ${brushDigit} · нажимай или проводи по клеткам`;
  $('conflicts').textContent=wrongCells.size?'Ошибок: '+wrongCells.size:bad.size?'Конфликтов: '+bad.size:'';
- $('conflicts').classList.remove('ok');$('numberPad').classList.toggle('showCounts',prefs.showRemaining);updateHintCamera();
+ $('conflicts').classList.remove('ok');$('numberPad').classList.toggle('showCounts',prefs.showRemaining);
  $('noteBtn').classList.toggle('active',noteMode);$('noteBtn').setAttribute('aria-pressed',String(noteMode));$('noteText').textContent=noteMode?'Вкл':'Выкл';
  const h=history[currentMode]||{undo:[],redo:[]};$('undoBtn').disabled=!h.undo.length;$('redoBtn').disabled=!h.redo.length;
  updateGameInfo();
@@ -2590,9 +2591,14 @@ function applyPreferences(){
  renderBoard();renderBottom();
 }
 let hintManualCamera=false;
- window.addEventListener('sudoku-hint-manual',()=>{hintManualCamera=true;});
+ let hintCameraFrame=0,hintCameraPose=null,hintCameraGoal=null;
+ function stopHintFlight(){
+  if(hintCameraFrame)cancelAnimationFrame(hintCameraFrame);
+  hintCameraFrame=0;hintCameraGoal=null;hintCameraPose=null;
+ }
+ window.addEventListener('sudoku-hint-manual',()=>{stopHintFlight();hintManualCamera=true;});
  function resetHintCamera(){
-  hintManualCamera=false;
+  stopHintFlight();hintManualCamera=false;
  const board=$('board');board.classList.remove('hintTour');board.style.setProperty('--cam-zoom','1');board.style.setProperty('--cam-x','0%');board.style.setProperty('--cam-y','0%');$('hintCue').hidden=true;
 }
 function hintVisual(){
@@ -2646,6 +2652,72 @@ function fitHintCamera(sp,cells,enabled){
  const bound=(zoom-1)/2,shift=center=>Math.max(-bound,Math.min(bound,(.5-center)*zoom))*100;
  return {zoom,tx:shift((left+right)/2),ty:shift((top+bottom)/2)};
 }
+
+function clampCameraPose(pose){
+ const finite=(v,fallback)=>Number.isFinite(v)?v:fallback;
+ const zoom=Math.max(1,Math.min(2.4,finite(pose.zoom,1)));
+ const limit=(zoom-1)*50;
+ const clamp=v=>Math.max(-limit,Math.min(limit,finite(v,0)));
+ return {zoom,tx:clamp(pose.tx),ty:clamp(pose.ty)};
+}
+function interpolateCameraPose(from,to,t){
+ const u=Math.max(0,Math.min(1,t)),ease=u*u*(3-2*u);
+ const lerp=(a,b)=>a+(b-a)*ease;
+ return clampCameraPose({zoom:lerp(from.zoom,to.zoom),tx:lerp(from.tx,to.tx),ty:lerp(from.ty,to.ty)});
+}
+function cameraContainsCells(sp,cells,pose){
+ const hex=sp.id==='septoku',hx=hex?Math.sqrt(3)/2/12.38:.5/sp.n,hy=hex?1/12.38:.5/sp.n;
+ const inside=(center,half,shift)=>Math.abs((center-.5)*pose.zoom+shift/100)+half*pose.zoom<=.5+1e-8;
+ return cells.every(i=>{
+  if(hex){
+   const [q,r]=sp.coords[i];
+   return inside(.5+Math.sqrt(3)*(q+r/2)/12.38,hx,pose.tx)&&inside(.5+1.5*r/12.38,hy,pose.ty);
+  }
+  return inside((i%sp.n+.5)/sp.n,hx,pose.tx)&&inside((Math.floor(i/sp.n)+.5)/sp.n,hy,pose.ty);
+ });
+}
+function sameCameraPose(a,b){
+ return !!a&&!!b&&Math.abs(a.zoom-b.zoom)<1e-8&&Math.abs(a.tx-b.tx)<1e-8&&Math.abs(a.ty-b.ty)<1e-8;
+}
+function chooseHintCameraPose(sp,cells,desired,previous){
+ if(previous&&previous.zoom>1.001&&cameraContainsCells(sp,cells,previous)&&previous.zoom>=desired.zoom-.2)return previous;
+ return desired;
+}
+function readHintCameraPose(){
+ const world=$('boardWorld'),style=getComputedStyle(world);
+ const m=new DOMMatrixReadOnly(style.transform==='none'?undefined:style.transform);
+ const w=parseFloat(style.width)||world.offsetWidth||1,h=parseFloat(style.height)||world.offsetHeight||1;
+ return clampCameraPose({zoom:m.a,tx:m.e/w*100,ty:m.f/h*100});
+}
+function paintHintCamera(pose){
+ const board=$('board');hintCameraPose=clampCameraPose(pose);
+ const {zoom,tx,ty}=hintCameraPose;
+ board.style.setProperty('--cam-zoom',String(zoom));
+ board.style.setProperty('--cam-x',tx+'%');board.style.setProperty('--cam-y',ty+'%');
+ board.classList.add('hintTour');
+}
+function flyHintCamera(desired,enabled){
+ const goal=clampCameraPose(desired);
+ if(sameCameraPose(goal,hintCameraGoal)&&enabled)return;
+ const from=hintCameraPose||readHintCameraPose();
+ if(hintCameraFrame)cancelAnimationFrame(hintCameraFrame);
+ hintCameraFrame=0;hintCameraGoal=goal;
+ if(!enabled||matchMedia('(prefers-reduced-motion: reduce)').matches||sameCameraPose(from,goal)){
+  paintHintCamera(goal);return;
+ }
+ // Start interrupted flights from the last painted frame, not the old goal.
+ paintHintCamera(from);
+ const travel=Math.hypot(goal.tx-from.tx,goal.ty-from.ty)/100+Math.abs(goal.zoom-from.zoom);
+ const duration=Math.max(180,Math.min(440,180+travel*240));
+ const start=performance.now();
+ function frame(now){
+  const progress=Math.min(1,Math.max(0,(now-start)/duration));
+  paintHintCamera(interpolateCameraPose(from,goal,progress));
+  hintCameraFrame=progress<1?requestAnimationFrame(frame):0;
+ }
+ hintCameraFrame=requestAnimationFrame(frame);
+}
+
 function updateHintCamera(){
  const board=$('board');if(!hintStep){resetHintCamera();return;}
  const sp=spec();if(!sp)return;
@@ -2657,11 +2729,10 @@ function updateHintCamera(){
  if(!cells.length&&Number.isInteger(hintStep.cell)&&hintStep.cell>=0)cells.push(hintStep.cell);
  if(!cells.length){resetHintCamera();return;}
  if(!hintManualCamera){
-  const {zoom,tx,ty}=fitHintCamera(sp,cells,prefs.animateHints);
-  // On older WebViews overflow:hidden can still be scrolled by native focus.
+  const desired=fitHintCamera(sp,cells,prefs.animateHints);
+  const target=prefs.animateHints?chooseHintCameraPose(sp,cells,desired,hintCameraGoal):desired;
   board.scrollLeft=0;board.scrollTop=0;
-  board.style.setProperty('--cam-zoom',String(zoom));board.style.setProperty('--cam-x',tx+'%');board.style.setProperty('--cam-y',ty+'%');
-  board.classList.add('hintTour');
+  flyHintCamera(target,prefs.animateHints);
  }
  const focusName=focus.length===1?cellName(sp,focus[0]):focus.length?focus.map(i=>cellName(sp,i)).slice(0,4).join(', ')+(focus.length>4?'…':''):'Основания';
  $('hintCue').textContent='◎ '+focusName;$('hintCue').hidden=false;
@@ -3612,12 +3683,18 @@ init();
  const hintObserver=new MutationObserver(()=>requestAnimationFrame(scheduleFit));
  hintObserver.observe(hint,{attributes:true,attributeFilter:['hidden']});
  // The board shrinks to the vertical room left by controls, without cropping them.
+ let coachLayoutKey='';
  function fitBoard(){
   if(!small()){
+    coachLayoutKey='';
     board.style.removeProperty('--fit-board');
     if(active)closePanels();
     shade.hidden=true;return;
   }
+  const layoutKey=main.clientWidth+'x'+main.clientHeight;
+  // Proof text changes cannot resize the world during a camera flight.
+  if(!hint.hidden&&coachLayoutKey===layoutKey)return;
+  coachLayoutKey=hint.hidden?'':layoutKey;
   const style=getComputedStyle(main);const pad=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
   let remainder=main.clientHeight-pad;
   for(const child of main.children){
@@ -3661,9 +3738,9 @@ init();
   const limit=(boardZoom-1)*50;
   boardPanX=keep(Number.isFinite(boardPanX)?boardPanX:0,-limit,limit);boardPanY=keep(Number.isFinite(boardPanY)?boardPanY:0,-limit,limit);
   board.scrollLeft=0;board.scrollTop=0;
-  board.style.setProperty('--player-zoom',boardZoom.toFixed(3));
-  board.style.setProperty('--player-x',boardPanX.toFixed(3)+'%');
-  board.style.setProperty('--player-y',boardPanY.toFixed(3)+'%');
+  board.style.setProperty('--player-zoom',String(boardZoom));
+  board.style.setProperty('--player-x',boardPanX+'%');
+  board.style.setProperty('--player-y',boardPanY+'%');
   zoomReset.hidden=boardZoom<1.015;
   zoomReset.textContent=Math.round(boardZoom*100)+'% ↺';
  }
@@ -3675,9 +3752,10 @@ init();
     if(!beforeHintZoom)beforeHintZoom=[boardZoom,boardPanX,boardPanY];
     const world=$('boardWorld');
     const matrix=new DOMMatrixReadOnly(getComputedStyle(world).transform);
+    const style=getComputedStyle(world);
     boardZoom=matrix.a||1;
-    boardPanX=matrix.e/Math.max(1,world.offsetWidth)*100;
-    boardPanY=matrix.f/Math.max(1,world.offsetHeight)*100;
+    boardPanX=matrix.e/Math.max(1,parseFloat(style.width)||world.offsetWidth)*100;
+    boardPanY=matrix.f/Math.max(1,parseFloat(style.height)||world.offsetHeight)*100;
     board.classList.remove('hintTour');drawBoardZoom();
     window.dispatchEvent(new Event('sudoku-hint-manual'));
    }
@@ -3690,10 +3768,10 @@ init();
   const rect=board.getBoundingClientRect();
   if(e.touches.length===2&&pinch){
    const mid=middle(e.touches),next=keep(pinch.zoom*distance(e.touches)/Math.max(1,pinch.distance),1,2.4);
-   const delta=pinch.zoom-next;
+   const ratio=next/pinch.zoom;
    const anchorX=(pinch.mid.x-rect.left)/rect.width-.5,anchorY=(pinch.mid.y-rect.top)/rect.height-.5;
-   boardPanX=pinch.panX+delta*anchorX*100+(mid.x-pinch.mid.x)/rect.width*100;
-   boardPanY=pinch.panY+delta*anchorY*100+(mid.y-pinch.mid.y)/rect.height*100;
+   boardPanX=pinch.panX*ratio+(1-ratio)*anchorX*100+(mid.x-pinch.mid.x)/rect.width*100;
+   boardPanY=pinch.panY*ratio+(1-ratio)*anchorY*100+(mid.y-pinch.mid.y)/rect.height*100;
    boardZoom=next;drawBoardZoom();e.preventDefault();
   }else if(e.touches.length===1&&boardZoom>1.015&&panTouch&&!window.SudokuBrushActive?.()){
    const t=e.touches[0];boardPanX+=(t.clientX-panTouch.x)/rect.width*100;
