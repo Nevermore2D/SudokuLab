@@ -19,6 +19,12 @@ for(const n of [4,6,9]){
  for(let a=0;a<n*n;a++)for(let b=0;b<n*n;b++){
   const {zoom,tx,ty}=fn(sp,[a,b],true);
   assert.ok(zoom>=1&&zoom<=1.7);
+  const side=n/zoom;
+  for(const t of [tx,ty]){
+   const origin=n/2-side/2-t/100*side;
+   assert.ok(Math.abs(origin-Math.round(origin))<1e-8,'Viewport starts at a cell boundary');
+   assert.ok(origin>=-1e-8&&origin+side<=n+1e-8,'Viewport stays inside board');
+  }
   for(const i of [a,b]){
    const x=i%n/n,y=Math.floor(i/n)/n;
    for(const [v,t] of [[x,tx],[y,ty]]){
@@ -27,7 +33,7 @@ for(const n of [4,6,9]){
    }
   }
  }
- assert.equal(fn(sp,[0],true).zoom,1.7);
+ assert.equal(fn(sp,[0],true).zoom,n/Math.ceil(n/1.7));
  assert.equal(fn(sp,[0,n*n-1],true).zoom,1);
  assert.equal(fn(sp,[0],false).zoom,1);
 }
@@ -45,3 +51,6 @@ for(let a=0;a<coords.length;a++)for(let b=0;b<coords.length;b++){
  }
 }
 console.log('PASS: Septoku camera bounds for all cell pairs');
+
+assert.match(html,/#board\{overflow:hidden;overflow:clip;contain:paint/);
+assert.match(html,/board\.scrollLeft=0;board\.scrollTop=0/);
