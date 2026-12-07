@@ -24,6 +24,6 @@ assert.match(html,/sudoku-board-reset-zoom/,'Board zoom must be reset when openi
 assert.match(android,/setSupportZoom\(false\)/,'Android WebView should not zoom the entire app');
 assert.match(android,/builtInZoomControls = false/);
 assert.match(android,/displayZoomControls = false/);
-assert.match(gradle,/versionCode = 80/);
-assert.match(gradle,/versionName = "6\.5\.12"/);
+assert.match(gradle,/versionCode = 81/);
+assert.match(gradle,/versionName = "6\.5\.13"/);
 console.log('Navigation + board-only pinch zoom + pause semantics PASS');

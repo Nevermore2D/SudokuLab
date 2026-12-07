@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'../app/src/main/assets/index.html'),'utf8');
-for(const id of ['homeBackdrop','homeContinue','homeNew','homeCustom','homeStats','homeSettings','homeSessionStats','statsJournal','statsShowMore','statsJournalCount'])
+for(const id of ['homeBackdrop','homeSavedGrid','homeSavedCount','homeImportSave','homeNew','homeCustom','homeStats','homeSettings','statsJournal','statsShowMore','statsJournalCount'])
  assert.match(html,new RegExp(`id="${id}"`),`Missing ${id}`);
 const settings=html.split('<section id="optionsPanel"')[1].split('</section>')[0];
 assert.ok(settings,'Settings panel not found');

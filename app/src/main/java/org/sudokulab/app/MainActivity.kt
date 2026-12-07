@@ -22,6 +22,7 @@ import android.webkit.WebViewClient
 import android.webkit.WebSettings
 import android.view.ViewGroup
 import android.view.WindowInsets
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.webkit.WebViewAssetLoader
@@ -42,6 +43,7 @@ class MainActivity : Activity() {
         private const val MAX_BACKUP_SIZE = 8 * 1024 * 1024
     }
 
+    private var activityResumed = false
     private lateinit var root: FrameLayout
     private lateinit var webView: WebView
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
@@ -202,6 +204,26 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
+        fun setKeepScreenOn(enabled: Boolean) {
+            runOnUiThread {
+                if (activityResumed && enabled) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            }
+        }
+
+        @JavascriptInterface
+        fun saveGameSlot(json: String, title: String) {
+            if (json.length > MAX_BACKUP_SIZE) return
+            try {
+                val obj = JSONObject(json)
+                if (obj.optString("type") != "sudoku-lab-slot" || obj.optInt("version") != 1 ||
+                    !obj.has("session") || !obj.has("mode")) return
+            } catch (_: Exception) { return }
+            val safeTitle = title.replace(Regex("[^a-zA-Z0-9_-]"), "-").take(30)
+            openSaveDialog(json, "SudokuLab-save-$safeTitle.json", "application/json", "Партия сохранена")
+        }
+
+        @JavascriptInterface
         fun saveSeedFile(code: String) {
             val clean = code.trim()
             if (!validSeed.matches(clean)) return
@@ -270,6 +292,18 @@ class MainActivity : Activity() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         root.requestApplyInsets()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        activityResumed = true
+        if (::webView.isInitialized) webView.evaluateJavascript("window.SudokuScreenWakeSync?.()", null)
+    }
+
+    override fun onPause() {
+        activityResumed = false
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        super.onPause()
     }
 
     override fun onDestroy() {
