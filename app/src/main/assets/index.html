@@ -1057,31 +1057,45 @@ body.hint-mode .hintPanel .hintTag{min-width:0;overflow-wrap:anywhere;}
 body.hint-mode .hintPanel:not([hidden]){overflow:hidden;overflow:clip;overflow-anchor:none;}
 body.hint-mode .hintPanel .hintScroll{
   flex:0 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
-  overflow-anchor:none;overscroll-behavior:contain;padding:2px 1px 3px;
+  overflow-anchor:none;overscroll-behavior:contain;padding:0;
   scrollbar-width:thin;
 }
 body.hint-mode .hintPanel .hintScroll #hintDescription{
-  margin:2px 0 6px;max-height:none!important;overflow:visible!important;
-  white-space:pre-line;line-height:1.4;
+  margin:2px 0 5px;max-height:none!important;overflow:visible!important;
+  white-space:pre-line;line-height:1.4;text-align:start;text-indent:0;
 }
+body.hint-mode .hintPanel .hintScroll #hintDescription:last-child,
+body.hint-mode .hintPanel .hintScroll #hintDescription:has(+ #hintFacts[hidden]){margin-bottom:0;}
 body.hint-mode .hintPanel .hintScroll #hintDescription:empty{display:none!important;}
 body.hint-mode .hintPanel .hintScroll #hintFacts:not([hidden]){
   display:flex!important;flex-direction:column;align-items:stretch;
   gap:5px!important;height:auto!important;min-height:0!important;
   max-height:none!important;overflow:visible!important;margin:0;padding:0!important;
 }
+/* Evidence labels take their own natural width, not a quarter of the card. */
 body.hint-mode .hintPanel #hintFacts .hintFact{
-  flex:0 0 auto;grid-template-columns:minmax(0,23%) minmax(0,1fr);
-  min-height:0!important;align-items:center!important;padding:7px 9px!important;
-  margin:0!important;gap:6px!important;line-height:1.3;
+  display:flex!important;flex-direction:row!important;flex:0 0 auto;
+  min-height:0!important;align-items:baseline!important;justify-content:flex-start!important;
+  padding:6px 8px!important;margin:0!important;gap:6px!important;
+  line-height:1.35;text-align:start;text-indent:0;
 }
-body.hint-mode .hintPanel #hintFacts .hintFact b,
-body.hint-mode .hintPanel #hintFacts .hintFact span{line-height:1.35;}
-body.hint-mode .hintPanel .hintNav{margin-top:5px;flex-shrink:0!important;}
+body.hint-mode .hintPanel #hintFacts .hintFact b{
+  flex:0 0 auto;width:auto;min-width:0;max-width:40%;
+  margin:0;padding:0;line-height:1.35;
+}
+body.hint-mode .hintPanel #hintFacts .hintFact span{
+  flex:1 1 0%;width:auto;min-width:0;max-width:100%;
+  margin:0;padding:0;line-height:1.35;text-indent:0;
+}
+body.hint-mode .hintPanel .hintNav{margin:5px 0 0;flex-shrink:0!important;}
+body.hint-mode .hintPanel{justify-content:flex-start;gap:0;}
+body.hint-mode .hintPanel .hintLegend{justify-content:flex-start;column-gap:8px;row-gap:2px;}
 body:not(.hint-mode) .hintCueBar:has(#hintCue[hidden]){display:none;}
 body.hint-mode .variantNote{display:none!important;}
 body.hint-mode .hintCueBar{margin:2px 0 3px;}
 @media (max-width:700px) and (orientation:portrait){
+  /* Do not distribute spare screen height as gaps between proof elements. */
+  body.hint-mode main{justify-content:flex-start;}
   body.hint-mode .hintPanel:not([hidden]),
   body.hint-mode .hintPanel:not([hidden]):has(.hintFacts:not([hidden])){
     height:auto!important;min-height:0!important;max-height:var(--hint-room,40dvh)!important;
