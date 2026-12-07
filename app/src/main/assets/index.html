@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.19 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.20 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -194,8 +194,8 @@ body.light .beaconTop button{color:#754512;background:#fff1d5;border-color:#cf99
 .hintPanel{position:relative;margin:8px 0;z-index:10}.hintLegend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:5px 0}.hintLegend span{display:inline-flex;align-items:center;gap:4px}.hintLegend b{display:inline-block;width:10px;height:10px;border-radius:3px}.hintLegendFocus{background:#e2a2ff}.hintLegendSupport{background:#77d6ff}.hintFlightLabel{margin-left:auto}
 .hintCueBar{min-height:0;display:flex;justify-content:flex-start;align-items:center;margin:1px 0 3px}.hintCue{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 8px;background:rgba(8,19,37,.9);border:1px solid #bca3ff;color:#f4e7ff;border-radius:999px;z-index:1;font-size:10px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hintCue[hidden]{display:none!important}
-.board.hintTour .boardWorld{transform:translate(var(--cam-x,0%),var(--cam-y,0%)) scale(var(--cam-zoom,1));transform-origin:50% 50%;transition:transform .63s cubic-bezier(.22,.74,.27,1)}
-.board:not(.hintTour) .boardWorld{transform:translate(0%,0%) scale(1);transform-origin:50% 50%;transition:transform .35s ease-out}
+.board.hintTour .boardWorld{transform:translate(var(--cam-x,0%),var(--cam-y,0%)) scale(var(--cam-zoom,1));transform-origin:50% 50%;transition:none}
+.board:not(.hintTour) .boardWorld{transform:translate(0%,0%) scale(1);transform-origin:50% 50%;transition:none}
 body.hint-motion-off .board .boardWorld{transition:none!important}
 body.hint-mode .cell.hintFocus:not(.answerWrong){box-shadow:inset 0 0 0 3px #f4b7ff,0 0 0 1px #e6a3ff;z-index:5}
 body.hint-mode .cell.hintSupport:not(.answerWrong):not(.hintFocus){box-shadow:inset 0 0 0 2px #76d8ff}
@@ -1050,6 +1050,59 @@ body.hint-mode .hintPanel .hintTag{min-width:0;overflow-wrap:anywhere;}
    height:clamp(150px,36dvh,190px)!important;max-height:calc(100dvh - 160px)!important;
  }
 }
+/* Hint coach hotfix: the viewport cannot scroll, and only the explanation can. */
+#board{overflow:hidden;overflow:clip;contain:paint;overflow-anchor:none;}
+#boardWorld{overflow:visible;transition:none!important;transform-origin:50% 50%;}
+#board{overscroll-behavior:none;}
+body.hint-mode .hintPanel:not([hidden]){overflow:hidden;overflow:clip;overflow-anchor:none;}
+body.hint-mode .hintPanel .hintScroll{
+  flex:0 1 auto;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
+  overflow-anchor:none;overscroll-behavior:contain;padding:0;
+  scrollbar-width:thin;
+}
+body.hint-mode .hintPanel .hintScroll #hintDescription{
+  margin:2px 0 5px;max-height:none!important;overflow:visible!important;
+  white-space:pre-line;line-height:1.4;text-align:start;text-indent:0;
+}
+body.hint-mode .hintPanel .hintScroll #hintDescription:last-child,
+body.hint-mode .hintPanel .hintScroll #hintDescription:has(+ #hintFacts[hidden]){margin-bottom:0;}
+body.hint-mode .hintPanel .hintScroll #hintDescription:empty{display:none!important;}
+body.hint-mode .hintPanel .hintScroll #hintFacts:not([hidden]){
+  display:flex!important;flex-direction:column;align-items:stretch;
+  gap:5px!important;height:auto!important;min-height:0!important;
+  max-height:none!important;overflow:visible!important;margin:0;padding:0!important;
+}
+/* Evidence labels take their own natural width, not a quarter of the card. */
+body.hint-mode .hintPanel #hintFacts .hintFact{
+  display:flex!important;flex-direction:row!important;flex:0 0 auto;
+  min-height:0!important;align-items:baseline!important;justify-content:flex-start!important;
+  padding:6px 8px!important;margin:0!important;gap:6px!important;
+  line-height:1.35;text-align:start;text-indent:0;
+}
+body.hint-mode .hintPanel #hintFacts .hintFact b{
+  flex:0 0 auto;width:auto;min-width:0;max-width:40%;
+  margin:0;padding:0;line-height:1.35;
+}
+body.hint-mode .hintPanel #hintFacts .hintFact span{
+  flex:1 1 0%;width:auto;min-width:0;max-width:100%;
+  margin:0;padding:0;line-height:1.35;text-indent:0;
+}
+body.hint-mode .hintPanel .hintNav{margin:5px 0 0;flex-shrink:0!important;}
+body.hint-mode .hintPanel{justify-content:flex-start;gap:0;}
+body.hint-mode .hintPanel .hintLegend{justify-content:flex-start;column-gap:8px;row-gap:2px;}
+body:not(.hint-mode) .hintCueBar:has(#hintCue[hidden]){display:none;}
+body.hint-mode .variantNote{display:none!important;}
+body.hint-mode .hintCueBar{margin:2px 0 3px;}
+@media (max-width:700px) and (orientation:portrait){
+  /* Do not distribute spare screen height as gaps between proof elements. */
+  body.hint-mode main{justify-content:flex-start;}
+  body.hint-mode .hintPanel:not([hidden]),
+  body.hint-mode .hintPanel:not([hidden]):has(.hintFacts:not([hidden])){
+    height:auto!important;min-height:0!important;max-height:var(--hint-room,40dvh)!important;
+    flex:0 1 auto;margin:3px 0 0;padding:8px 10px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2431,7 +2484,7 @@ function hexBoard(s,sp,bad,related,sameDigit,tones=Array(sp.cages.length).fill(0
   const [q,r]=sp.coords[i],x=rt*(q+r/2),y=1.5*r,entry=s.entries[i],given=!!s.puzzle[i];
   const classes=['hexCell'];if(given)classes.push('given');if(related.has(i))classes.push('related');
   if(prefs.highlightSame&&entry&&sameDigit&&entry===sameDigit&&i!==selected)classes.push('same');
-  if(!entry&&sameDigit&&(s.notes[i]&(1<<(sameDigit-1))))classes.push('notePeer');if(i===selected)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
+  if(!entry&&sameDigit&&(s.notes[i]&(1<<(sameDigit-1))))classes.push('notePeer');if(i===selected&&!hintStep)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
   if(hintStep){const visual=hintVisual();if(visual.focus.includes(i))classes.push('hintFocus');else if(visual.support.includes(i))classes.push('hintSupport');}
   if(sp.flowerCenters.includes(i))classes.push('flowerCenter');
   if(hasRule(sp,'parity')&&sp.parities[i])classes.push(sp.parities[i]===1?'hexOdd':'hexEven');
@@ -2480,10 +2533,10 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
  board.style.setProperty('--n',n);board.style.setProperty('--noteCols',n===9?3:n===6?3:2);board.style.setProperty('--noteRows',n===9?3:2);board.style.setProperty('--noteSize',`calc(${n===9?17:n===6?22:28}cqw * var(--note-scale))`);
  if(brushSession!==s)resetBrush();
  board.classList.toggle('brushActive',brushActive());
- const bad=prefs.showConflicts?E.checkConflicts(s.entries,sp):new Set(),sameDigit=prefs.highlightSame?(brushDigit||focusDigit):0;
+ const bad=prefs.showConflicts?E.checkConflicts(s.entries,sp):new Set(),sameDigit=!hintStep&&prefs.highlightSame?(brushDigit||focusDigit):0;
  wrongCells=new Set();if(prefs.checkSolution)for(let i=0;i<size;i++)if(s.entries[i]&&!s.puzzle[i]&&s.entries[i]!==s.solution[i])wrongCells.add(i);
- const related=new Set(prefs.highlightRelated&&selected>=0?sp.same[selected]:[]);
- if(prefs.highlightRelated&&hasRule(sp,'nonconsecutive')&&selected>=0)sp.orth[selected].forEach(i=>related.add(i));
+ const related=new Set(!hintStep&&prefs.highlightRelated&&selected>=0?sp.same[selected]:[]);
+ if(!hintStep&&prefs.highlightRelated&&hasRule(sp,'nonconsecutive')&&selected>=0)sp.orth[selected].forEach(i=>related.add(i));
  const {remaining}=digitInventory(s.entries,s.solution,n);
  const cageTones=hasRule(sp,'killer')?cagePaletteIndexes(sp):[];
  let html='';
@@ -2492,10 +2545,10 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
  else for(let i=0;i<size;i++){
   const r=Math.floor(i/n),c=i%n,entry=s.entries[i],given=!!s.puzzle[i];
   const classes=['cell'];if(r===0)classes.push('firstRow');if(c===0)classes.push('firstCol');if((c+1)%sp.mode.bc===0&&c!==n-1)classes.push('boxR');if((r+1)%sp.mode.br===0&&r!==n-1)classes.push('boxB');if(c===n-1)classes.push('endR');if(r===n-1)classes.push('endB');
-  if(prefs.highlightRelated&&hasRule(sp,'disjoint')&&selected>=0&&r%3===Math.floor(selected/n)%3&&c%3===selected%n%3)classes.push('disjointPeer');
+  if(!hintStep&&prefs.highlightRelated&&hasRule(sp,'disjoint')&&selected>=0&&r%3===Math.floor(selected/n)%3&&c%3===selected%n%3)classes.push('disjointPeer');
   if(hasRule(sp,'parity')&&sp.parities[i])classes.push(sp.parities[i]===1?'parityOdd':'parityEven');
   if(sp.rules?.includes('hyper')&&[1,2,3,5,6,7].includes(r)&&[1,2,3,5,6,7].includes(c))classes.push('hypCell');
-  if(given)classes.push('given');if(related.has(i))classes.push('related');if(prefs.highlightSame&&entry&&sameDigit&&entry===sameDigit&&i!==selected)classes.push('same');if(!entry&&sameDigit&&(s.notes[i]&(1<<(sameDigit-1))))classes.push('notePeer');if(i===selected)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
+  if(given)classes.push('given');if(related.has(i))classes.push('related');if(prefs.highlightSame&&entry&&sameDigit&&entry===sameDigit&&i!==selected)classes.push('same');if(!entry&&sameDigit&&(s.notes[i]&(1<<(sameDigit-1))))classes.push('notePeer');if(i===selected&&!hintStep)classes.push('selected');if(bad.has(i))classes.push('bad');if(wrongCells.has(i))classes.push('answerWrong');if(hintStep&&hintStep.cell===i)classes.push('hintTarget');
   if(hintStep){const visual=hintVisual();if(visual.focus.includes(i))classes.push('hintFocus');else if(visual.support.includes(i))classes.push('hintSupport');}
   const cageId=sp.cageAt[i], cage=cageId>=0?sp.cages[cageId]:null, topLeft=cage&&cage.cells[0]===i;
   if(cageId>=0)classes.push('killerTint');
@@ -2527,7 +2580,7 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
  $('variantHint').textContent=selected<0?sp.mode.desc:sp.id==='septoku'?`Шестиугольник №${selected+1} · 1–7 в рядах и областях`:`Клетка ${cellName(sp,selected)}${hasRule(sp,'killer')&&sp.cageAt[selected]>=0?' · область ∑'+sp.cages[sp.cageAt[selected]].sum:''}`;
  if(brushActive())$('variantHint').textContent=`${noteMode?'Заметки':'Числа'}: ${brushDigit} · нажимай или проводи по клеткам`;
  $('conflicts').textContent=wrongCells.size?'Ошибок: '+wrongCells.size:bad.size?'Конфликтов: '+bad.size:'';
- $('conflicts').classList.remove('ok');$('numberPad').classList.toggle('showCounts',prefs.showRemaining);updateHintCamera();
+ $('conflicts').classList.remove('ok');$('numberPad').classList.toggle('showCounts',prefs.showRemaining);
  $('noteBtn').classList.toggle('active',noteMode);$('noteBtn').setAttribute('aria-pressed',String(noteMode));$('noteText').textContent=noteMode?'Вкл':'Выкл';
  const h=history[currentMode]||{undo:[],redo:[]};$('undoBtn').disabled=!h.undo.length;$('redoBtn').disabled=!h.redo.length;
  updateGameInfo();
@@ -2552,20 +2605,32 @@ function applyPreferences(){
  renderBoard();renderBottom();
 }
 let hintManualCamera=false;
- window.addEventListener('sudoku-hint-manual',()=>{hintManualCamera=true;});
+ let hintCameraFrame=0,hintCameraPose=null,hintCameraGoal=null;
+ function stopHintFlight(){
+  if(hintCameraFrame)cancelAnimationFrame(hintCameraFrame);
+  hintCameraFrame=0;hintCameraGoal=null;hintCameraPose=null;
+ }
+ window.addEventListener('sudoku-hint-manual',()=>{stopHintFlight();hintManualCamera=true;});
  function resetHintCamera(){
-  hintManualCamera=false;
+  stopHintFlight();hintManualCamera=false;
  const board=$('board');board.classList.remove('hintTour');board.style.setProperty('--cam-zoom','1');board.style.setProperty('--cam-x','0%');board.style.setProperty('--cam-y','0%');$('hintCue').hidden=true;
 }
 function hintVisual(){
  if(!hintStep)return {focus:[],support:[]};const step=hintStep.steps[hintStep.index]||{};
  const fact=step.facts&&step.facts[hintFactFocus];
- return fact?{focus:[...new Set([...(step.hypothetical?step.focus||[]:[]),fact.cell])],support:fact.source||[]}:{focus:step.focus||[],support:step.support||[]};
+ const focus=step.focus||[];
+ // A tapped reason adds its target, rather than replacing the step's focus.
+ return fact?{focus:[...new Set([...focus,fact.cell].filter(Number.isInteger))],support:fact.source||[]}:{focus,support:step.support||[]};
 }
 function renderHintFacts(step){
  const area=$('hintFacts');if(!step.facts||!step.facts.length){area.hidden=true;area.replaceChildren();area.dataset.scrollKey='';return;}
  const scrollKey=String(hintStep?.index??0)+'|'+String(step.heading||'');
- const prevScroll=area.dataset.scrollKey===scrollKey?area.scrollTop:0;
+ // Keep existing buttons alive on reason selection: replacing the focused
+ // DOM node makes WebView adjust the surrounding scroll position.
+ if(!area.hidden&&area.dataset.scrollKey===scrollKey&&area.childElementCount===step.facts.length){
+  for(const button of area.children)button.setAttribute('aria-pressed',String(Number(button.dataset.fact)===hintFactFocus));
+  return;
+ }
  area.hidden=false;area.replaceChildren();area.dataset.scrollKey=scrollKey;
  // Long reasons use a full-width row, not a narrow tile.
  area.style.setProperty('--hint-cols','1');
@@ -2574,33 +2639,102 @@ function renderHintFacts(step){
   const label=document.createElement('b'),why=document.createElement('span');label.textContent=fact.label;why.textContent=fact.why;
   b.append(label,why);area.appendChild(b);
  });
- // Rebuilding the cards on selection must not jump the list back to the top.
- area.scrollTop=prevScroll;
+ // The outer hintScroll is the only scroll container.
 }
 // Keep the full bounds of every highlighted cell visible; the fixed board
 // viewport never changes size. A wide deduction naturally stays at 100%.
 function fitHintCamera(sp,cells,enabled){
  if(!enabled||!cells.length)return {zoom:1,tx:0,ty:0};
- const hex=sp.id==='septoku';
- const hx=hex?Math.sqrt(3)/2/12.38:.5/sp.n;
- const hy=hex?1/12.38:.5/sp.n;
+ if(sp.id!=='septoku'){
+  const n=sp.n,cols=cells.map(i=>i%n),rows=cells.map(i=>Math.floor(i/n));
+  const minX=Math.min(...cols),maxX=Math.max(...cols),minY=Math.min(...rows),maxY=Math.max(...rows);
+  // Whole-cell viewport: no slivers of the neighboring row/column.
+  const span=Math.max(maxX-minX+1,maxY-minY+1);
+  const side=Math.min(n,Math.max(Math.ceil(n/1.7),span+1));
+  const start=(lo,hi)=>Math.max(0,Math.min(n-side,Math.round((lo+hi+1-side)/2)));
+  const zoom=n/side,shift=k=>(n/2-k-side/2)/side*100;
+  return {zoom,tx:shift(start(minX,maxX)),ty:shift(start(minY,maxY))};
+ }
+ const hx=Math.sqrt(3)/2/12.38,hy=1/12.38;
  const points=cells.map(i=>{
-  if(hex){const [q,r]=sp.coords[i];return [.5+Math.sqrt(3)*(q+r/2)/12.38,.5+1.5*r/12.38];}
-  return [((i%sp.n)+.5)/sp.n,(Math.floor(i/sp.n)+.5)/sp.n];
+  const [q,r]=sp.coords[i];return [.5+Math.sqrt(3)*(q+r/2)/12.38,.5+1.5*r/12.38];
  });
  const xx=points.map(p=>p[0]),yy=points.map(p=>p[1]);
  const left=Math.max(0,Math.min(...xx)-hx),right=Math.min(1,Math.max(...xx)+hx);
  const top=Math.max(0,Math.min(...yy)-hy),bottom=Math.min(1,Math.max(...yy)+hy);
- const margin=.025;
- const zoom=Math.max(1,Math.min(1.7,(1-2*margin)/(right-left),(1-2*margin)/(bottom-top)));
- const bound=(zoom-1)/2;
- const shift=center=>Math.max(-bound,Math.min(bound,(.5-center)*zoom))*100;
+ const margin=.025,zoom=Math.max(1,Math.min(1.7,(1-2*margin)/(right-left),(1-2*margin)/(bottom-top)));
+ const bound=(zoom-1)/2,shift=center=>Math.max(-bound,Math.min(bound,(.5-center)*zoom))*100;
  return {zoom,tx:shift((left+right)/2),ty:shift((top+bottom)/2)};
 }
+
+function clampCameraPose(pose){
+ const finite=(v,fallback)=>Number.isFinite(v)?v:fallback;
+ const zoom=Math.max(1,Math.min(2.4,finite(pose.zoom,1)));
+ const limit=(zoom-1)*50;
+ const clamp=v=>Math.max(-limit,Math.min(limit,finite(v,0)));
+ return {zoom,tx:clamp(pose.tx),ty:clamp(pose.ty)};
+}
+function interpolateCameraPose(from,to,t){
+ const u=Math.max(0,Math.min(1,t)),ease=u*u*(3-2*u);
+ const lerp=(a,b)=>a+(b-a)*ease;
+ return clampCameraPose({zoom:lerp(from.zoom,to.zoom),tx:lerp(from.tx,to.tx),ty:lerp(from.ty,to.ty)});
+}
+function cameraContainsCells(sp,cells,pose){
+ const hex=sp.id==='septoku',hx=hex?Math.sqrt(3)/2/12.38:.5/sp.n,hy=hex?1/12.38:.5/sp.n;
+ const inside=(center,half,shift)=>Math.abs((center-.5)*pose.zoom+shift/100)+half*pose.zoom<=.5+1e-8;
+ return cells.every(i=>{
+  if(hex){
+   const [q,r]=sp.coords[i];
+   return inside(.5+Math.sqrt(3)*(q+r/2)/12.38,hx,pose.tx)&&inside(.5+1.5*r/12.38,hy,pose.ty);
+  }
+  return inside((i%sp.n+.5)/sp.n,hx,pose.tx)&&inside((Math.floor(i/sp.n)+.5)/sp.n,hy,pose.ty);
+ });
+}
+function sameCameraPose(a,b){
+ return !!a&&!!b&&Math.abs(a.zoom-b.zoom)<1e-8&&Math.abs(a.tx-b.tx)<1e-8&&Math.abs(a.ty-b.ty)<1e-8;
+}
+function chooseHintCameraPose(sp,cells,desired,previous){
+ if(previous&&previous.zoom>1.001&&cameraContainsCells(sp,cells,previous)&&previous.zoom>=desired.zoom-.2)return previous;
+ return desired;
+}
+function readHintCameraPose(){
+ const world=$('boardWorld'),style=getComputedStyle(world);
+ const m=new DOMMatrixReadOnly(style.transform==='none'?undefined:style.transform);
+ const w=parseFloat(style.width)||world.offsetWidth||1,h=parseFloat(style.height)||world.offsetHeight||1;
+ return clampCameraPose({zoom:m.a,tx:m.e/w*100,ty:m.f/h*100});
+}
+function paintHintCamera(pose){
+ const board=$('board');hintCameraPose=clampCameraPose(pose);
+ const {zoom,tx,ty}=hintCameraPose;
+ board.style.setProperty('--cam-zoom',String(zoom));
+ board.style.setProperty('--cam-x',tx+'%');board.style.setProperty('--cam-y',ty+'%');
+ board.classList.add('hintTour');
+}
+function flyHintCamera(desired,enabled){
+ const goal=clampCameraPose(desired);
+ if(sameCameraPose(goal,hintCameraGoal)&&enabled)return;
+ const from=hintCameraPose||readHintCameraPose();
+ if(hintCameraFrame)cancelAnimationFrame(hintCameraFrame);
+ hintCameraFrame=0;hintCameraGoal=goal;
+ if(!enabled||matchMedia('(prefers-reduced-motion: reduce)').matches||sameCameraPose(from,goal)){
+  paintHintCamera(goal);return;
+ }
+ // Start interrupted flights from the last painted frame, not the old goal.
+ paintHintCamera(from);
+ const travel=Math.hypot(goal.tx-from.tx,goal.ty-from.ty)/100+Math.abs(goal.zoom-from.zoom);
+ const duration=Math.max(180,Math.min(440,180+travel*240));
+ const start=performance.now();
+ function frame(now){
+  const progress=Math.min(1,Math.max(0,(now-start)/duration));
+  paintHintCamera(interpolateCameraPose(from,goal,progress));
+  hintCameraFrame=progress<1?requestAnimationFrame(frame):0;
+ }
+ hintCameraFrame=requestAnimationFrame(frame);
+}
+
 function updateHintCamera(){
  const board=$('board');if(!hintStep){resetHintCamera();return;}
  const sp=spec();if(!sp)return;
-  if(hintManualCamera)return;
  // A clue is only useful when BOTH the target and the digits justifying it
  // remain on screen. The previous camera calculation only looked at focus.
  const visual=hintVisual();const focus=visual.focus.filter(i=>Number.isInteger(i)&&i>=0&&i<sp.size);
@@ -2608,9 +2742,12 @@ function updateHintCamera(){
  const cells=[...new Set([...focus,...support])];
  if(!cells.length&&Number.isInteger(hintStep.cell)&&hintStep.cell>=0)cells.push(hintStep.cell);
  if(!cells.length){resetHintCamera();return;}
- const {zoom,tx,ty}=fitHintCamera(sp,cells,prefs.animateHints);
- board.classList.add('hintTour');
- board.style.setProperty('--cam-zoom',String(zoom));board.style.setProperty('--cam-x',tx.toFixed(3)+'%');board.style.setProperty('--cam-y',ty.toFixed(3)+'%');
+ if(!hintManualCamera){
+  const desired=fitHintCamera(sp,cells,prefs.animateHints);
+  const target=prefs.animateHints?chooseHintCameraPose(sp,cells,desired,hintCameraGoal):desired;
+  board.scrollLeft=0;board.scrollTop=0;
+  flyHintCamera(target,prefs.animateHints);
+ }
  const focusName=focus.length===1?cellName(sp,focus[0]):focus.length?focus.map(i=>cellName(sp,i)).slice(0,4).join(', ')+(focus.length>4?'…':''):'Основания';
  $('hintCue').textContent='◎ '+focusName;$('hintCue').hidden=false;
 }
@@ -2630,9 +2767,10 @@ function renderBottom(){const s=session();if(!s)return;
   $('hintType').textContent=hintStep.title;$('hintTitle').textContent=step.heading;
   const visual=hintVisual(),focuses=visual.focus,supports=visual.support;$('hintFlightLabel').textContent=focuses.length===1?'1 клетка в фокусе':focuses.length?focuses.length+' клеток выделено':supports.length+' опорных клеток';
   const scroll=$('hintScroll'),key=String(hintStep.index)+'|'+step.heading;
-   const scrollTop=scroll.dataset.key===key?scroll.scrollTop:0;
-   $('hintDescription').textContent=step.text;renderHintFacts(step);
-   scroll.dataset.key=key;scroll.scrollTop=scrollTop;
+  const newStep=scroll.dataset.key!==key;
+  if($('hintDescription').textContent!==step.text)$('hintDescription').textContent=step.text;
+  renderHintFacts(step);
+  scroll.dataset.key=key;if(newStep)scroll.scrollTop=0;
    panel.classList.toggle('trialHint',!!step.hypothetical);$('hintTrialLegend').hidden=!step.hypothetical?.length;
   if(hintStep.kind==='reveal'){
    if(hintStep.revealed&&hintStep.index===hintStep.steps.length-1){$('hintDescription').textContent=`Ответ из решения: в клетке нужно поставить ${hintStep.digit}. Это раскрытая цифра, а не логическое доказательство.`;}
@@ -2719,7 +2857,7 @@ function requestHint(){resetBrush();const s=session();if(!s||busy||s.won)return;
   toast('Других доступных подсказок пока нет. Примени найденный ход или измени цифры/заметки, чтобы продолжить.','good');
   return;
  }
- hintStep=next;hintFactFocus=-1;hintManualCamera=false;
+ hintStep=next;hintFactFocus=-1;hintManualCamera=false;$('hintScroll').dataset.key='';$('hintFacts').dataset.scrollKey='';
  s.hintsUsed=(Number(s.hintsUsed)||0)+1; save();
  if(Number.isInteger(next.cell)&&next.cell>=0&&next.kind!=='error')hintCycleSeen.add(next.cell);
  // Do not change the player's cursor just because a hint was requested.
@@ -3253,7 +3391,7 @@ function paintCell(i,stroke){
  if(stroke.remove===null)stroke.remove=!!(s.notes[i]&(1<<(brushDigit-1)));
  selected=i;s.selected=i;inputDigit(brushDigit,stroke);
 }
-function activateCell(i){if(brushActive())paintCell(i,newBrushStroke());else selectCell(i);}
+function activateCell(i){if(hintStep)return;if(brushActive())paintCell(i,newBrushStroke());else selectCell(i);}
 window.SudokuBrushActive=brushActive;
 function wireBrush(){
  const pad=$('numberPad'),board=$('board'),grid=$('boardGrid');
@@ -3300,6 +3438,7 @@ function wireBrush(){
  document.addEventListener('pointerup',e=>end(e));document.addEventListener('pointercancel',e=>end(e,true));
  pad.addEventListener('contextmenu',e=>e.preventDefault());
  pad.addEventListener('click',e=>{const el=e.target.closest('[data-digit]');if(el&&e.detail===0)chooseDigit(Number(el.dataset.digit));});
+ grid.addEventListener('mousedown',e=>{if(hintStep&&e.target.closest('[data-cell]'))e.preventDefault();});
  grid.addEventListener('click',e=>{const el=e.target.closest('[data-cell]');if(el&&(!brushActive()||e.detail===0))activateCell(Number(el.dataset.cell));});
  grid.addEventListener('keydown',e=>{const el=e.target.closest('[data-cell]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();activateCell(Number(el.dataset.cell));}});
  window.addEventListener('blur',()=>{stop();boardPointers.clear();multi=false;});
@@ -3558,23 +3697,44 @@ init();
  const hintObserver=new MutationObserver(()=>requestAnimationFrame(scheduleFit));
  hintObserver.observe(hint,{attributes:true,attributeFilter:['hidden']});
  // The board shrinks to the vertical room left by controls, without cropping them.
+ let coachLayoutKey='';
  function fitBoard(){
   if(!small()){
+    coachLayoutKey='';
     board.style.removeProperty('--fit-board');
     if(active)closePanels();
     shade.hidden=true;return;
   }
+  const layoutKey=main.clientWidth+'x'+main.clientHeight;
+  // Proof text changes cannot resize the world during a camera flight.
+  if(!hint.hidden&&coachLayoutKey===layoutKey)return;
+  coachLayoutKey=hint.hidden?'':layoutKey;
   const style=getComputedStyle(main);const pad=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
   let remainder=main.clientHeight-pad;
   for(const child of main.children){
     if(child===board)continue;
     const cs=getComputedStyle(child);
     if(cs.display==='none'||cs.position==='fixed'||cs.position==='absolute')continue;
-    remainder-=child.getBoundingClientRect().height+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);
+    // In the coach the panel is sized from the remaining space, not vice versa.
+   if(child===hint&&!hint.hidden)continue;
+   remainder-=child.getBoundingClientRect().height+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);
   }
   const wide=main.clientWidth-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0);
-  const side=Math.max(100,Math.min(wide,Math.floor(remainder-2)));
-  board.style.setProperty('--fit-board',side+'px');
+  let room=remainder;
+  if(!hint.hidden){
+   const cs=getComputedStyle(hint),margins=(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);
+   room-=margins+2;
+   // Reserve a constant reading area across all proof steps. Short steps
+   // use their natural height; long ones scroll inside the explanation.
+   const reserve=Math.min(Math.max(180,Math.floor(main.clientHeight*.36)),Math.max(0,room-100));
+   const side=Math.max(100,Math.min(wide,Math.floor(room-reserve)));
+   board.style.setProperty('--fit-board',side+'px');
+   hint.style.setProperty('--hint-room',Math.max(0,Math.floor(room-side))+'px');
+  }else{
+   hint.style.removeProperty('--hint-room');
+   const side=Math.max(100,Math.min(wide,Math.floor(room-2)));
+   board.style.setProperty('--fit-board',side+'px');
+  }
  }
  let raf=0;
  function scheduleFit(){cancelAnimationFrame(raf);raf=requestAnimationFrame(fitBoard);}
@@ -3588,11 +3748,13 @@ init();
  const zoomReset=$('boardZoomReset');
  const keep=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
  function drawBoardZoom(){
+  boardZoom=keep(Number.isFinite(boardZoom)?boardZoom:1,1,2.4);
   const limit=(boardZoom-1)*50;
-  boardPanX=keep(boardPanX,-limit,limit);boardPanY=keep(boardPanY,-limit,limit);
-  board.style.setProperty('--player-zoom',boardZoom.toFixed(3));
-  board.style.setProperty('--player-x',boardPanX.toFixed(3)+'%');
-  board.style.setProperty('--player-y',boardPanY.toFixed(3)+'%');
+  boardPanX=keep(Number.isFinite(boardPanX)?boardPanX:0,-limit,limit);boardPanY=keep(Number.isFinite(boardPanY)?boardPanY:0,-limit,limit);
+  board.scrollLeft=0;board.scrollTop=0;
+  board.style.setProperty('--player-zoom',String(boardZoom));
+  board.style.setProperty('--player-x',boardPanX+'%');
+  board.style.setProperty('--player-y',boardPanY+'%');
   zoomReset.hidden=boardZoom<1.015;
   zoomReset.textContent=Math.round(boardZoom*100)+'% ↺';
  }
@@ -3604,9 +3766,10 @@ init();
     if(!beforeHintZoom)beforeHintZoom=[boardZoom,boardPanX,boardPanY];
     const world=$('boardWorld');
     const matrix=new DOMMatrixReadOnly(getComputedStyle(world).transform);
+    const style=getComputedStyle(world);
     boardZoom=matrix.a||1;
-    boardPanX=matrix.e/Math.max(1,world.offsetWidth)*100;
-    boardPanY=matrix.f/Math.max(1,world.offsetHeight)*100;
+    boardPanX=matrix.e/Math.max(1,parseFloat(style.width)||world.offsetWidth)*100;
+    boardPanY=matrix.f/Math.max(1,parseFloat(style.height)||world.offsetHeight)*100;
     board.classList.remove('hintTour');drawBoardZoom();
     window.dispatchEvent(new Event('sudoku-hint-manual'));
    }
@@ -3619,10 +3782,10 @@ init();
   const rect=board.getBoundingClientRect();
   if(e.touches.length===2&&pinch){
    const mid=middle(e.touches),next=keep(pinch.zoom*distance(e.touches)/Math.max(1,pinch.distance),1,2.4);
-   const delta=pinch.zoom-next;
+   const ratio=next/pinch.zoom;
    const anchorX=(pinch.mid.x-rect.left)/rect.width-.5,anchorY=(pinch.mid.y-rect.top)/rect.height-.5;
-   boardPanX=pinch.panX+delta*anchorX*100+(mid.x-pinch.mid.x)/rect.width*100;
-   boardPanY=pinch.panY+delta*anchorY*100+(mid.y-pinch.mid.y)/rect.height*100;
+   boardPanX=pinch.panX*ratio+(1-ratio)*anchorX*100+(mid.x-pinch.mid.x)/rect.width*100;
+   boardPanY=pinch.panY*ratio+(1-ratio)*anchorY*100+(mid.y-pinch.mid.y)/rect.height*100;
    boardZoom=next;drawBoardZoom();e.preventDefault();
   }else if(e.touches.length===1&&boardZoom>1.015&&panTouch&&!window.SudokuBrushActive?.()){
    const t=e.touches[0];boardPanX+=(t.clientX-panTouch.x)/rect.width*100;
@@ -3632,6 +3795,8 @@ init();
  },{passive:false});
  board.addEventListener('touchend',e=>{pinch=null;panTouch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;});
  board.addEventListener('touchcancel',()=>{pinch=panTouch=null;});
+ // Fallback for WebViews which do not support overflow:clip.
+ board.addEventListener('scroll',()=>{if(board.scrollLeft||board.scrollTop){board.scrollLeft=0;board.scrollTop=0;}},{passive:true});
  zoomReset.addEventListener('click',e=>{e.stopPropagation();resetBoardZoom();});
  window.addEventListener('sudoku-board-reset-zoom',()=>{beforeHintZoom=null;resetBoardZoom();});
   const hintCameraObserver=new MutationObserver(()=>{
