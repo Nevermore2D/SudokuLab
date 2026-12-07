@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Matches the classic grid mark on the SudokuLab home screen. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#163D62" android:pathData="M39,27 H69 Q81,27 81,39 V69 Q81,81 69,81 H39 Q27,81 27,69 V39 Q27,27 39,27 Z" />
+    <path android:fillColor="#235987" android:pathData="M46.5,46.5 H61.5 V61.5 H46.5 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#7FC8FF"
+        android:strokeWidth="3.1" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M36,31.5 H72 Q76.5,31.5 76.5,36 V72 Q76.5,76.5 72,76.5 H36 Q31.5,76.5 31.5,72 V36 Q31.5,31.5 36,31.5 Z M46.5,31.5 V76.5 M61.5,31.5 V76.5 M31.5,46.5 H76.5 M31.5,61.5 H76.5" />
+</vector>

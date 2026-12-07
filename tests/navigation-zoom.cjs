@@ -27,3 +27,24 @@ assert.match(android,/displayZoomControls = false/);
 assert.match(gradle,/versionCode = 87/);
 assert.match(gradle,/versionName = "6\.5\.19"/);
 console.log('Navigation + board-only pinch zoom + pause semantics PASS');
+
+ // Android 8+ uses adaptive launcher resources for every launcher mask.
+ const res=path.join(root,'app/src/main/res');
+ const manifest=fs.readFileSync(path.join(root,'app/src/main/AndroidManifest.xml'),'utf8');
+ assert.match(manifest,/android:icon="@mipmap\/ic_launcher"/);
+ assert.match(manifest,/android:roundIcon="@mipmap\/ic_launcher_round"/);
+ for(const api of [26,33])for(const name of ['ic_launcher','ic_launcher_round']){
+  const icon=fs.readFileSync(path.join(res,'mipmap-anydpi-v'+api,name+'.xml'),'utf8');
+  assert.match(icon,/<adaptive-icon\b/);
+  assert.match(icon,/<background android:drawable="@drawable\/ic_launcher_background"/);
+  assert.match(icon,/<foreground android:drawable="@drawable\/ic_launcher_foreground"/);
+  if(api===33)assert.match(icon,/<monochrome android:drawable="@drawable\/ic_launcher_monochrome"/);
+ }
+ const foreground=fs.readFileSync(path.join(res,'drawable/ic_launcher_foreground.xml'),'utf8');
+ assert.match(foreground,/android:viewportWidth="108" android:viewportHeight="108"/);
+ assert.match(foreground,/#163D62/);
+ assert.match(foreground,/#7FC8FF/);
+ assert.match(foreground,/M46.5,31.5 V76.5 M61.5,31.5 V76.5 M31.5,46.5 H76.5 M31.5,61.5 H76.5/);
+ assert.match(fs.readFileSync(path.join(res,'drawable/ic_launcher_background.xml'),'utf8'),/#0E1420/);
+ assert.match(fs.readFileSync(path.join(res,'drawable/ic_launcher_monochrome.xml'),'utf8'),/<vector\b/);
+ console.log('Launcher adaptive icons and theme resources PASS');
