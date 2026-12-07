@@ -1,0 +1,47 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../app/src/main/assets/index.html'),'utf8');
+assert.match(html,/<div class="boardWorld" id="boardWorld"><div class="boardGrid" id="boardGrid"><\/div><svg id="overlay"[^>]*><\/svg><\/div><button id="boardZoomReset"/,'Grid and rule graphics must share one camera; reset is outside it');
+assert.match(html,/\.board\.hintTour \.boardWorld\{transform:translate\(var\(--cam-x/);
+assert.match(html,/\.board:not\(\.hintTour\) \.boardWorld\{transform:translate\(var\(--player-x/);
+assert.match(html,/\.boardWorld>\.boardGrid,\.boardWorld>\.gridOverlay\{transform:none;transition:none;/);
+assert.doesNotMatch(html,/\.board(?:\.hintTour|:not\(\.hintTour\)) \.boardGrid/);
+assert.match(html,/\.gameInfo>\.gameIdentity\{white-space:normal;overflow:visible/);
+assert.match(html,/new DOMMatrixReadOnly\(getComputedStyle\(world\)\.transform\)/);
+console.log('PASS: shared camera layer, separate fixed controls, wrapping rule title');
+// Exercise actual camera math, not just CSS declarations.
+const vm=require('node:vm');
+const fn=vm.runInNewContext(html.slice(html.indexOf('function fitHintCamera('),html.indexOf('function updateHintCamera('))+'\nfitHintCamera');
+for(const n of [4,6,9]){
+ const sp={id:'classic',n};
+ for(let a=0;a<n*n;a++)for(let b=0;b<n*n;b++){
+  const {zoom,tx,ty}=fn(sp,[a,b],true);
+  assert.ok(zoom>=1&&zoom<=1.7);
+  for(const i of [a,b]){
+   const x=i%n/n,y=Math.floor(i/n)/n;
+   for(const [v,t] of [[x,tx],[y,ty]]){
+    assert.ok((v-.5)*zoom+.5+t/100>=-1e-8);
+    assert.ok((v+1/n-.5)*zoom+.5+t/100<=1+1e-8);
+   }
+  }
+ }
+ assert.equal(fn(sp,[0],true).zoom,1.7);
+ assert.equal(fn(sp,[0,n*n-1],true).zoom,1);
+ assert.equal(fn(sp,[0],false).zoom,1);
+}
+assert.match(html,/fitHintCamera\(sp,cells,prefs\.animateHints\)/,'Camera must work for all proof stages');
+console.log('PASS: camera bounds for all square cell pairs and preference toggle');
+const coords=[];
+for(let q=-3;q<=3;q++)for(let r=-3;r<=3;r++)if(Math.abs(q+r)<=3)coords.push([q,r]);
+const hex={id:'septoku',n:7,coords};
+for(let a=0;a<coords.length;a++)for(let b=0;b<coords.length;b++){
+ const {zoom,tx,ty}=fn(hex,[a,b],true);
+ for(const i of [a,b]){
+  const [q,r]=coords[i],x=Math.sqrt(3)*(q+r/2)/12.38,y=1.5*r/12.38;
+  assert.ok(Math.abs(x*zoom+tx/100)+Math.sqrt(3)/2/12.38*zoom<=.5+1e-8);
+  assert.ok(Math.abs(y*zoom+ty/100)+1/12.38*zoom<=.5+1e-8);
+ }
+}
+console.log('PASS: Septoku camera bounds for all cell pairs');

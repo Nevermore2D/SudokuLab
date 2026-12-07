@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.14 — 12 видов и комбо</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><meta name="theme-color" content="#0e1420"><title>SudokuLab 6.5.19 — 12 видов и комбо</title>
 <style>:root {color-scheme:dark;--bg:#0e1420;--surface:#161f2e;--surface2:#1d293b;--stroke:#304053;--stroke2:#63758a;--fg:#edf4ff;--muted:#9daec0;--accent:#7fc8ff;--accentBg:#163d62;--chosen:#235987;--related:#223347;--same:#35536b;--wrong:#ff8294;--wrongBg:#64303d;--success:#63dec0;--gold:#ffd18b;--purple:#bda4ff;--given:#f5f8ff;--diagA:#59c9fa;--diagB:#ffb964}
 body.light {color-scheme:light;--bg:#f4f7fc;--surface:#ffffff;--surface2:#e8eff8;--stroke:#c8d3df;--stroke2:#4c657e;--fg:#1a2b3d;--muted:#64748b;--accent:#126ca9;--accentBg:#d2eaff;--chosen:#b2d8fa;--related:#e2eef9;--same:#c6e0f6;--wrong:#b81d3e;--wrongBg:#f7d8df;--success:#117d63;--gold:#b96b0d;--purple:#6741b0;--given:#1a304a;--diagA:#1874be;--diagB:#b36a12}
 *{box-sizing:border-box}
@@ -194,9 +194,9 @@ body.light .beaconTop button{color:#754512;background:#fff1d5;border-color:#cf99
 .hintPanel{position:relative;margin:8px 0;z-index:10}.hintLegend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin:5px 0}.hintLegend span{display:inline-flex;align-items:center;gap:4px}.hintLegend b{display:inline-block;width:10px;height:10px;border-radius:3px}.hintLegendFocus{background:#e2a2ff}.hintLegendSupport{background:#77d6ff}.hintFlightLabel{margin-left:auto}
 .hintCueBar{min-height:0;display:flex;justify-content:flex-start;align-items:center;margin:1px 0 3px}.hintCue{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 8px;background:rgba(8,19,37,.9);border:1px solid #bca3ff;color:#f4e7ff;border-radius:999px;z-index:1;font-size:10px;font-weight:800;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hintCue[hidden]{display:none!important}
-.board.hintTour .boardGrid,.board.hintTour .gridOverlay{transform:translate(var(--cam-x,0%),var(--cam-y,0%)) scale(var(--cam-zoom,1));transform-origin:50% 50%;transition:transform .63s cubic-bezier(.22,.74,.27,1)}
-.board:not(.hintTour) .boardGrid,.board:not(.hintTour) .gridOverlay{transform:translate(0%,0%) scale(1);transform-origin:50% 50%;transition:transform .35s ease-out}
-body.hint-motion-off .board .boardGrid,body.hint-motion-off .board .gridOverlay{transition:none!important}
+.board.hintTour .boardWorld{transform:translate(var(--cam-x,0%),var(--cam-y,0%)) scale(var(--cam-zoom,1));transform-origin:50% 50%;transition:transform .63s cubic-bezier(.22,.74,.27,1)}
+.board:not(.hintTour) .boardWorld{transform:translate(0%,0%) scale(1);transform-origin:50% 50%;transition:transform .35s ease-out}
+body.hint-motion-off .board .boardWorld{transition:none!important}
 body.hint-mode .cell.hintFocus:not(.answerWrong){box-shadow:inset 0 0 0 3px #f4b7ff,0 0 0 1px #e6a3ff;z-index:5}
 body.hint-mode .cell.hintSupport:not(.answerWrong):not(.hintFocus){box-shadow:inset 0 0 0 2px #76d8ff}
 body.hint-mode .hexCell.hintFocus .hexShape{stroke:#f4b7ff;stroke-width:.16}
@@ -231,7 +231,7 @@ body.hint-mode .hexCell.hintFocus .hexShape{stroke:#f4b7ff;stroke-width:.16}
  body.hint-mode .hintPanel:not([hidden]){height:clamp(140px,30dvh,179px);max-height:calc(100dvh - 130px)}
  body.hint-mode .hintPanel p{font-size:10px;line-height:1.34}
 }
-@media (prefers-reduced-motion:reduce){.board .boardGrid,.board .gridOverlay{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.board .boardWorld{transition:none!important}}
 
 #hintClose{display:grid}
 @media (max-width:700px) and (orientation:portrait) and (max-height:520px){
@@ -801,7 +801,7 @@ main>.setup,main>#difficultyGallery,main>#newGameGallery,main>#gallery,main #sta
 #comboBackdrop{z-index:410}
 /* Browser zoom is disabled; only the board handles pinch-to-zoom. */
 #board{touch-action:none}
-.board:not(.hintTour) .boardGrid,.board:not(.hintTour) .gridOverlay{transform:translate(var(--player-x,0%),var(--player-y,0%)) scale(var(--player-zoom,1));transform-origin:50% 50%;transition:none}
+.board:not(.hintTour) .boardWorld{transform:translate(var(--player-x,0%),var(--player-y,0%)) scale(var(--player-zoom,1));transform-origin:50% 50%;transition:none}
 .boardZoomReset{position:absolute;z-index:16;right:6px;top:6px;min-height:27px;border-radius:8px;font-size:10px;font-weight:800;padding:3px 7px;background:var(--surface);border-color:var(--accent);color:var(--accent)}
 .boardZoomReset[hidden]{display:none!important}
 @keyframes sudokuViewEnter{from{opacity:.55;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
@@ -984,6 +984,72 @@ body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) b
 #inputModeChoices button{text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0;padding:10px 12px}
 #inputModeChoices button[aria-pressed=true]{border-color:var(--accent);background:var(--accentBg);color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.savedHubBackdrop .savedHubScreen{animation:none!important}}
+
+/* Hint coach: one scroll area and a temporary, non-persistent proof layer. */
+body.hint-mode #hintTrialLegend[hidden]{display:none!important}
+body.hint-mode .hintPanel .hintScroll{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 2px 6px;scrollbar-width:thin}
+body.hint-mode .hintPanel .hintScroll #hintDescription{display:block;flex:none!important;max-height:none!important;min-height:unset!important;overflow:visible!important;margin:4px 0 8px;white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+body.hint-mode .hintPanel .hintScroll #hintFacts:not([hidden]){flex:none!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0;padding:0 0 4px}
+body.hint-mode .hintPanel.trialHint #hintFacts{grid-template-columns:1fr!important}
+body.hint-mode .hintPanel .hintNav{flex-shrink:0!important}
+body.hint-mode .trialCell .notes,body.hint-mode .trialCell .hexNote{visibility:hidden}
+body.hint-mode .cell.trialCell .trialDigit{color:var(--gold)!important;border:1px dashed currentColor;border-radius:4px;padding:1px 3px}
+body.hint-mode .cell.trialAssumed .trialDigit{color:var(--accent)!important;border-width:2px}
+body.hint-mode .hexCell.trialCell .trialDigit{fill:var(--gold)!important}
+body.hint-mode .hexCell.trialAssumed .trialDigit{fill:var(--accent)!important}
+body.hint-mode .hexCell.trialCell .hexShape{stroke-dasharray:.13 .08}
+body.hint-mode .board.hintTour .boardZoomReset{display:none!important}
+/* v6.5.17: one camera transform for cells and every cell-bound rule overlay. */
+.boardWorld{position:absolute;inset:0;transform-origin:50% 50%;isolation:isolate;}
+.boardWorld>.boardGrid,.boardWorld>.gridOverlay{transform:none;transition:none;}
+/* The rule description and controls belong to the viewport, not to the world. */
+.gameInfo>.gameIdentity{white-space:normal;overflow:visible;text-overflow:clip;min-width:0;}
+.gameIdentity>strong{white-space:normal;overflow-wrap:anywhere;}
+.gameInfo{flex-shrink:0;}
+@media (max-width:700px){.gameIdentity{flex:0 0 auto;}}
+
+/* v6.5.18 — rectangular evidence rows and a stable coach viewport. */
+body.hint-mode .hintPanel:not([hidden]){box-sizing:border-box;min-width:0;width:100%;}
+body.hint-mode .hintPanel .hintScroll #hintFacts:not([hidden]){
+  grid-template-columns:minmax(0,1fr)!important;gap:6px!important;
+}
+body.hint-mode .hintPanel #hintFacts .hintFact{
+  display:grid!important;grid-template-columns:minmax(48px,24%) minmax(0,1fr);
+  align-items:start!important;gap:9px!important;min-height:44px!important;
+  padding:8px 10px!important;height:auto!important;max-height:none!important;
+}
+body.hint-mode .hintPanel #hintFacts .hintFact b{line-height:1.45;overflow-wrap:anywhere!important;}
+body.hint-mode .hintPanel #hintFacts .hintFact span{line-height:1.45;overflow-wrap:anywhere!important;}
+body.hint-mode .hintPanel .hintScroll{overflow-x:hidden;min-width:0;}
+body.hint-mode .hintPanel .hintHead{min-width:0;}
+body.hint-mode .hintPanel .hintTag{min-width:0;overflow-wrap:anywhere;}
+.modeRulesBody{overflow-wrap:anywhere;min-width:0;}
+.modeRules summary strong{min-width:0;overflow-wrap:anywhere;white-space:normal;}
+@media (max-width:700px) and (orientation:portrait){
+ /* No :has(facts) height changes: the board is not resized at each proof step. */
+ body.hint-mode .hintPanel:not([hidden]),
+ body.hint-mode .hintPanel:not([hidden]):has(.hintFacts:not([hidden])){
+   width:100%;height:clamp(205px,40dvh,390px)!important;
+   max-height:calc(100dvh - 200px)!important;flex:0 0 auto;
+ }
+ body.hint-mode .hintCueBar{flex:0 0 23px;min-height:23px;height:23px;}
+ body.hint-mode .hintCue{max-height:23px;}
+ body.drawer-rules .modeRules[open]{
+   display:flex;flex-direction:column;box-sizing:border-box;
+   width:auto;height:auto;max-height:min(75dvh,640px);
+   overflow:hidden;aspect-ratio:auto;
+ }
+ body.drawer-rules .modeRules[open] summary{flex:0 0 auto;min-width:0;}
+ body.drawer-rules .modeRules[open] .modeRulesBody{
+   flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;
+ }
+}
+@media (max-width:700px) and (orientation:portrait) and (max-height:520px){
+ body.hint-mode .hintPanel:not([hidden]),
+ body.hint-mode .hintPanel:not([hidden]):has(.hintFacts:not([hidden])){
+   height:clamp(150px,36dvh,190px)!important;max-height:calc(100dvh - 160px)!important;
+ }
+}
 </style>
 </head>
 <body>
@@ -1050,13 +1116,13 @@ body.gameEntering main{animation:sudokuViewEnter .24s cubic-bezier(.2,.8,.2,1) b
  <section id="gallery" class="gallery" hidden><div class="galleryTitle"><strong>Выберите правила</strong><button class="panelX" id="galleryClose" type="button" aria-label="Закрыть">✕</button></div><div id="modeGrid" class="modeGrid"></div></section>
  <details id="modeRules" class="modeRules"><summary><span class="ruleIcon">ⓘ</span><strong>Правила: <span id="modeRulesName">Классическое</span></strong><span class="ruleChevron">Подробнее ▾</span></summary><div id="modeRulesBody" class="modeRulesBody"></div><button id="rulesClose" class="panelX ruleClose" type="button" aria-label="Закрыть правила">✕</button></details>
  <div class="gameInfo"><div class="gameIdentity"><strong id="gameHeading">Классическое</strong><div class="gameIdentityMeta"><span id="gameDifficulty" class="gameDifficulty">Средняя</span><span id="givenCount">—</span></div></div><div class="gameMeta"><span>◷ <span id="timer" class="timer">00:00</span></span><span id="progress">0 / 81</span><button type="button" class="statsMiniBtn" id="statsQuick" title="Статистика и рекорды" aria-label="Открыть статистику"><span data-ui-icon="chart"></span></button><span id="statsPill" class="statsPill" hidden><span id="hintStat" title="Использованные подсказки">✦ <b id="hintCount">0</b></span><span id="errorStat" title="Ошибочные вводы">× <b id="errorCount">0</b></span></span></div></div>
- <section class="board" id="board" role="group" aria-label="Игровое поле судоку"><div class="boardGrid" id="boardGrid"></div><svg id="overlay" class="gridOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><button id="boardZoomReset" class="boardZoomReset" type="button" hidden aria-label="Сбросить увеличение поля">100% ↺</button><div class="loading" id="loading" hidden><div class="loadingInner"><div class="spinner"></div><div class="loadingText">Генерация судоку</div><div class="loadingSmall" id="generationPct">Подбираем головоломку…</div></div></div></section>
+ <section class="board" id="board" role="group" aria-label="Игровое поле судоку"><div class="boardWorld" id="boardWorld"><div class="boardGrid" id="boardGrid"></div><svg id="overlay" class="gridOverlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><button id="boardZoomReset" class="boardZoomReset" type="button" hidden aria-label="Сбросить увеличение поля">100% ↺</button><div class="loading" id="loading" hidden><div class="loadingInner"><div class="spinner"></div><div class="loadingText">Генерация судоку</div><div class="loadingSmall" id="generationPct">Подбираем головоломку…</div></div></div></section>
  <div class="variantNote"><span class="hint" id="variantHint">Выберите клетку</span><span class="state" id="conflicts"></span></div><div class="hintCueBar"><div id="hintCue" class="hintCue" hidden></div></div>
  <div class="toolRow"><button class="tool" id="undoBtn" type="button"><b>↶</b>Отменить</button><button class="tool" id="redoBtn" type="button"><b>↷</b>Повторить</button><button class="tool" id="eraseBtn" type="button"><b>⌫</b>Стереть</button><button class="tool" id="noteBtn" type="button" aria-pressed="false"><b>✎</b>Заметки: <span id="noteText">Выкл</span></button></div>
  <div class="numberPad" id="numberPad" aria-label="Цифры для ввода"></div>
  <div class="mainActions"><div class="assistRow"><button id="hintBtn" class="hintBtn" type="button">✦ Разобрать следующий ход <span>Пошаговое объяснение прямо на поле</span></button></div></div>
  <div class="quickBar"><button id="rulesQuick" type="button"><span data-ui-icon="info"></span> Правила</button><button id="beaconQuick" type="button"><span data-ui-icon="flag"></span> Маяки</button><button id="gameHomeQuick" type="button"><span data-ui-icon="home"></span> Меню</button><button id="optionsQuick" type="button" hidden><span data-ui-icon="settings"></span> Настройки</button></div>
- <section class="hintPanel" id="hintPanel" hidden role="status" aria-live="polite"><div class="hintHead"><div class="hintTag" id="hintType">Логическая подсказка</div><span class="hintCounter" id="hintCounter">Шаг 1 из 3</span><button class="panelX" id="hintClose" type="button" aria-label="Закрыть подсказку">✕</button></div><strong id="hintTitle"></strong><div class="hintLegend"><span><b class="hintLegendFocus"></b> Цель</span><span><b class="hintLegendSupport"></b> Основание</span><span class="hintFlightLabel" id="hintFlightLabel">Выделенные клетки</span></div><p id="hintDescription"></p><div id="hintFacts" class="hintFacts" hidden aria-label="Причины исключения"></div><div class="hintNav"><button id="hintPrev" type="button" hidden>← Назад</button><button id="hintNext" type="button" class="hintNext">Дальше →</button><button id="hintApply" type="button" class="applyHint" hidden>✓ Применить ход</button></div></section>
+ <section class="hintPanel" id="hintPanel" hidden role="status" aria-live="polite"><div class="hintHead"><div class="hintTag" id="hintType">Логическая подсказка</div><span class="hintCounter" id="hintCounter">Шаг 1 из 3</span><button class="panelX" id="hintClose" type="button" aria-label="Закрыть подсказку">✕</button></div><strong id="hintTitle"></strong><div class="hintLegend"><span><b class="hintLegendFocus"></b> Цель</span><span><b class="hintLegendSupport"></b> Основание</span><span id="hintTrialLegend" hidden>╌ Условная цифра</span><span class="hintFlightLabel" id="hintFlightLabel">Выделенные клетки</span></div><div id="hintScroll" class="hintScroll"><p id="hintDescription"></p><div id="hintFacts" class="hintFacts" hidden aria-label="Причины исключения"></div></div><div class="hintNav"><button id="hintPrev" type="button" hidden>← Назад</button><button id="hintNext" type="button" class="hintNext">Дальше →</button><button id="hintApply" type="button" class="applyHint" hidden>✓ Применить ход</button></div></section>
  <section id="beaconPanel" class="beaconPanel" aria-label="Маяки сохранения"><div class="beaconTop"><strong>⚑ Маяки</strong><button id="beaconClose" class="panelX" type="button" aria-label="Закрыть маяки">✕</button></div><button id="beaconCreate" class="gameChoiceCard createBeacon" type="button"><span class="choiceIcon" data-ui-icon="plus-circle"></span><span><strong>Сохранить текущий ход</strong><small>Поставить новый маяк для возврата к этой позиции</small></span><b>›</b></button><p class="beaconNote">До 3 маяков на задачу. Каждый запоминает цифры, заметки и логические исключения. Можно пробовать гипотезы и вернуться к прежнему состоянию; таймер продолжит идти.</p><div id="beaconList" class="beaconList"></div></section>
  <section id="optionsPanel" class="optionsPanel" aria-label="Дополнительные настройки"><div class="optionsTitle"><strong>Настройки и сохранения</strong><button id="optionsClose" class="panelX" type="button">✕</button></div>
  <details class="settingsGroup" open><summary><span class="settingSummaryTitle"><span data-ui-icon="pencil"></span> Управление вводом</span><small>3 режима</small></summary><div class="settingsGroupBody"><div class="settingSelect"><span><strong>Порядок ввода</strong><small>Работает для обычных цифр и заметок. В быстром режиме заполненные клетки защищены; для их изменения используй ластик или обычный ввод.</small></span><div id="inputModeChoices" class="coordChoices" role="group" aria-label="Режим ввода"><button type="button" data-input-mode="cell">Сначала клетка</button><button type="button" data-input-mode="digit">Сначала цифра</button><button type="button" data-input-mode="mixed">Смешанный</button></div><small id="inputModeHelp" aria-live="polite"></small></div></div></details>
@@ -1707,8 +1773,15 @@ function explainingExclusion(board,spec,cell,d,bans){
  }
  for(const j of spec.extra[cell])if(board[j]===d){const dr=Math.abs(Math.floor(j/spec.n)-Math.floor(cell/spec.n)),dc=Math.abs(j%spec.n-cell%spec.n);return {reason:dr===1&&dc===1?`${d} стоит по диагонали рядом`:`${d} стоит на ходе коня`,source:[j]};}
  if(hasRule(spec,'nonconsecutive'))for(const j of spec.orth[cell])if(board[j]&&Math.abs(board[j]-d)===1)return {reason:`рядом ${board[j]}, поэтому нельзя ${d}`,source:[j]};
- if(hasRule(spec,'killer')&&spec.cageAt[cell]>=0){const cage=spec.cages[spec.cageAt[cell]];return {reason:`ограничение суммы ${cage.sum} в пунктирной области`,source:cage.cells.filter(i=>i!==cell)};}
  if(bans&&((bans[cell]||0)&(1<<(d-1))))return {reason:'кандидат исключён ранее доказанным ходом',source:[]};
+ if(hasRule(spec,'killer')&&spec.cageAt[cell]>=0){
+  const cage=spec.cages[spec.cageAt[cell]],other=cage.cells.filter(i=>i!==cell),filled=other.filter(i=>board[i]);
+  const duplicate=filled.find(i=>board[i]===d);if(duplicate!==undefined)return {reason:`В области с суммой ${cage.sum} цифра ${d} уже стоит; повторять её нельзя.`,source:[duplicate]};
+  const sum=filled.reduce((a,i)=>a+board[i],0),left=other.length-filled.length,used=new Set(filled.map(i=>board[i]));
+  const numbers=Array.from({length:spec.n},(_,i)=>i+1).filter(k=>k!==d&&!used.has(k));
+  const need=cage.sum-sum-d,min=numbers.slice(0,left).reduce((a,b)=>a+b,0),max=left?numbers.slice(-left).reduce((a,b)=>a+b,0):0;
+  if(need<min||need>max)return {reason:`Сумма области ${cage.sum}; уже набрано ${sum}. После установки ${d} осталось бы ${need} на ${left} клеток, но допустимая сумма от ${min} до ${max}.`,source:other};
+ }
  return {reason:'ограничения этого режима',source:[]};
 }
 // Keep each logical stage on one page. Details can be inspected via focused proof chips,
@@ -1727,32 +1800,58 @@ function proofFacts(board,spec,targets,d,bans){
  });
 }
 // A short proof by contradiction: make a temporary assumption, then perform only forced single steps.
-function probeTrial(board,spec,bans,cell,digit,maxSteps=32){
- const temp=board.slice(),forced=[];temp[cell]=digit;
- for(let t=0;t<maxSteps;t++){
-  const conflicts=checkConflicts(temp,spec);
-  if(conflicts.size)return {forced,reason:`Нарушено ограничение в ${cellName(spec,[...conflicts][0])}.`,bad:[...conflicts].slice(0,5)};
-  const masks=candidateMasks(temp,spec,bans);
-  const impossible=temp.findIndex((v,i)=>!v&&masks[i]===0);
-  if(impossible!==-1)return {forced,reason:`В «${cellName(spec,impossible)}» не остаётся ни одной допустимой цифры.`,bad:[impossible]};
-  let next=-1,d=0,why='одиночный кандидат';
-  for(let i=0;i<spec.size;i++)if(!temp[i]&&popcount(masks[i])===1){next=i;d=digitsOf(masks[i],spec.n)[0];break;}
-  if(next<0)outer:for(let gi=0;gi<spec.groups.length;gi++){
-   const g=spec.groups[gi];if(g.length!==spec.n)continue;
-   for(let v=1;v<=spec.n;v++){
-    if(g.some(i=>temp[i]===v))continue;
-    const possible=g.filter(i=>!temp[i]&&(masks[i]&(1<<(v-1))));
-    if(possible.length===0)return {forced,reason:`В ${unitName(spec,gi)} цифру ${v} теперь некуда поставить.`,bad:g};
-    if(possible.length===1){next=possible[0];d=v;why=`скрытая одиночка в ${unitName(spec,gi)}`;break outer;}
-   }
-  }
-  if(next===-1)break;
-  temp[next]=d;forced.push({cell:next,digit:d,why});
+function trialExclusion(board,spec,cell,d,bans){
+  const x=explainingExclusion(board,spec,cell,d,bans);
+  const where=(x.source||[]).filter(i=>board[i]).map(i=>`${cellName(spec,i)} = ${board[i]}`);
+  return {cell,source:x.source||[],label:`${cellName(spec,cell)} ≠ ${d}`,
+    why:x.reason+(where.length?` (${where.join('; ')})`:'')};
  }
- return null;
-}
-
-function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null,skipCells=[]){
+ function trialSingleFacts(board,spec,cell,d,bans){
+  return Array.from({length:spec.n},(_,i)=>i+1).filter(v=>v!==d)
+    .map(v=>trialExclusion(board,spec,cell,v,bans));
+ }
+ function trialGroupFacts(board,spec,g,cell,d,bans){
+  return g.filter(i=>i!==cell).map(i=>board[i]
+    ?{cell:i,source:[],label:cellName(spec,i),why:`Уже стоит ${board[i]}`}
+    :trialExclusion(board,spec,i,d,bans));
+ }
+ function trialSources(facts){return [...new Set(facts.flatMap(f=>[f.cell,...f.source]))];}
+ function probeTrial(board,spec,bans,cell,digit,maxSteps=32){
+  const temp=board.slice(),forced=[];temp[cell]=digit;
+  const result=(reason,bad,facts=[])=>({forced,reason,bad,facts});
+  for(let t=0;t<=maxSteps;t++){
+   const conflicts=checkConflicts(temp,spec);
+   if(conflicts.size){
+    const bad=[...conflicts],facts=bad.map(i=>({cell:i,source:bad.filter(j=>j!==i),label:cellName(spec,i),why:`${cellName(spec,i)} = ${temp[i]} — конфликт правил`}));
+    return result(`Нарушены правила в клетках ${bad.map(i=>`${cellName(spec,i)} = ${temp[i]}`).join('; ')}.`,bad,facts);
+   }
+   const masks=candidateMasks(temp,spec,bans);
+   const impossible=temp.findIndex((v,i)=>!v&&masks[i]===0);
+   if(impossible!==-1){
+    const facts=trialSingleFacts(temp,spec,impossible,0,bans);
+    return result(`В ${cellName(spec,impossible)} исключены все ${spec.n} цифр. Пустую клетку заполнить невозможно.`,[impossible],facts);
+   }
+   let next=-1,d=0,giNext=-1;
+   // Detect a missing digit before taking another forced step.
+   for(let gi=0;gi<spec.groups.length;gi++){
+    const g=spec.groups[gi];if(g.length!==spec.n)continue;
+    for(let v=1;v<=spec.n;v++){
+     if(g.some(i=>temp[i]===v))continue;
+     const possible=g.filter(i=>!temp[i]&&(masks[i]&(1<<(v-1))));
+     if(!possible.length)return result(`Область «${unitName(spec,gi)}» должна содержать ${v}, но для этой цифры нет ни одной клетки.`,g,trialGroupFacts(temp,spec,g,-1,v,bans));
+     if(possible.length===1&&next<0){next=possible[0];d=v;giNext=gi;}
+    }
+   }
+   for(let i=0;i<spec.size;i++)if(!temp[i]&&popcount(masks[i])===1){next=i;d=digitsOf(masks[i],spec.n)[0];giNext=-1;break;}
+   if(next<0||t===maxSteps)break;
+   const facts=giNext<0?trialSingleFacts(temp,spec,next,d,bans):trialGroupFacts(temp,spec,spec.groups[giNext],next,d,bans);
+   const why=giNext<0?`В ${cellName(spec,next)} при текущих условных цифрах исключены все цифры, кроме ${d}.`:`В области «${unitName(spec,giNext)}» цифра ${d} возможна только в ${cellName(spec,next)}.`;
+   forced.push({cell:next,digit:d,why,facts,source:trialSources(facts).filter(i=>i!==next),candidates:digitsOf(masks[next],spec.n)});
+   temp[next]=d;
+  }
+  return null;
+ }
+ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null,skipCells=[]){
  const n=spec.n,full=(1<<n)-1;
  const skipped=new Set(skipCells||[]),unseen=i=>!skipped.has(i);
  // Pencil marks are optional. Elimination hints are useful only if there are
@@ -1879,17 +1978,27 @@ function guidedHint(board,spec,solution,selected=-1,bans=null,notes=null,skipCel
  // A limited contradiction chain for harder positions. It does not consult the answer.
  const trials=relevant.filter(i=>masks[i]&&popcount(masks[i])>=2&&popcount(masks[i])<=3)
   .sort((a,b)=>popcount(masks[a])-popcount(masks[b])).slice(0,19);
- for(const cell of trials)for(const d of digitsOf(masks[cell],n)){
-  const outcome=probeTrial(board,spec,bans,cell,d,28);if(!outcome)continue;
+  const trialResults=[];
+  for(const cell of trials)for(const d of digitsOf(masks[cell],n)){
+   if(popcount(masks[cell])>2&&!notedDigits(cell,[d]).length)continue;
+   const limit=trialResults.length?Math.min(28,trialResults[0].outcome.forced.length):28;
+   const outcome=probeTrial(board,spec,bans,cell,d,limit);if(!outcome)continue;
+   trialResults.push({cell,d,outcome});
+   trialResults.sort((a,b)=>a.outcome.forced.length-b.outcome.forced.length);
+  }
+  for(const {cell,d,outcome} of trialResults.slice(0,1)){
   const rest=digitsOf(masks[cell]&~(1<<(d-1)),n);
   const finalDigit=rest.length===1?rest[0]:0;
   if(!finalDigit&&!notedDigits(cell,[d]).length)continue;
-  const chainSteps=[
-   {heading:'1. Предположение',text:`Допустим, в ${cellName(spec,cell)} стоит ${d}. Проверим последствия.`,focus:[cell]},
-   {heading:'2. Проверим выводы',text:outcome.forced.length?`Из предположения следуют ${outcome.forced.length} вынужденных ходов. Нажми на каждый результат ниже: на поле подсветится его клетка и исходное предположение.`:'Предположение сразу нарушает ограничения.',focus:[cell],facts:outcome.forced.map(x=>({cell:x.cell,source:[cell],label:cellName(spec,x.cell),why:`= ${x.digit} · ${x.why}`}))},
-   {heading:'3. Противоречие и вывод',text:`${outcome.reason} Следовательно, ${d} в ${cellName(spec,cell)} невозможна. ${finalDigit?`Остаётся ${finalDigit}.`:`Исключаем кандидата ${d}.`}`,focus:[cell],support:(outcome.bad||[]).slice(0,3)}
-  ];
-  return mkPlan(finalDigit?'placement':'elimination','Цепочка от противного',
+  const hypothetical=[{cell,digit:d,assumed:true}];
+   const chainSteps=[{heading:'Предположение',text:`В ${cellName(spec,cell)} допустимы ${formatDigitSet(digitsOf(masks[cell],n))}. Временно поставим ${d} и проверим последствия. Цветные цифры с пунктирной рамкой условны и не записываются в игру.`,focus:[cell],hypothetical:hypothetical.slice()}];
+   outcome.forced.forEach((x,i)=>{
+    hypothetical.push({cell:x.cell,digit:x.digit});
+    chainSteps.push({heading:`Следствие ${i+1} из ${outcome.forced.length}`,text:`${x.why} Поэтому при нашем предположении ${cellName(spec,x.cell)} = ${x.digit}. Нажми на причину ниже, чтобы увидеть её клетки.`,focus:[x.cell],support:x.source,facts:x.facts,hypothetical:hypothetical.slice()});
+   });
+   chainSteps.push({heading:'Противоречие',text:`${outcome.reason} Значит, продолжить решение при ${cellName(spec,cell)} = ${d} невозможно.`,focus:outcome.bad||[],support:trialSources(outcome.facts||[]),facts:outcome.facts||[],hypothetical:hypothetical.slice()});
+   chainSteps.push({heading:'Окончательный вывод',text:`Отбрасываем предположение ${cellName(spec,cell)} = ${d}. ${finalDigit?`Из исходных кандидатов остаётся только ${finalDigit}.`:`Остаются кандидаты ${formatDigitSet(rest)}. Исключаем только ${d}.`} Все условные цифры отменены.`,focus:[cell],hypothetical:[]});
+ return mkPlan(finalDigit?'placement':'elimination','Цепочка от противного',
    chainSteps,cell,finalDigit,{eliminate:finalDigit?null:{cell,digits:[d],markedDigits:[d]}});
  }
  // Fallback: show a useful candidate analysis first; revealing an answer stays opt-in.
@@ -2398,6 +2507,18 @@ function renderBoard(){const s=session();if(!s)return;const sp=spec(),n=sp.n,siz
   html+=`<button class="${classes.join(' ')}"${cageStyle} data-cell="${i}" type="button" aria-label="Строка ${r+1}, столбец ${c+1}, ${entry||'пусто'}${given?', задано':''}${hasRule(sp,'parity')&&sp.parities[i]?', '+(sp.parities[i]===1?'нечётная':'чётная'):''}">${cellDiag(r,c,n)}${hasRule(sp,'parity')&&sp.parities[i]?`<span class="parityMark" aria-hidden="true">${sp.parities[i]===1?'○':'□'}</span>`:''}${value}${cageLabel}${coords}</button>`;
  }
  grid.innerHTML=html;renderOverlay(sp,cageTones);
+  const trial=hintStep?.steps[hintStep.index]?.hypothetical||[];
+  for(const item of trial){
+   if(s.entries[item.cell])continue;
+   const el=grid.querySelector(`[data-cell="${item.cell}"]`);if(!el)continue;
+   el.classList.add('trialCell');if(item.assumed)el.classList.add('trialAssumed');
+   if(sp.id==='septoku'){
+    const digit=document.createElementNS('http://www.w3.org/2000/svg','text');
+    digit.setAttribute('class','hexDigit trialDigit');digit.setAttribute('x','0');digit.setAttribute('y','.23');digit.setAttribute('text-anchor','middle');digit.textContent=String(item.digit);el.appendChild(digit);
+   }else{
+    const digit=document.createElement('span');digit.className='digit trialDigit';digit.textContent=String(item.digit);el.appendChild(digit);
+   }
+  }
  const pad=$('numberPad');pad.style.setProperty('--n',n);pad.innerHTML=Array.from({length:n},(_,i)=>{
   const digit=i+1, left=remaining[digit];
   return `<button type="button" class="num ${left===0?'complete':''} ${sameDigit===digit?'selectedDigit':''} ${brushActive()&&brushDigit===digit?'brushDigit':''}" aria-pressed="${brushActive()&&brushDigit===digit}" data-digit="${digit}">${digit}<small>${left}</small></button>`;
@@ -2430,22 +2551,24 @@ function applyPreferences(){
  for(const [id,attr,value] of [['accentPalette','data-accent',prefs.accent],['noteSizeMode','data-note-size',prefs.noteSize],['highlightStrength','data-strength',prefs.highlightStrength]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===value)));
  renderBoard();renderBottom();
 }
-function resetHintCamera(){
+let hintManualCamera=false;
+ window.addEventListener('sudoku-hint-manual',()=>{hintManualCamera=true;});
+ function resetHintCamera(){
+  hintManualCamera=false;
  const board=$('board');board.classList.remove('hintTour');board.style.setProperty('--cam-zoom','1');board.style.setProperty('--cam-x','0%');board.style.setProperty('--cam-y','0%');$('hintCue').hidden=true;
 }
 function hintVisual(){
  if(!hintStep)return {focus:[],support:[]};const step=hintStep.steps[hintStep.index]||{};
  const fact=step.facts&&step.facts[hintFactFocus];
- return fact?{focus:[fact.cell],support:fact.source||[]}:{focus:step.focus||[],support:step.support||[]};
+ return fact?{focus:[...new Set([...(step.hypothetical?step.focus||[]:[]),fact.cell])],support:fact.source||[]}:{focus:step.focus||[],support:step.support||[]};
 }
 function renderHintFacts(step){
  const area=$('hintFacts');if(!step.facts||!step.facts.length){area.hidden=true;area.replaceChildren();area.dataset.scrollKey='';return;}
  const scrollKey=String(hintStep?.index??0)+'|'+String(step.heading||'');
  const prevScroll=area.dataset.scrollKey===scrollKey?area.scrollTop:0;
  area.hidden=false;area.replaceChildren();area.dataset.scrollKey=scrollKey;
- // Two columns remain readable on mobile, even with 7–9 candidates.
- // Do not squeeze detailed explanations into three narrow tiles.
- area.style.setProperty('--hint-cols',String(step.facts.length<=1?1:2));
+ // Long reasons use a full-width row, not a narrow tile.
+ area.style.setProperty('--hint-cols','1');
  step.facts.forEach((fact,i)=>{
   const b=document.createElement('button');b.type='button';b.className='hintFact';b.dataset.fact=String(i);b.setAttribute('aria-pressed',String(i===hintFactFocus));
   const label=document.createElement('b'),why=document.createElement('span');label.textContent=fact.label;why.textContent=fact.why;
@@ -2454,9 +2577,30 @@ function renderHintFacts(step){
  // Rebuilding the cards on selection must not jump the list back to the top.
  area.scrollTop=prevScroll;
 }
+// Keep the full bounds of every highlighted cell visible; the fixed board
+// viewport never changes size. A wide deduction naturally stays at 100%.
+function fitHintCamera(sp,cells,enabled){
+ if(!enabled||!cells.length)return {zoom:1,tx:0,ty:0};
+ const hex=sp.id==='septoku';
+ const hx=hex?Math.sqrt(3)/2/12.38:.5/sp.n;
+ const hy=hex?1/12.38:.5/sp.n;
+ const points=cells.map(i=>{
+  if(hex){const [q,r]=sp.coords[i];return [.5+Math.sqrt(3)*(q+r/2)/12.38,.5+1.5*r/12.38];}
+  return [((i%sp.n)+.5)/sp.n,(Math.floor(i/sp.n)+.5)/sp.n];
+ });
+ const xx=points.map(p=>p[0]),yy=points.map(p=>p[1]);
+ const left=Math.max(0,Math.min(...xx)-hx),right=Math.min(1,Math.max(...xx)+hx);
+ const top=Math.max(0,Math.min(...yy)-hy),bottom=Math.min(1,Math.max(...yy)+hy);
+ const margin=.025;
+ const zoom=Math.max(1,Math.min(1.7,(1-2*margin)/(right-left),(1-2*margin)/(bottom-top)));
+ const bound=(zoom-1)/2;
+ const shift=center=>Math.max(-bound,Math.min(bound,(.5-center)*zoom))*100;
+ return {zoom,tx:shift((left+right)/2),ty:shift((top+bottom)/2)};
+}
 function updateHintCamera(){
  const board=$('board');if(!hintStep){resetHintCamera();return;}
- const step=hintStep.steps[hintStep.index]||{},sp=spec();if(!sp)return;
+ const sp=spec();if(!sp)return;
+  if(hintManualCamera)return;
  // A clue is only useful when BOTH the target and the digits justifying it
  // remain on screen. The previous camera calculation only looked at focus.
  const visual=hintVisual();const focus=visual.focus.filter(i=>Number.isInteger(i)&&i>=0&&i<sp.size);
@@ -2464,32 +2608,10 @@ function updateHintCamera(){
  const cells=[...new Set([...focus,...support])];
  if(!cells.length&&Number.isInteger(hintStep.cell)&&hintStep.cell>=0)cells.push(hintStep.cell);
  if(!cells.length){resetHintCamera();return;}
- const points=cells.map(i=>{
-  if(sp.id==='septoku'){
-   const [q,r]=sp.coords[i],x=Math.sqrt(3)*(q+r/2),y=1.5*r;
-   return [(x+6.19)/12.38,(y+5.63)/11.26];
-  }
-  return [((i%sp.n)+.5)/sp.n,(Math.floor(i/sp.n)+.5)/sp.n];
- });
- const xx=points.map(p=>p[0]),yy=points.map(p=>p[1]);
- const minX=Math.min(...xx),maxX=Math.max(...xx),minY=Math.min(...yy),maxY=Math.max(...yy);
- const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
- // Include full cells and a visual margin, not just their center points.
- // Wide-reaching proofs intentionally use an unzoomed board.
- const half=sp.id==='septoku'?.075:(.5/sp.n);
- const margin=sp.id==='septoku'?.018:.023;
- const extentX=Math.min(1,maxX+half)-Math.max(0,minX-half);
- const extentY=Math.min(1,maxY+half)-Math.max(0,minY-half);
- const fitZoom=Math.min((1-2*margin)/extentX,(1-2*margin)/extentY);
- let zoom=prefs.animateHints?Math.max(1,Math.min(1.43,fitZoom)):1;
- // Conservative extra space for text and rounded corner badges in parity mode.
- if(hasRule(sp,'parity'))zoom=Math.min(zoom,1.30);
- const bound=(zoom-1)/2;
- const tx=Math.max(-bound,Math.min(bound,(.5-cx)*zoom))*100;
- const ty=Math.max(-bound,Math.min(bound,(.5-cy)*zoom))*100;
- board.classList.toggle('hintTour',prefs.animateHints);
+ const {zoom,tx,ty}=fitHintCamera(sp,cells,prefs.animateHints);
+ board.classList.add('hintTour');
  board.style.setProperty('--cam-zoom',String(zoom));board.style.setProperty('--cam-x',tx.toFixed(3)+'%');board.style.setProperty('--cam-y',ty.toFixed(3)+'%');
- const focusName=focus.length===1?(sp.id==='septoku'?'шестиугольник №'+(focus[0]+1):cellName(sp,focus[0])):focus.length+' клетки · '+step.heading.replace(/^\d+\.\s*/, '');
+ const focusName=focus.length===1?cellName(sp,focus[0]):focus.length?focus.map(i=>cellName(sp,i)).slice(0,4).join(', ')+(focus.length>4?'…':''):'Основания';
  $('hintCue').textContent='◎ '+focusName;$('hintCue').hidden=false;
 }
 function closeHintCoach(){hintFactFocus=-1;hintStep=null;document.body.classList.remove('hint-mode');resetHintCamera();renderBoard();renderBottom();window.dispatchEvent(new Event('resize'));}
@@ -2499,7 +2621,7 @@ function renderBottom(){const s=session();if(!s)return;
  requestAnimationFrame(()=>window.dispatchEvent(new Event('sudoku-layout')));
  $('hintCue').hidden=!hintStep;
  const panel=$('hintPanel'),apply=$('hintApply'),prev=$('hintPrev'),next=$('hintNext');
- panel.hidden=!hintStep;prev.hidden=!hintStep||hintStep.index===0;
+ panel.hidden=!hintStep;if(!hintStep)$('hintScroll').dataset.key='';prev.hidden=!hintStep||hintStep.index===0;
  next.hidden=!hintStep||hintStep.index>=hintStep.steps.length-1;
  apply.hidden=!hintStep||hintStep.index<hintStep.steps.length-1||!['placement','reveal','elimination'].includes(hintStep.kind);
  if(hintStep){
@@ -2507,7 +2629,11 @@ function renderBottom(){const s=session();if(!s)return;
   $('hintCounter').textContent=`Шаг ${hintStep.index+1} из ${hintStep.steps.length}`;
   $('hintType').textContent=hintStep.title;$('hintTitle').textContent=step.heading;
   const visual=hintVisual(),focuses=visual.focus,supports=visual.support;$('hintFlightLabel').textContent=focuses.length===1?'1 клетка в фокусе':focuses.length?focuses.length+' клеток выделено':supports.length+' опорных клеток';
-  $('hintDescription').textContent=step.text;renderHintFacts(step);
+  const scroll=$('hintScroll'),key=String(hintStep.index)+'|'+step.heading;
+   const scrollTop=scroll.dataset.key===key?scroll.scrollTop:0;
+   $('hintDescription').textContent=step.text;renderHintFacts(step);
+   scroll.dataset.key=key;scroll.scrollTop=scrollTop;
+   panel.classList.toggle('trialHint',!!step.hypothetical);$('hintTrialLegend').hidden=!step.hypothetical?.length;
   if(hintStep.kind==='reveal'){
    if(hintStep.revealed&&hintStep.index===hintStep.steps.length-1){$('hintDescription').textContent=`Ответ из решения: в клетке нужно поставить ${hintStep.digit}. Это раскрытая цифра, а не логическое доказательство.`;}
    apply.textContent=hintStep.revealed?(hintStep.digit?`✓ Поставить ${hintStep.digit}`:'✓ Вписать'):'🔓 Показать цифру';
@@ -2593,7 +2719,7 @@ function requestHint(){resetBrush();const s=session();if(!s||busy||s.won)return;
   toast('Других доступных подсказок пока нет. Примени найденный ход или измени цифры/заметки, чтобы продолжить.','good');
   return;
  }
- hintStep=next;hintFactFocus=-1;
+ hintStep=next;hintFactFocus=-1;hintManualCamera=false;
  s.hintsUsed=(Number(s.hintsUsed)||0)+1; save();
  if(Number.isInteger(next.cell)&&next.cell>=0&&next.kind!=='error')hintCycleSeen.add(next.cell);
  // Do not change the player's cursor just because a hint was requested.
@@ -2601,7 +2727,7 @@ function requestHint(){resetBrush();const s=session();if(!s||busy||s.won)return;
  if(hintStep.kind==='error')toast('В одной из заполненных клеток ошибка. Включи проверку по решению в настройках, чтобы её найти.','error');
 }
 function changeHintStep(dir){if(!hintStep)return;
- hintStep.index=Math.max(0,Math.min(hintStep.steps.length-1,hintStep.index+dir));hintFactFocus=-1;
+ hintStep.index=Math.max(0,Math.min(hintStep.steps.length-1,hintStep.index+dir));hintFactFocus=-1;hintManualCamera=false;
  renderBoard();renderBottom();
 }
 function applyHint(){if(!hintStep||!['placement','reveal','elimination'].includes(hintStep.kind))return;
@@ -3187,7 +3313,7 @@ function wire(){
  $('inputModeChoices').addEventListener('click',e=>{const b=e.target.closest('[data-input-mode]');if(!b||!INPUT_MODES.includes(b.dataset.inputMode))return;resetBrush();focusDigit=0;prefs.inputMode=b.dataset.inputMode;save();applyPreferences();});
  $('noteBtn').addEventListener('click',()=>{noteMode=!noteMode;renderBoard();});
  $('undoBtn').addEventListener('click',()=>undo());$('redoBtn').addEventListener('click',()=>undo(true));$('eraseBtn').addEventListener('click',erase);
- $('hintFacts').addEventListener('click',e=>{const b=e.target.closest('[data-fact]');if(!b||!hintStep)return;hintFactFocus=Number(b.dataset.fact);renderBoard();renderBottom();});
+ $('hintFacts').addEventListener('click',e=>{const b=e.target.closest('[data-fact]');if(!b||!hintStep)return;hintFactFocus=Number(b.dataset.fact);hintManualCamera=false;renderBoard();renderBottom();});
  $('hintBtn').addEventListener('click',requestHint);$('hintNext').addEventListener('click',()=>changeHintStep(1));$('hintPrev').addEventListener('click',()=>changeHintStep(-1));$('hintApply').addEventListener('click',applyHint);$('resetBtn').addEventListener('click',resetCurrent);
  $('beaconCreate').addEventListener('click',createBeacon);
  $('beaconList').addEventListener('click',e=>{const restore=e.target.closest('[data-beacon-restore]'),remove=e.target.closest('[data-beacon-remove]');if(restore)restoreBeacon(Number(restore.dataset.beaconRestore));else if(remove)removeBeacon(Number(remove.dataset.beaconRemove));});
@@ -3438,7 +3564,6 @@ init();
     if(active)closePanels();
     shade.hidden=true;return;
   }
-  board.style.setProperty('--fit-board','1px');
   const style=getComputedStyle(main);const pad=(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0);
   let remainder=main.clientHeight-pad;
   for(const child of main.children){
@@ -3459,6 +3584,7 @@ init();
  window.addEventListener('orientationchange',()=>setTimeout(scheduleFit,100));
  // The embedded browser should not zoom menus. Zoom and pan are handled only inside the puzzle board.
  let boardZoom=1,boardPanX=0,boardPanY=0,pinch=null,panTouch=null;
+ let beforeHintZoom=null;
  const zoomReset=$('boardZoomReset');
  const keep=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
  function drawBoardZoom(){
@@ -3474,7 +3600,17 @@ init();
  const middle=touches=>({x:(touches[0].clientX+touches[1].clientX)/2,y:(touches[0].clientY+touches[1].clientY)/2});
  const distance=touches=>Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
  board.addEventListener('touchstart',e=>{
-  if(!board.classList.contains('hintTour')&&e.touches.length===2){
+  if(e.touches.length===2&&board.classList.contains('hintTour')){
+    if(!beforeHintZoom)beforeHintZoom=[boardZoom,boardPanX,boardPanY];
+    const world=$('boardWorld');
+    const matrix=new DOMMatrixReadOnly(getComputedStyle(world).transform);
+    boardZoom=matrix.a||1;
+    boardPanX=matrix.e/Math.max(1,world.offsetWidth)*100;
+    boardPanY=matrix.f/Math.max(1,world.offsetHeight)*100;
+    board.classList.remove('hintTour');drawBoardZoom();
+    window.dispatchEvent(new Event('sudoku-hint-manual'));
+   }
+   if(!board.classList.contains('hintTour')&&e.touches.length===2){
    pinch={distance:distance(e.touches),zoom:boardZoom,mid:middle(e.touches),panX:boardPanX,panY:boardPanY};panTouch=null;e.preventDefault();
   }else if(e.touches.length===1){panTouch={x:e.touches[0].clientX,y:e.touches[0].clientY};pinch=null;}
  },{passive:false});
@@ -3497,7 +3633,13 @@ init();
  board.addEventListener('touchend',e=>{pinch=null;panTouch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;});
  board.addEventListener('touchcancel',()=>{pinch=panTouch=null;});
  zoomReset.addEventListener('click',e=>{e.stopPropagation();resetBoardZoom();});
- window.addEventListener('sudoku-board-reset-zoom',resetBoardZoom);
+ window.addEventListener('sudoku-board-reset-zoom',()=>{beforeHintZoom=null;resetBoardZoom();});
+  const hintCameraObserver=new MutationObserver(()=>{
+   if(beforeHintZoom&&!document.body.classList.contains('hint-mode')){
+    [boardZoom,boardPanX,boardPanY]=beforeHintZoom;beforeHintZoom=null;drawBoardZoom();
+   }
+  });
+  hintCameraObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
  drawBoardZoom();
  scheduleFit();setTimeout(scheduleFit,300);
 })();

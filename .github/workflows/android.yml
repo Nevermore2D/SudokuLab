@@ -42,12 +42,16 @@ jobs:
         run: node tests/home-journal.cjs
       - name: Verify menu navigation and board-only zoom
         run: node tests/navigation-zoom.cjs
+      - name: Verify unified board camera and rule overlays
+        run: node tests/camera-overlay.cjs
       - name: Verify game header and top-right settings
         run: node tests/game-details.cjs
       - name: Verify top-right game navigation
         run: node tests/top-navigation.cjs
       - name: Verify readable hint cards
         run: node tests/hint-layout.cjs
+      - name: Verify conditional hint proofs
+        run: node tests/hint-chain.cjs
       - name: Verify multiple saved games and Android screen wake
         run: node tests/save-slots.cjs
       - name: Verify dedicated saves navigation
