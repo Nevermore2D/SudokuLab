@@ -54,3 +54,37 @@ console.log('PASS: Septoku camera bounds for all cell pairs');
 
 assert.match(html,/#board\{overflow:hidden;overflow:clip;contain:paint/);
 assert.match(html,/board\.scrollLeft=0;board\.scrollTop=0/);
+
+ // Check every intermediate frame, not merely the endpoints. Cover both
+ // single-cell corner flights and changes in scale between broad deductions.
+ const camera=vm.runInNewContext(html.slice(html.indexOf('function fitHintCamera('),html.indexOf('function updateHintCamera('))+'\n({fitHintCamera,clampCameraPose,interpolateCameraPose,cameraContainsCells,chooseHintCameraPose,sameCameraPose})');
+ let frames=0;
+ function checkPose(p){
+  assert.ok(p.zoom>=1&&p.zoom<=2.4);
+  const limit=(p.zoom-1)*50;
+  assert.ok(Math.abs(p.tx)<=limit+1e-8,'Horizontal background exposed');
+  assert.ok(Math.abs(p.ty)<=limit+1e-8,'Vertical background exposed');
+ }
+ for(const sp of [{id:'classic',n:4,size:16},{id:'classic',n:6,size:36},{id:'classic',n:9,size:81},{...hex,size:coords.length}]){
+  const poses=Array.from({length:sp.size},(_,i)=>camera.fitHintCamera(sp,[i],true));
+  for(let a=0;a<sp.size;a++)for(let b=0;b<sp.size;b++){
+   const desired=camera.fitHintCamera(sp,[a,b],true);
+   const target=camera.chooseHintCameraPose(sp,[a,b],desired,poses[a]);
+   assert.ok(camera.cameraContainsCells(sp,[a,b],target),'All proof cells remain visible in final pose');
+   if(camera.cameraContainsCells(sp,[a,b],poses[a]))assert.equal(target,poses[a],'Do not move a camera that already shows the proof');
+   for(let f=0;f<=24;f++){
+    checkPose(camera.interpolateCameraPose(poses[a],poses[b],f/24));
+    checkPose(camera.interpolateCameraPose(poses[a],target,f/24));
+    frames+=2;
+   }
+  }
+ }
+ for(const from of [{zoom:1,tx:0,ty:0},{zoom:2.4,tx:70,ty:-70}]){
+  const to={zoom:1.5,tx:-25,ty:25};
+  for(let f=0;f<=100;f++)checkPose(camera.interpolateCameraPose(from,to,f/100));
+ }
+ assert.match(html,/function stopHintFlight\(\)\{[\s\S]*?cancelAnimationFrame\(hintCameraFrame\)/);
+ assert.match(html,/if\(hintCameraFrame\)cancelAnimationFrame\(hintCameraFrame\);\s*hintCameraFrame=0;hintCameraGoal=goal/);
+ assert.match(html,/if\(!hint.hidden&&coachLayoutKey===layoutKey\)return/);
+ assert.match(html,/#boardWorld\{overflow:visible;transition:none!important/);
+ console.log('PASS: '+frames+' intermediate camera frames, stable composition and viewport');
